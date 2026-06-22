@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bkvi8wtm3nx1"]
+
+[ext_resource type="Script" uid="uid://ckkupbsvgk0pg" path="res://scripts/health_bar.gd" id="1_1bvlm"]
+
+[node name="HealthBar" type="ProgressBar" unique_id=1951990997]
+offset_left = -38.0
+offset_top = 45.0
+offset_right = 38.0
+offset_bottom = 72.0
+value = 100.0
+show_percentage = false
+script = ExtResource("1_1bvlm")
+
+[node name="Label" type="Label" parent="." unique_id=1308656826]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1

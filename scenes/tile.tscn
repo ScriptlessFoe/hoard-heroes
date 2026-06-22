@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b3rhwb148siso"]
+
+[ext_resource type="Script" uid="uid://blw64vtim065f" path="res://scripts/tile.gd" id="1_jm5cm"]
+[ext_resource type="Texture2D" uid="uid://butrpj7duwoep" path="res://textures/1.jpg" id="1_n3f48"]
+[ext_resource type="Texture2D" uid="uid://wjjuibgof7ao" path="res://textures/plus.jpg" id="2_vknvr"]
+[ext_resource type="Texture2D" uid="uid://badq6t850jvvu" path="res://textures/2.jpg" id="4_jdkp0"]
+[ext_resource type="Texture2D" uid="uid://dyspcvpaiqotb" path="res://textures/3.jpg" id="5_q8xw3"]
+[ext_resource type="Texture2D" uid="uid://h67kobgxeqp5" path="res://textures/4.jpg" id="6_lkxpj"]
+[ext_resource type="Texture2D" uid="uid://bn6k1aqi16ofb" path="res://textures/5.jpg" id="7_lf0mp"]
+[ext_resource type="Texture2D" uid="uid://juwkw1ewhgkq" path="res://textures/6.jpg" id="8_ufjw7"]
+[ext_resource type="Texture2D" uid="uid://cq1joxg7ecqhe" path="res://textures/7.jpg" id="9_3ngql"]
+[ext_resource type="Texture2D" uid="uid://bidcsvgckuexc" path="res://textures/8.jpg" id="10_gqnqq"]
+[ext_resource type="Texture2D" uid="uid://djowpql5u822b" path="res://textures/9.jpg" id="11_ranjm"]
+[ext_resource type="PackedScene" uid="uid://d10od02kpqxgr" path="res://scenes/element_queue.tscn" id="12_jm5cm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6tld5"]
+size = Vector2(104, 104)
+
+[node name="Tile" type="Node2D" unique_id=1796337754]
+script = ExtResource("1_jm5cm")
+tileTextures = Array[Texture]([ExtResource("2_vknvr"), ExtResource("1_n3f48"), ExtResource("4_jdkp0"), ExtResource("5_q8xw3"), ExtResource("6_lkxpj"), ExtResource("7_lf0mp"), ExtResource("8_ufjw7"), ExtResource("9_3ngql"), ExtResource("10_gqnqq"), ExtResource("11_ranjm")])
+
+[node name="ElementQueue" parent="." unique_id=394779179 instance=ExtResource("12_jm5cm")]
+unique_name_in_owner = true
+z_index = 1
+position = Vector2(0, -60)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1948372792]
+unique_name_in_owner = true
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_n3f48")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=187273861]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2053468557]
+shape = SubResource("RectangleShape2D_6tld5")
+
+[connection signal="queueChanged" from="ElementQueue" to="." method="_on_element_queue_changed"]
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

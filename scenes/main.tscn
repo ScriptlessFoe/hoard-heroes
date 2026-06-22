@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cqic7rkpvkwnt"]
+
+[ext_resource type="Script" uid="uid://djwuxh6fmpmg1" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cqyjlyy5oogbg" path="res://scenes/grid_generator.tscn" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://e37tk4fccvio" path="res://scripts/playfield_manager.gd" id="2_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://b3rhwb148siso" path="res://scenes/tile.tscn" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dxhl8ao1a2qct" path="res://scenes/enemy.tscn" id="4_tbgi4"]
+
+[node name="Main" type="Node" unique_id=183376148]
+script = ExtResource("1_jyhfs")
+
+[node name="Playfield Manager" type="Node" parent="." unique_id=1113548421]
+script = ExtResource("2_tbgi4")
+
+[node name="Grid Generator" parent="Playfield Manager" unique_id=1412709818 instance=ExtResource("2_sugp2")]
+unique_name_in_owner = true
+position = Vector2(699, 124)
+
+[node name="Tile" parent="." unique_id=1796337754 instance=ExtResource("3_jyhfs")]
+position = Vector2(189, 251)
+
+[node name="Enemy" parent="." unique_id=1044233174 instance=ExtResource("4_tbgi4")]
+position = Vector2(186, 535)
+
+[node name="Button" type="Button" parent="." unique_id=2021082265]
+unique_name_in_owner = true
+anchors_preset = -1
+offset_left = 147.0
+offset_top = 383.0
+offset_right = 230.0
+offset_bottom = 414.0
+text = "iterate all"
