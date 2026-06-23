@@ -1,4 +1,5 @@
 extends Node2D
+class_name EnemyNode
 
 @export var moveSteps:int = 1
 @export var maxHealth:int = 100
@@ -8,9 +9,17 @@ extends Node2D
 @onready var healthBar:HealthBar = %HealthBar
 
 var health:int
+var stepCount:int
+var location:Vector2i
 
 func _ready() -> void:
+	health = maxHealth
+	stepCount = moveSteps
+	
 	healthBar.init_health_bar(maxHealth)
+
+func init_enemy(loc:Vector2i) -> void:
+	location = loc
 
 func take_damage(damage:int) -> void:
 	health -= damage
@@ -18,6 +27,19 @@ func take_damage(damage:int) -> void:
 	
 	if health <= 0:
 		queue_free()
+
+func perform_step() -> void:
+	stepCount -= 1
+	if stepCount <= 0:
+		move()
+		stepCount = moveSteps
+
+func move() -> void:
+	pass
+
+func _on_end_turn():
+	elementQueue._on_end_turn()
+	perform_step()
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:

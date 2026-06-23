@@ -64,5 +64,6 @@ func check_reaction(i:int) -> bool:
 func update_visual_list():
 	queueChanged.emit(elementQueue, displayFull)
 
-func _on_button_pressed():
+func _on_end_turn():
 	iterate_stack()
+	pop_element()

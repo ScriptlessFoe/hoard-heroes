@@ -26,8 +26,8 @@ func _ready() -> void:
 		push_warning("tile: max number of states does not match number of textures")
 	update_sprite()
 
-func link_button_signal(button:Button):
-	button.pressed.connect(elementQueue._on_button_pressed)
+func _on_end_turn() -> void:
+	elementQueue._on_end_turn()
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
