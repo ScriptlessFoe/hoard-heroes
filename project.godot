@@ -16,6 +16,10 @@ run/main_scene="uid://cqic7rkpvkwnt"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="uid://o68h1j7nya3e"
 
+[autoload]
+
+GlobalSignalBus="*uid://d23t33g43n1on"
+
 [debug]
 
 gdscript/warnings/integer_division=0

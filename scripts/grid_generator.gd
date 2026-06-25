@@ -7,12 +7,10 @@ class_name GridGenerator
 @export var tileScene:PackedScene
 
 var tileSpacing:int
-var endTurnSignal:Signal
 var position:Vector2
 
-func init_grid_gen(gridSpacing:int, endTurnS:Signal, pos:Vector2) -> void:
+func init_grid_gen(gridSpacing:int, pos:Vector2) -> void:
 	tileSpacing = gridSpacing
-	endTurnSignal = endTurnS
 	position = pos
 
 func make_default_grid() -> Dictionary[Vector2i, TileNode]:
@@ -26,5 +24,4 @@ func generate_rect_grid(numRows:int, numCols:int) -> Dictionary[Vector2i, TileNo
 			add_child(newTile)
 			grid[Vector2i(row, col)] = newTile
 			newTile.position = Vector2(row*tileSpacing, col*tileSpacing) + position
-			endTurnSignal.connect(newTile._on_end_turn)
 	return grid

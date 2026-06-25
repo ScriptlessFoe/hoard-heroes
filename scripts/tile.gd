@@ -22,12 +22,18 @@ func change_currentState(state: int) -> void:
 	update_sprite()
 
 func _ready() -> void:
+	elementQueue.elementSignalBubble.connect(_on_element_action_event)
 	if maxStates != tileTextures.size():
 		push_warning("tile: max number of states does not match number of textures")
 	update_sprite()
 
 func _on_end_turn() -> void:
 	elementQueue._on_end_turn()
+
+func _on_element_action_event(target:ElementActionType.Target, type:ElementActionType.Type, tags:Dictionary) -> void:
+	if not target == ElementActionType.Target.PARENT:
+		GlobalSignalBus.elementActionSignalGlobal.emit(target, type, tags)
+		return
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:

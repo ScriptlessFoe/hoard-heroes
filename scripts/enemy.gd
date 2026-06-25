@@ -13,6 +13,8 @@ var stepCount:int
 var location:Vector2i
 
 func _ready() -> void:
+	elementQueue.elementSignalBubble.connect(_on_element_action_event)
+	
 	health = maxHealth
 	stepCount = moveSteps
 	
@@ -40,6 +42,11 @@ func move() -> void:
 func _on_end_turn():
 	elementQueue._on_end_turn()
 	perform_step()
+
+func _on_element_action_event(target:ElementActionType.Target, type:ElementActionType.Type, tags:Dictionary) -> void:
+	if not target == ElementActionType.Target.PARENT:
+		GlobalSignalBus.elementActionSignalGlobal.emit(target, type, tags)
+		return
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:

@@ -1,4 +1,5 @@
 extends Marker2D
+class_name ElementSpriteGen
 
 var elementSpriteLoader:ElementSpriteLoader = ElementSpriteLoader.new()
 var queueWidth:int = 100

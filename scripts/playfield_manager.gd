@@ -26,14 +26,14 @@ func _ready() -> void:
 	
 	endTurnSignal.connect(_on_end_turn)
 	
-	gridGenerator.init_grid_gen(gridSpacing, endTurnSignal, position)
-	enemyGenerator.init_enemy_gen(endTurnSignal)
+	gridGenerator.init_grid_gen(gridSpacing, position)
+	enemyGenerator.init_enemy_gen()
 	generate_playgrid()
-	
 
 # general functions
 func generate_playgrid() -> void:
 	playfield = gridGenerator.make_default_grid()
+	playfield.sort()
 	playfieldOccuption = {}
 	for key in playfield:
 		playfieldOccuption[key] = Occuption.EMPTY
@@ -62,8 +62,20 @@ func spawn_new_enemies() -> void:
 		enemy.position = Vector2(enemyLoc.x*gridSpacing, enemyLoc.y*gridSpacing) + position
 	enemies.append_array(new_enemies)
 
+func resolve_playfield() -> void:
+	for tile:Vector2i in playfield:
+		playfield[tile]._on_end_turn()
+	pass
+
+func resolve_enemies() -> void:
+	for enemy:EnemyNode in enemies:
+		enemy._on_end_turn()
+	pass
+
 # signal functions
 func _on_end_turn() -> void:
+	resolve_playfield()
+	resolve_enemies()
 	if turnNumber % 3 == 0:
 		spawn_new_enemies()
 	

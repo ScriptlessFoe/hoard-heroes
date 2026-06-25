@@ -7,6 +7,5 @@
 script = ExtResource("1_ici88")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=738117710]
+unique_name_in_owner = true
 script = ExtResource("2_78l2h")
-
-[connection signal="queueChanged" from="." to="Marker2D" method="_on_element_queue_changed"]

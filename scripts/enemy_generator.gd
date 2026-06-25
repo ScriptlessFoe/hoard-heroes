@@ -3,10 +3,8 @@ class_name EnemyGenerator
 
 @export var enemyScenes:Array[PackedScene]
 
-var endTurnSignal:Signal
-
-func init_enemy_gen(endTurnS:Signal) -> void:
-	endTurnSignal = endTurnS
+func init_enemy_gen() -> void:
+	pass
 
 func spawn_enemies(spawnLocations:Array[Vector2i], spawnAmount:int) -> Array[EnemyNode]:
 	var enemies:Array[EnemyNode]
@@ -19,7 +17,6 @@ func spawn_enemies(spawnLocations:Array[Vector2i], spawnAmount:int) -> Array[Ene
 		var newEnemy:EnemyNode = enemyScenes[0].instantiate()
 		add_child(newEnemy)
 		newEnemy.init_enemy(randomLocation)
-		endTurnSignal.connect(newEnemy._on_end_turn)
 		enemies.append(newEnemy)
 	
 	return enemies

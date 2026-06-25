@@ -1,7 +1,7 @@
 extends Node2D
 class_name ElementQueue
 
-signal queueChanged
+@onready var elementSpriteGen:ElementSpriteGen = %Marker2D
 
 var elementReactionTable:ReactionTable = ReactionTable.new()
 var elementString2Element:String2Element = String2Element.new()
@@ -14,10 +14,13 @@ var displayFull:bool = false:
 		displayFull = value
 		update_visual_list()
 
+signal elementSignalBubble
+
 func push_element(element:Element) -> void:
 	var popNow:bool = element.on_creation()
 	if not popNow:
 		elementQueue.push_back(element)
+		element.elementSignal.connect(_element_action_signal_bubbler)
 	update_visual_list()
 
 func pop_element(_index:int = 0) -> void:
@@ -62,8 +65,11 @@ func check_reaction(i:int) -> bool:
 	return true
 
 func update_visual_list():
-	queueChanged.emit(elementQueue, displayFull)
+	elementSpriteGen._on_element_queue_changed(elementQueue, displayFull)
 
 func _on_end_turn():
 	iterate_stack()
 	pop_element()
+
+func _element_action_signal_bubbler(target:ElementActionType.Target, type:ElementActionType.Type, tags:Dictionary) -> void:
+	elementSignalBubble.emit(target, type, tags)
