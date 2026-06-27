@@ -12,7 +12,19 @@ enum MovementActions { # what to do for different kinds of tile occupation
 	Vector2i(0, 1) : {
 		GlobalEnums.Occupation.EMPTY : MovementActions.MOVE,
 		GlobalEnums.Occupation.HAZARD : MovementActions.MOVE,
-		GlobalEnums.Occupation.ENEMY : MovementActions.STOP,
+		GlobalEnums.Occupation.ENEMY : MovementActions.AVOID,
+		GlobalEnums.Occupation.OBJECT : MovementActions.STOP,
+	},
+	Vector2i(1, 1) : {
+		GlobalEnums.Occupation.EMPTY : MovementActions.MOVE,
+		GlobalEnums.Occupation.HAZARD : MovementActions.MOVE,
+		GlobalEnums.Occupation.ENEMY : MovementActions.AVOID,
+		GlobalEnums.Occupation.OBJECT : MovementActions.STOP,
+	},
+	Vector2i(-1, 1) : {
+		GlobalEnums.Occupation.EMPTY : MovementActions.MOVE,
+		GlobalEnums.Occupation.HAZARD : MovementActions.MOVE,
+		GlobalEnums.Occupation.ENEMY : MovementActions.AVOID,
 		GlobalEnums.Occupation.OBJECT : MovementActions.STOP,
 	}
 }
@@ -57,7 +69,7 @@ func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupatio
 	
 	return playfieldOccupation
 
-func move(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> Variant:
+func move(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> Variant: # consider changing this to return a valid movement vector instead
 	for moveVector:Vector2i in movementPattern:
 		if not playfieldOccupation.has(location + moveVector):
 			continue
