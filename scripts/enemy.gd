@@ -1,7 +1,21 @@
 extends Node2D
 class_name EnemyNode
 
-@export var moveSteps:int = 1
+enum MovementActions { # what to do for different kinds of tile occupation
+	MOVE,
+	AVOID,
+	STOP
+}
+
+@export var moveSteps:int = 2
+@export var movementPattern:Dictionary[Vector2i, Dictionary] = {
+	Vector2i(0, 1) : {
+		GlobalEnums.Occupation.EMPTY : MovementActions.MOVE,
+		GlobalEnums.Occupation.HAZARD : MovementActions.MOVE,
+		GlobalEnums.Occupation.ENEMY : MovementActions.STOP,
+		GlobalEnums.Occupation.OBJECT : MovementActions.STOP,
+	}
+}
 @export var maxHealth:int = 100
 
 @onready var sprite = %Sprite2D
@@ -10,17 +24,20 @@ class_name EnemyNode
 
 var health:int
 var stepCount:int
+
+var identifer:int
 var location:Vector2i
 
 func _ready() -> void:
-	elementQueue.elementSignalBubble.connect(_on_element_action_event)
+	elementQueue.elementSignalBubble.connect(_on_action_event)
 	
 	health = maxHealth
 	stepCount = moveSteps
 	
 	healthBar.init_health_bar(maxHealth)
 
-func init_enemy(loc:Vector2i) -> void:
+func init_enemy(id:int, loc:Vector2i) -> void:
+	identifer = id
 	location = loc
 
 func take_damage(damage:int) -> void:
@@ -30,22 +47,44 @@ func take_damage(damage:int) -> void:
 	if health <= 0:
 		queue_free()
 
-func perform_step() -> void:
+func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> Dictionary[Vector2i, GlobalEnums.Occupation]:
 	stepCount -= 1
 	if stepCount <= 0:
-		move()
-		stepCount = moveSteps
+		var result = move(playfieldOccupation)
+		if typeof(result) == TYPE_DICTIONARY:
+			playfieldOccupation = result
+			stepCount = moveSteps
+	
+	return playfieldOccupation
 
-func move() -> void:
-	pass
+func move(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> Variant:
+	for moveVector:Vector2i in movementPattern:
+		if not playfieldOccupation.has(location + moveVector):
+			continue
+		
+		var tileOccupation:GlobalEnums.Occupation = playfieldOccupation[location + moveVector]
+		var action = movementPattern[moveVector][tileOccupation]
+		
+		if action == MovementActions.MOVE:
+			playfieldOccupation[location] = GlobalEnums.Occupation.EMPTY # danger - may set a hazard tile's occupation to empty
+			playfieldOccupation[location + moveVector] = GlobalEnums.Occupation.ENEMY
+			location = location + moveVector
+			return playfieldOccupation
+		if action == MovementActions.AVOID:
+			continue
+		if action == MovementActions.STOP:
+			return false
+		
+	return false
 
-func _on_end_turn():
+func _on_end_turn(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> Dictionary[Vector2i, GlobalEnums.Occupation]:
 	elementQueue._on_end_turn()
-	perform_step()
+	playfieldOccupation = perform_step(playfieldOccupation)
+	return playfieldOccupation
 
-func _on_element_action_event(target:ElementActionType.Target, type:ElementActionType.Type, tags:Dictionary) -> void:
-	if not target == ElementActionType.Target.PARENT:
-		GlobalSignalBus.elementActionSignalGlobal.emit(target, type, tags)
+func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary) -> void:
+	if not target == GlobalEnums.Target.PARENT:
+		GlobalSignalBus.globalElementActionRequest.emit(target, type, tags)
 		return
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

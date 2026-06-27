@@ -1,3 +1,4 @@
 extends Node
+# GlobalSignalBus
 
-signal globalElementActionRequest
+signal globalActionRequest

@@ -1,5 +1,5 @@
-extends Node
-class_name ElementActionType
+extends Resource
+class_name GlobalEnums
 
 enum Target {
 	PARENT, # generic parent, can be either enemy or tile
@@ -13,4 +13,11 @@ enum Type {
 	MOVE, # "value" : Vector2Di to define movement. only applies to enemies.
 	SLOW, # "value" : int to define steps to add. only applies to enemies.
 	ELEMENT # "value" : int to define how many elements to add. "type" : String to specify type
+}
+
+enum Occupation { # used for playfield occupation.
+	EMPTY, 
+	HAZARD,
+	ENEMY,
+	OBJECT
 }

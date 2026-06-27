@@ -6,6 +6,8 @@ class_name GridGenerator
 @export var spawnCols:int = 7
 @export var tileScene:PackedScene
 
+var playfield:Dictionary[Vector2i, TileNode]
+
 var tileSpacing:int
 var position:Vector2
 
@@ -13,15 +15,50 @@ func init_grid_gen(gridSpacing:int, pos:Vector2) -> void:
 	tileSpacing = gridSpacing
 	position = pos
 
-func make_default_grid() -> Dictionary[Vector2i, TileNode]:
-	return generate_rect_grid(spawnRows, spawnCols)
+func pick_spawn_locations(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> Array[Vector2i]:
+	var spawnLocations:Array[Vector2i]
+	var sortedKeys:Array[Vector2i] = playfield.keys()
+	sortedKeys.sort_custom(sort_vectors_col)
+	
+	# selects unoccupied tiles at the top of each column
+	var currentCol:int = -1
+	for key:Vector2i in sortedKeys:
+		if key.x != currentCol:
+			currentCol = key.x
+			if playfieldOccupation[key] == GlobalEnums.Occupation.EMPTY:
+				spawnLocations.append(key)
+	return spawnLocations
 
-func generate_rect_grid(numRows:int, numCols:int) -> Dictionary[Vector2i, TileNode]:
-	var grid:Dictionary[Vector2i, TileNode] = {}
+func generate_playgrid() -> Dictionary[Vector2i, GlobalEnums.Occupation]:
+	var playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]
+	make_default_grid()
+	for key in playfield:
+		playfieldOccupation[key] = GlobalEnums.Occupation.EMPTY
+	return playfieldOccupation
+
+func resolve_playfield() -> void:
+	for tile:Vector2i in playfield:
+		playfield[tile]._on_end_turn()
+
+func make_default_grid() -> void:
+	generate_rect_grid(spawnRows, spawnCols)
+
+func generate_rect_grid(numRows:int, numCols:int) -> void:
+	playfield.clear()
 	for row in range(numRows):
 		for col in range(numCols):
 			var newTile:TileNode = tileScene.instantiate()
 			add_child(newTile)
-			grid[Vector2i(row, col)] = newTile
+			playfield[Vector2i(row, col)] = newTile
 			newTile.position = Vector2(row*tileSpacing, col*tileSpacing) + position
-	return grid
+
+# helper functions
+func sort_vectors_row(a: Vector2i, b: Vector2i) -> bool:
+	if a.y == b.y:
+		return a.x < b.x
+	return a.y < b.y
+
+func sort_vectors_col(a: Vector2i, b: Vector2i) -> bool:
+	if a.x == b.x:
+		return a.y < b.y
+	return a.x < b.x

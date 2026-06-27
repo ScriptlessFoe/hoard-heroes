@@ -1,7 +1,6 @@
 extends RefCounted
 class_name Element
 
-var elementActionType:ElementActionType = ElementActionType.new()
 var elementName:String = "Element"
 
 var popOnCreation:bool = false
@@ -26,5 +25,5 @@ func on_stay() -> bool:
 	return popOnStay
 
 # send signal to parent
-func _element_action_signal(target:ElementActionType.Target, type:ElementActionType.Type, tags:Dictionary):
+func _element_action_signal(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary):
 	elementSignal.emit(target, type, tags)

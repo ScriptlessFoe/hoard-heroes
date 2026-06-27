@@ -30,8 +30,8 @@ func _ready() -> void:
 func _on_end_turn() -> void:
 	elementQueue._on_end_turn()
 
-func _on_element_action_event(target:ElementActionType.Target, type:ElementActionType.Type, tags:Dictionary) -> void:
-	if not target == ElementActionType.Target.PARENT:
+func _on_element_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary) -> void:
+	if not target == GlobalEnums.Target.PARENT:
 		GlobalSignalBus.elementActionSignalGlobal.emit(target, type, tags)
 		return
 

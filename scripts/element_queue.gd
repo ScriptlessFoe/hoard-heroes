@@ -15,6 +15,7 @@ var displayFull:bool = false:
 		update_visual_list()
 
 signal elementSignalBubble
+signal elementQueueChanged
 
 func push_element(element:Element) -> void:
 	var popNow:bool = element.on_creation()
@@ -66,10 +67,11 @@ func check_reaction(i:int) -> bool:
 
 func update_visual_list():
 	elementSpriteGen._on_element_queue_changed(elementQueue, displayFull)
+	elementQueueChanged.emit(elementQueue, displayFull)
 
 func _on_end_turn():
 	iterate_stack()
 	pop_element()
 
-func _element_action_signal_bubbler(target:ElementActionType.Target, type:ElementActionType.Type, tags:Dictionary) -> void:
+func _element_action_signal_bubbler(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary) -> void:
 	elementSignalBubble.emit(target, type, tags)

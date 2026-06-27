@@ -35,6 +35,7 @@ texture = ExtResource("1_n3f48")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2053468557]
 shape = SubResource("RectangleShape2D_6tld5")
 
+[connection signal="elementQueueChanged" from="ElementQueue" to="." method="_on_element_queue_changed"]
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

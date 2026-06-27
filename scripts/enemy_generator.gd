@@ -3,12 +3,19 @@ class_name EnemyGenerator
 
 @export var enemyScenes:Array[PackedScene]
 
+var enemies:Dictionary[int, EnemyNode] = {}
+var enemyLocations:Dictionary[Vector2i, int]
+var enemyCount: int:
+	get:
+		return enemies.size()
+var unusedIds:Array[int]
+
 func init_enemy_gen() -> void:
 	pass
 
-func spawn_enemies(spawnLocations:Array[Vector2i], spawnAmount:int) -> Array[EnemyNode]:
-	var enemies:Array[EnemyNode]
-	if spawnAmount > spawnLocations.size():
+func spawn_enemies_random(spawnLocations:Array[Vector2i], spawnAmount:int) -> Array[Vector2i]:
+	var newEnemyLocations:Array[Vector2i]
+	if spawnAmount > spawnLocations.size(): # currently truncates the enemy spawns if too many
 		spawnAmount = spawnLocations.size()
 	
 	for _i in range(spawnAmount):
@@ -16,7 +23,30 @@ func spawn_enemies(spawnLocations:Array[Vector2i], spawnAmount:int) -> Array[Ene
 		var randomLocation:Vector2i = spawnLocations.pop_at(randomIndex)
 		var newEnemy:EnemyNode = enemyScenes[0].instantiate()
 		add_child(newEnemy)
-		newEnemy.init_enemy(randomLocation)
-		enemies.append(newEnemy)
+		newEnemyLocations.append(randomLocation)
+		
+		if unusedIds.is_empty():
+			newEnemy.init_enemy(enemyCount, randomLocation)
+			enemies[newEnemy.identifer] = newEnemy
+		else:
+			newEnemy.init_enemy(unusedIds.pop_back(), randomLocation)
+			enemies[newEnemy.identifer] = newEnemy
 	
-	return enemies
+	update_enemy_locations()
+	return newEnemyLocations
+
+# returns false if enemy not found at location
+func get_enemy_from_location(location:Vector2i) -> Variant:
+	update_enemy_locations()
+	if enemyLocations.has(location):
+		return enemies[enemyLocations[location]]
+	return false
+
+func update_enemy_locations() -> void:
+	enemyLocations.clear()
+	for id:int in enemies:
+		enemyLocations[enemies[id].location] = id
+
+func resolve_enemies(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
+	for id:int in enemies:
+		playfieldOccupation = enemies[id]._on_end_turn(playfieldOccupation)
