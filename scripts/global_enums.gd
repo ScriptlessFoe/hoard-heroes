@@ -2,22 +2,26 @@ extends Resource
 class_name GlobalEnums
 
 enum Target {
-	PARENT, # generic parent, can be either enemy or tile
-	ENEMY, # enemy target only, useful for when a tile targets an enemy (like damaging attacks). include a "location" : Vector2Di tag
-	TILE, # tile target only, useful for when an enemy affects a tile (environmental effects) include a "location" : Vector2Di tag
-	AREA # affects both enemies and tiles in a defined area, include a "location" : Vector2Di tag and use "area" : Array[Vector2Di] tag with relative positions
+	PARENT, ## generic parent, can be either enemy or tile
+	ENEMY, ## enemy target only, useful for when a tile targets an enemy (like damaging attacks). include a "location" : Vector2Di tag
+	TILE, ## tile target only, useful for when an enemy affects a tile (environmental effects) include a "location" : Vector2Di tag
+	AREA ## affects both enemies and tiles in a defined area, include a "location" : Vector2Di tag and use "area" : Array[Vector2Di] tag with relative positions
 }
 
 enum Type {
-	DAMAGE, # "value" : int to define damage (maybe eventually damage types for weakness thingies?)
-	MOVE, # "value" : Vector2Di to define movement. only applies to enemies.
-	SLOW, # "value" : int to define steps to add. only applies to enemies.
-	ELEMENT # "value" : int to define how many elements to add. "type" : String to specify type
+	DAMAGE, ## "value" : int to define damage (maybe eventually damage types for weakness thingies?)
+	MOVE, ## "value" : Vector2Di to define movement. only applies to enemies. "occupation" : Dict to provide current board occupation
+	SLOW, ## "value" : int to define steps to add. only applies to enemies.
+	ELEMENT ## "value" : int to define how many elements to add. "type" : String to specify type
 }
 
-enum Occupation { # used for playfield occupation.
+enum Occupation { ## used for playfield occupation.
 	EMPTY, 
-	HAZARD,
 	ENEMY,
 	OBJECT
+}
+
+enum ElementSource { ## used to define how elements behave depending on what it is attached to
+	ENEMY,
+	TILE
 }

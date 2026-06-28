@@ -15,7 +15,7 @@ func on_creation() -> bool:
 
 # returns false if stays on stack, return true if pops
 func on_pop() -> bool:
-	
+	_element_action_signal(GlobalEnums.Target.PARENT, GlobalEnums.Type.DAMAGE, {"value": 100})
 	return popOnPop
 
 # returns false if stays on stack, return true if pops

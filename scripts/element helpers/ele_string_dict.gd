@@ -24,8 +24,9 @@ class_name String2Element
 	
 }
 
-func string_to_element(string:String) -> Element:
+## returns GDScrpit if valid, null if invalid
+func string_to_element(string:String) -> Variant:
 	if stringDict.has(string):
-		return stringDict[string].new()
+		return stringDict[string]
 	print("ele_string_dict: element name not found")
-	return Element.new()
+	return null

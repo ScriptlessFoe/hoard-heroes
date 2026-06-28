@@ -22,13 +22,20 @@ enemyScenes = Array[PackedScene]([ExtResource("4_tbgi4")])
 
 [node name="Playfield Marker" type="Marker2D" parent="Playfield Manager" unique_id=2110348500]
 unique_name_in_owner = true
-position = Vector2(658, 143)
+position = Vector2(565, 271)
 
 [node name="Tile" parent="." unique_id=1796337754 instance=ExtResource("3_jyhfs")]
 position = Vector2(189, 251)
 
 [node name="Enemy" parent="." unique_id=1044233174 instance=ExtResource("4_tbgi4")]
 position = Vector2(186, 535)
+moveSteps = 2
+movementPattern = Dictionary[Vector2i, int]({
+Vector2i(-1, -1): 1,
+Vector2i(-1, 0): 0,
+Vector2i(-1, 1): 0
+})
+maxHealth = 100
 
 [node name="End turn button" type="Button" parent="." unique_id=2021082265]
 unique_name_in_owner = true

@@ -2,8 +2,8 @@ extends Node
 class_name GridGenerator
 
 @export var maxGridEdgeSize:int = 10
-@export var spawnRows:int = 5
-@export var spawnCols:int = 7
+@export var spawnRows:int = 7
+@export var spawnCols:int = 5
 @export var tileScene:PackedScene
 
 var playfield:Dictionary[Vector2i, TileNode]
@@ -18,13 +18,13 @@ func init_grid_gen(gridSpacing:int, pos:Vector2) -> void:
 func pick_spawn_locations(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> Array[Vector2i]:
 	var spawnLocations:Array[Vector2i]
 	var sortedKeys:Array[Vector2i] = playfield.keys()
-	sortedKeys.sort_custom(sort_vectors_col)
+	sortedKeys.sort_custom(sort_vectors_row_reverse)
 	
 	# selects unoccupied tiles at the top of each column
-	var currentCol:int = -1
+	var currentRow:int = -1
 	for key:Vector2i in sortedKeys:
-		if key.x != currentCol:
-			currentCol = key.x
+		if key.y != currentRow:
+			currentRow = key.y
 			if playfieldOccupation[key] == GlobalEnums.Occupation.EMPTY:
 				spawnLocations.append(key)
 	return spawnLocations
@@ -50,6 +50,7 @@ func generate_rect_grid(numRows:int, numCols:int) -> void:
 			var newTile:TileNode = tileScene.instantiate()
 			add_child(newTile)
 			playfield[Vector2i(row, col)] = newTile
+			newTile.init_tile(Vector2i(row, col))
 			newTile.position = Vector2(row*tileSpacing, col*tileSpacing) + position
 
 # helper functions
@@ -57,6 +58,11 @@ func sort_vectors_row(a: Vector2i, b: Vector2i) -> bool:
 	if a.y == b.y:
 		return a.x < b.x
 	return a.y < b.y
+
+func sort_vectors_row_reverse(a: Vector2i, b: Vector2i) -> bool:
+	if a.y == b.y:
+		return a.x > b.x
+	return a.y > b.y
 
 func sort_vectors_col(a: Vector2i, b: Vector2i) -> bool:
 	if a.x == b.x:

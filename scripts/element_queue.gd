@@ -13,23 +13,33 @@ var displayFull:bool = false:
 	set(value):
 		displayFull = value
 		update_visual_list()
+var source:GlobalEnums.ElementSource
 
 signal elementSignalBubble
 signal elementQueueChanged
 
-func push_element(element:Element) -> void:
+func push_element(elementString:String) -> void:
+	var v = elementString2Element.string_to_element(elementString)
+	if v is not GDScript:
+		return
+	var value:GDScript = v
+	var element:Element = value.new(source)
+	
 	var popNow:bool = element.on_creation()
 	if not popNow:
 		elementQueue.push_back(element)
 		element.elementSignal.connect(_element_action_signal_bubbler)
 	update_visual_list()
 
-func pop_element(_index:int = 0) -> void:
+func pop_element(_index:int = 0, _triggerEffect = true) -> void:
 	if queueSize == 0 or _index >= queueSize:
 		return
 	var element:Element = elementQueue[_index]
-	var popNow:bool = element.on_pop()
-	if popNow:
+	if _triggerEffect:
+		var popNow:bool = element.on_pop()
+		if popNow:
+			elementQueue.pop_at(_index)
+	else: 
 		elementQueue.pop_at(_index)
 	update_visual_list()
 
@@ -55,14 +65,13 @@ func iterate_stack() -> void:
 func check_reaction(i:int) -> bool:
 	if (i + 1) >= queueSize:
 		return false
-	var reaction = elementReactionTable.getReaction(elementQueue[i].elementName, elementQueue[i+1].elementName)
+	var reaction:String = elementReactionTable.getReaction(elementQueue[i].elementName, elementQueue[i+1].elementName)
 	if reaction == "":
 		return false
 	
-	var new_element = elementString2Element.string_to_element(reaction)
-	pop_element(i+1)
-	pop_element(i)
-	push_element(new_element)
+	pop_element(i+1, false)
+	pop_element(i, false)
+	push_element(reaction)
 	return true
 
 func update_visual_list():
@@ -73,5 +82,5 @@ func _on_end_turn():
 	iterate_stack()
 	pop_element()
 
-func _element_action_signal_bubbler(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary) -> void:
+func _element_action_signal_bubbler(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	elementSignalBubble.emit(target, type, tags)

@@ -8,6 +8,18 @@ class_name TileNode
 @onready var sprite = %Sprite2D
 @onready var elementQueue:ElementQueue = %ElementQueue
 
+var location:Vector2i
+
+func _ready() -> void:
+	elementQueue.elementSignalBubble.connect(_on_action_event)
+	elementQueue.source = GlobalEnums.ElementSource.TILE
+	if maxStates != tileTextures.size():
+		push_warning("tile: max number of states does not match number of textures")
+	update_sprite()
+
+func init_tile(loc:Vector2i):
+	location = loc
+
 func update_sprite() -> void:
 	sprite.texture = tileTextures[currentState]
 
@@ -21,28 +33,21 @@ func change_currentState(state: int) -> void:
 	
 	update_sprite()
 
-func _ready() -> void:
-	elementQueue.elementSignalBubble.connect(_on_element_action_event)
-	if maxStates != tileTextures.size():
-		push_warning("tile: max number of states does not match number of textures")
-	update_sprite()
-
 func _on_end_turn() -> void:
 	elementQueue._on_end_turn()
 
-func _on_element_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary) -> void:
+func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	if not target == GlobalEnums.Target.PARENT:
-		GlobalSignalBus.elementActionSignalGlobal.emit(target, type, tags)
+		tags.merge({"location" : location})
+		GlobalSignalBus.globalActionRequest.emit(target, type, tags)
 		return
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			var newElement:Element = Element_Fire.new()
-			elementQueue.push_element(newElement)
+			elementQueue.push_element("fire")
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-			var newElement:Element = Element_Water.new()
-			elementQueue.push_element(newElement)
+			elementQueue.push_element("water")
 		if event.button_index == MOUSE_BUTTON_MIDDLE and event.pressed:
 			elementQueue.pop_element()
 		change_currentState(elementQueue.queueSize)

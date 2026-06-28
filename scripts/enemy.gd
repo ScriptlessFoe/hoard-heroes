@@ -2,31 +2,15 @@ extends Node2D
 class_name EnemyNode
 
 enum MovementActions { # what to do for different kinds of tile occupation
-	MOVE,
 	AVOID,
 	STOP
 }
 
 @export var moveSteps:int = 2
-@export var movementPattern:Dictionary[Vector2i, Dictionary] = {
-	Vector2i(0, 1) : {
-		GlobalEnums.Occupation.EMPTY : MovementActions.MOVE,
-		GlobalEnums.Occupation.HAZARD : MovementActions.MOVE,
-		GlobalEnums.Occupation.ENEMY : MovementActions.AVOID,
-		GlobalEnums.Occupation.OBJECT : MovementActions.STOP,
-	},
-	Vector2i(1, 1) : {
-		GlobalEnums.Occupation.EMPTY : MovementActions.MOVE,
-		GlobalEnums.Occupation.HAZARD : MovementActions.MOVE,
-		GlobalEnums.Occupation.ENEMY : MovementActions.AVOID,
-		GlobalEnums.Occupation.OBJECT : MovementActions.STOP,
-	},
-	Vector2i(-1, 1) : {
-		GlobalEnums.Occupation.EMPTY : MovementActions.MOVE,
-		GlobalEnums.Occupation.HAZARD : MovementActions.MOVE,
-		GlobalEnums.Occupation.ENEMY : MovementActions.AVOID,
-		GlobalEnums.Occupation.OBJECT : MovementActions.STOP,
-	}
+@export var movementPattern:Dictionary[Vector2i, MovementActions] = {
+	Vector2i(-1, 0) : MovementActions.AVOID,
+	Vector2i(-1, 1) : MovementActions.AVOID,
+	Vector2i(-1, -1) : MovementActions.STOP
 }
 @export var maxHealth:int = 100
 
@@ -42,6 +26,7 @@ var location:Vector2i
 
 func _ready() -> void:
 	elementQueue.elementSignalBubble.connect(_on_action_event)
+	elementQueue.source = GlobalEnums.ElementSource.ENEMY
 	
 	health = maxHealth
 	stepCount = moveSteps
@@ -57,56 +42,78 @@ func take_damage(damage:int) -> void:
 	healthBar.update_health_bar(health, maxHealth)
 	
 	if health <= 0:
-		queue_free()
+		GlobalSignalBus.enemyDeathSignal.emit(identifer)
+		queue_free() 
 
-func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> Dictionary[Vector2i, GlobalEnums.Occupation]:
+func add_steps(steps:int) -> void:
+	stepCount += steps
+
+func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
 	stepCount -= 1
 	if stepCount <= 0:
-		var result = move(playfieldOccupation)
-		if typeof(result) == TYPE_DICTIONARY:
-			playfieldOccupation = result
-			stepCount = moveSteps
+		for moveVector:Vector2i in movementPattern:
+			var action:MovementActions = movementPattern[moveVector]
+			if move(moveVector, playfieldOccupation):
+				stepCount = moveSteps
+				break
+			else:
+				if action == MovementActions.AVOID:
+					continue
+				if action == MovementActions.STOP:
+					break
+
+func move(moveVector:Vector2i, playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> bool:
+	if not playfieldOccupation.has(location + moveVector):
+		return false
 	
-	return playfieldOccupation
+	var tileOccupation:GlobalEnums.Occupation = playfieldOccupation[location + moveVector]
+	if tileOccupation != GlobalEnums.Occupation.EMPTY:
+		return false
+	
+	playfieldOccupation[location] = GlobalEnums.Occupation.EMPTY 
+	playfieldOccupation[location + moveVector] = GlobalEnums.Occupation.ENEMY
+	location = location + moveVector
+	return true
 
-func move(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> Variant: # consider changing this to return a valid movement vector instead
-	for moveVector:Vector2i in movementPattern:
-		if not playfieldOccupation.has(location + moveVector):
-			continue
-		
-		var tileOccupation:GlobalEnums.Occupation = playfieldOccupation[location + moveVector]
-		var action = movementPattern[moveVector][tileOccupation]
-		
-		if action == MovementActions.MOVE:
-			playfieldOccupation[location] = GlobalEnums.Occupation.EMPTY # danger - may set a hazard tile's occupation to empty
-			playfieldOccupation[location + moveVector] = GlobalEnums.Occupation.ENEMY
-			location = location + moveVector
-			return playfieldOccupation
-		if action == MovementActions.AVOID:
-			continue
-		if action == MovementActions.STOP:
-			return false
-		
-	return false
-
-func _on_end_turn(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> Dictionary[Vector2i, GlobalEnums.Occupation]:
+func _on_end_turn(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
 	elementQueue._on_end_turn()
-	playfieldOccupation = perform_step(playfieldOccupation)
-	return playfieldOccupation
+	if not is_queued_for_deletion(): # prevent stepping after dying
+		perform_step(playfieldOccupation)
 
-func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary) -> void:
+func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	if not target == GlobalEnums.Target.PARENT:
-		GlobalSignalBus.globalElementActionRequest.emit(target, type, tags)
+		tags.merge({"location" : location})
+		GlobalSignalBus.globalActionRequest.emit(target, type, tags)
 		return
+	match type:
+		GlobalEnums.Type.DAMAGE:
+			if tags.has("value"):
+				take_damage(tags["value"])
+			else:
+				print("missing value tag: ", tags)
+		GlobalEnums.Type.MOVE:
+			if tags.has("value") and tags.has("occupation"):
+				move(tags["value"], tags["occupation"])
+			else:
+				print("missing value or occupation tag: ", tags)
+		GlobalEnums.Type.SLOW:
+			if tags.has("value"):
+				add_steps(tags["value"])
+			else:
+				print("missing value tag: ", tags)
+		GlobalEnums.Type.ELEMENT:
+			if tags.has("value") and tags.has("type"):
+				for _i in range(tags["value"]):
+					elementQueue.push_element(tags["type"])
+			else:
+				print("missing value or type tag: ", tags)
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			var newElement:Element = Element_Fire.new()
-			elementQueue.push_element(newElement)
+			elementQueue.push_element("fire")
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-			var newElement:Element = Element_Water.new()
-			elementQueue.push_element(newElement)
+			elementQueue.push_element("water")
 		if event.button_index == MOUSE_BUTTON_MIDDLE and event.pressed:
 			elementQueue.pop_element()
 

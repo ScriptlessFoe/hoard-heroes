@@ -9,6 +9,7 @@ var enemyCount: int:
 	get:
 		return enemies.size()
 var unusedIds:Array[int]
+var queueEnemyDeletion:bool = false
 
 func init_enemy_gen() -> void:
 	pass
@@ -49,4 +50,16 @@ func update_enemy_locations() -> void:
 
 func resolve_enemies(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
 	for id:int in enemies:
-		playfieldOccupation = enemies[id]._on_end_turn(playfieldOccupation)
+		enemies[id]._on_end_turn(playfieldOccupation)
+	if queueEnemyDeletion:
+		_delete_enemies()
+
+func _delete_enemies() -> void:
+	for id:int in unusedIds:
+		enemies.erase(id)
+	update_enemy_locations()
+
+# signals
+func _on_enemy_death(id:int):
+	queueEnemyDeletion = true
+	unusedIds.push_back(id)

@@ -20,5 +20,4 @@ func on_pop() -> bool:
 
 # returns false if stays on stack, return true if pops
 func on_stay() -> bool:
-	
 	return popOnStay
