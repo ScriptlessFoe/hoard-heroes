@@ -24,7 +24,22 @@ var elementSpritesDict:Dictionary = {
 	
 }
 
+var borderSpritesDict:Dictionary = {
+	# base elements
+	"air" : preload("res://textures/borders/air border.png"),
+	"cold" : preload("res://textures/borders/cold_border.png"),
+	"earth" : preload("res://textures/borders/earth_border.png"),
+	"fire" : preload("res://textures/borders/fire_border.png"),
+	"lightning" : preload("res://textures/borders/lightning_border.png"),
+	"water" : preload("res://textures/borders/water_border.png")
+}
+
 func get_element_sprite(elementName:String) -> Texture2D:
 	if elementSpritesDict.has(elementName):
 		return elementSpritesDict[elementName]
 	return elementSpritesDict["air"]
+
+func get_border_sprite(elementName:String) -> Texture2D:
+	if borderSpritesDict.has(elementName):
+		return borderSpritesDict[elementName]
+	return borderSpritesDict["air"]

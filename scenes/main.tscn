@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://b3rhwb148siso" path="res://scenes/tile.tscn" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dxhl8ao1a2qct" path="res://scenes/enemy.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://c4cuoc5swwn2u" path="res://scenes/enemy_generator.tscn" id="4_tefeu"]
+[ext_resource type="PackedScene" uid="uid://bpmy003klgc8q" path="res://scenes/applier_group_generator.tscn" id="6_tipki"]
+[ext_resource type="PackedScene" uid="uid://dckguveh5qnl6" path="res://scenes/applier_group.tscn" id="7_o6xl0"]
 
 [node name="Main" type="Node" unique_id=183376148]
 script = ExtResource("1_jyhfs")
@@ -13,12 +15,16 @@ script = ExtResource("1_jyhfs")
 [node name="Playfield Manager" type="Node" parent="." unique_id=327342807]
 script = ExtResource("2_tbgi4")
 
-[node name="Grid Generator" parent="Playfield Manager" unique_id=1412709818 instance=ExtResource("2_sugp2")]
-unique_name_in_owner = true
-
 [node name="Enemy Generator" parent="Playfield Manager" unique_id=663280360 instance=ExtResource("4_tefeu")]
 unique_name_in_owner = true
 enemyScenes = Array[PackedScene]([ExtResource("4_tbgi4")])
+
+[node name="Grid Generator" parent="Playfield Manager" unique_id=1412709818 instance=ExtResource("2_sugp2")]
+unique_name_in_owner = true
+
+[node name="ApplierGroup Generator" parent="Playfield Manager" unique_id=430096598 instance=ExtResource("6_tipki")]
+unique_name_in_owner = true
+applierGroupScene = ExtResource("7_o6xl0")
 
 [node name="Playfield Marker" type="Marker2D" parent="Playfield Manager" unique_id=2110348500]
 unique_name_in_owner = true
@@ -30,11 +36,6 @@ position = Vector2(189, 251)
 [node name="Enemy" parent="." unique_id=1044233174 instance=ExtResource("4_tbgi4")]
 position = Vector2(186, 535)
 moveSteps = 2
-movementPattern = Dictionary[Vector2i, int]({
-Vector2i(-1, -1): 1,
-Vector2i(-1, 0): 0,
-Vector2i(-1, 1): 0
-})
 maxHealth = 100
 
 [node name="End turn button" type="Button" parent="." unique_id=2021082265]

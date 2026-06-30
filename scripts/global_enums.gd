@@ -12,7 +12,7 @@ enum Type {
 	DAMAGE, ## "value" : int to define damage (maybe eventually damage types for weakness thingies?)
 	MOVE, ## "value" : Vector2Di to define movement. only applies to enemies. "occupation" : Dict to provide current board occupation
 	SLOW, ## "value" : int to define steps to add. only applies to enemies.
-	ELEMENT ## "value" : int to define how many elements to add. "type" : String to specify type
+	ELEMENT ## "value" : int to define how many elements to add. "type" : String to specify type of element
 }
 
 enum Occupation { ## used for playfield occupation.

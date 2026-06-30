@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dckguveh5qnl6"]
+
+[ext_resource type="Script" uid="uid://dbvxsv437v05t" path="res://scripts/applier_group.gd" id="1_o87jh"]
+[ext_resource type="PackedScene" uid="uid://kllds1u4wh3p" path="res://scenes/border_sprite.tscn" id="2_xtoso"]
+
+[node name="ApplierGroup" type="Node2D" unique_id=501698357]
+script = ExtResource("1_o87jh")
+borderSpriteScene = ExtResource("2_xtoso")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1729433208]
+unique_name_in_owner = true
+collision_layer = 2
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

@@ -30,6 +30,12 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 
+[layer_names]
+
+2d_physics/layer_1="Playfield"
+2d_physics/layer_2="ApplierGroups"
+2d_physics/layer_3="UI"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

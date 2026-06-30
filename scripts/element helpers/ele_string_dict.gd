@@ -1,7 +1,7 @@
 extends Resource
 class_name String2Element
 
-@export var stringDict:Dictionary[String, GDScript] = {
+var stringDict:Dictionary[String, GDScript] = {
 	# base elements
 	"air" : Element_Air,
 	"cold" : Element_Cold,
@@ -24,7 +24,7 @@ class_name String2Element
 	
 }
 
-## returns GDScrpit if valid, null if invalid
+## returns GDScript if valid, null if invalid
 func string_to_element(string:String) -> Variant:
 	if stringDict.has(string):
 		return stringDict[string]

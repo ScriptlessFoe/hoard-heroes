@@ -1,0 +1,102 @@
+extends Node2D
+class_name ApplierGroup
+
+@export var borderSpriteScene:PackedScene
+
+@onready var area2d:Area2D = %Area2D
+
+var tileSpacing:int
+var tileSize:Vector2:
+	get:
+		return Vector2(tileSpacing, tileSpacing)
+var originalPos:Vector2
+var gridOffset:Vector2
+
+var isDragging = false
+var isHoveringGrid = false
+
+var appliers:Dictionary[Vector2i, String]
+var overlappingAreasCount:int = 0
+
+func init_applier_group(tileSpace:int, pos:Vector2, offset:Vector2, apps:Dictionary[Vector2i, String]) -> void: # will eventually set up parameters like shape and element type, as a dict?
+	tileSpacing = tileSpace
+	originalPos = pos
+	gridOffset = offset
+	appliers = apps
+	
+	global_position = originalPos
+	setup_border_sprites()
+
+func _process(_delta: float) -> void:
+	if not isDragging:
+		return
+		
+	if isHoveringGrid:
+		var proposedSnap:Vector2 = (get_global_mouse_position() - gridOffset).snapped(tileSize) + gridOffset
+		if is_position_valid(proposedSnap):
+			global_position = proposedSnap
+			return
+	
+	global_position = get_global_mouse_position()
+
+# extra check to prevent not dragging
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if not event.pressed:
+			release_applier()
+
+# check if the position the group is being moved to will snap to the field
+func is_position_valid(test_global_position: Vector2) -> bool:
+	var spaceState:PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
+	var overlapFound:bool = false
+	
+	# query each child to see if one will intersect the playfield after the snap
+	for child in area2d.get_children():
+		if child is CollisionShape2D: 
+			var query:PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
+			query.shape = child.shape
+			
+			# form query 
+			var child_global_pos = test_global_position + child.position
+			query.transform = Transform2D(0, child_global_pos)
+			
+			query.collision_mask = area2d.collision_mask 
+			query.collide_with_areas = true
+			query.collide_with_bodies = false
+			
+			var results = spaceState.intersect_shape(query)
+			
+			if not results.is_empty():
+				overlapFound = true
+				break
+				
+	return overlapFound
+
+func setup_border_sprites():
+	for location:Vector2i in appliers:
+		var newBorder:BorderSprite = borderSpriteScene.instantiate()
+		area2d.add_child(newBorder)
+		newBorder.init_border_sprite(appliers[location])
+		newBorder.position = Vector2(location.x*tileSpacing, location.y*tileSpacing)
+
+func release_applier() -> void: # add detection for when dropped onto valid tiles
+	isDragging = false
+	if not isHoveringGrid:
+		global_position = originalPos 
+
+# basic dragging
+func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			isDragging = true
+		else:
+			release_applier()
+
+func _on_area_2d_area_entered(_area: Area2D) -> void:
+	isHoveringGrid = true
+	overlappingAreasCount += 1
+
+func _on_area_2d_area_exited(_area: Area2D) -> void:
+	overlappingAreasCount -= 1
+	if overlappingAreasCount == 0:
+		isHoveringGrid = false

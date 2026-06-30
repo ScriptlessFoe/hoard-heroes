@@ -1,7 +1,9 @@
 extends Element
 class_name Element_Cold
 
-func _init() -> void:
+func _init(src:GlobalEnums.ElementSource) -> void:
+	source = src
+	
 	elementName = "cold"
 	
 	popOnCreation = false

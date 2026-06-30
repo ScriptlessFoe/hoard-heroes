@@ -4,6 +4,7 @@ extends Node
 
 @onready var gridGenerator:GridGenerator = %"Grid Generator"
 @onready var enemyGenerator:EnemyGenerator = %"Enemy Generator"
+@onready var applierGroupGenerator:ApplierGroupGenerator = %"ApplierGroup Generator"
 @onready var marker:Marker2D = %"Playfield Marker"
 @onready var endTurnButton:Button = %"End turn button"
 
@@ -28,6 +29,8 @@ func _ready() -> void:
 	
 	gridGenerator.init_grid_gen(gridSpacing, position)
 	enemyGenerator.init_enemy_gen()
+	applierGroupGenerator.init_applier_gen(gridSpacing, position)
+	
 	
 	playfieldOccupation = gridGenerator.generate_playgrid()
 
