@@ -41,16 +41,24 @@ func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dic
 		tags.merge({"location" : location})
 		GlobalSignalBus.globalActionRequest.emit(target, type, tags)
 		return
+	match type:
+		GlobalEnums.Type.ELEMENT:
+			if tags.has("value") and tags.has("element"):
+				for _i in range(tags["value"]):
+					elementQueue.push_element(tags["element"])
+			else:
+				print("missing value or type tag: ", tags)
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			elementQueue.push_element("fire")
-		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-			elementQueue.push_element("water")
-		if event.button_index == MOUSE_BUTTON_MIDDLE and event.pressed:
-			elementQueue.pop_element()
-		change_currentState(elementQueue.queueSize)
+	pass
+	#if event is InputEventMouseButton:
+		#if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			#elementQueue.push_element("fire")
+		#if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			#elementQueue.push_element("water")
+		#if event.button_index == MOUSE_BUTTON_MIDDLE and event.pressed:
+			#elementQueue.pop_element()
+		#change_currentState(elementQueue.queueSize)
 
 func _on_element_queue_changed(_elementQueue:Array[Element], _displayFull:bool) -> void:
 	change_currentState(elementQueue.queueSize)

@@ -3,46 +3,62 @@
 [ext_resource type="Script" uid="uid://djwuxh6fmpmg1" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cqyjlyy5oogbg" path="res://scenes/grid_generator.tscn" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://e37tk4fccvio" path="res://scripts/playfield_manager.gd" id="2_tbgi4"]
-[ext_resource type="PackedScene" uid="uid://b3rhwb148siso" path="res://scenes/tile.tscn" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dxhl8ao1a2qct" path="res://scenes/enemy.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://c4cuoc5swwn2u" path="res://scenes/enemy_generator.tscn" id="4_tefeu"]
 [ext_resource type="PackedScene" uid="uid://bpmy003klgc8q" path="res://scenes/applier_group_generator.tscn" id="6_tipki"]
 [ext_resource type="PackedScene" uid="uid://dckguveh5qnl6" path="res://scenes/applier_group.tscn" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://dnh667p3yg4q7" path="res://scripts/game_ui.gd" id="8_tipki"]
 
 [node name="Main" type="Node" unique_id=183376148]
 script = ExtResource("1_jyhfs")
 
-[node name="Playfield Manager" type="Node" parent="." unique_id=327342807]
+[node name="Game Manager" type="Node" parent="." unique_id=1987732283]
+
+[node name="Playfield Manager" type="Node" parent="Game Manager" unique_id=327342807]
 script = ExtResource("2_tbgi4")
 
-[node name="Enemy Generator" parent="Playfield Manager" unique_id=663280360 instance=ExtResource("4_tefeu")]
+[node name="Enemy Generator" parent="Game Manager/Playfield Manager" unique_id=663280360 instance=ExtResource("4_tefeu")]
 unique_name_in_owner = true
 enemyScenes = Array[PackedScene]([ExtResource("4_tbgi4")])
 
-[node name="Grid Generator" parent="Playfield Manager" unique_id=1412709818 instance=ExtResource("2_sugp2")]
+[node name="Grid Generator" parent="Game Manager/Playfield Manager" unique_id=1412709818 instance=ExtResource("2_sugp2")]
 unique_name_in_owner = true
 
-[node name="ApplierGroup Generator" parent="Playfield Manager" unique_id=430096598 instance=ExtResource("6_tipki")]
+[node name="ApplierGroup Generator" parent="Game Manager/Playfield Manager" unique_id=430096598 instance=ExtResource("6_tipki")]
 unique_name_in_owner = true
 applierGroupScene = ExtResource("7_o6xl0")
 
-[node name="Playfield Marker" type="Marker2D" parent="Playfield Manager" unique_id=2110348500]
+[node name="Playfield Marker" type="Marker2D" parent="Game Manager/Playfield Manager" unique_id=2110348500]
 unique_name_in_owner = true
 position = Vector2(565, 271)
 
-[node name="Tile" parent="." unique_id=1796337754 instance=ExtResource("3_jyhfs")]
-position = Vector2(189, 251)
+[node name="Player Handler" type="Node" parent="Game Manager" unique_id=628961941]
 
-[node name="Enemy" parent="." unique_id=1044233174 instance=ExtResource("4_tbgi4")]
-position = Vector2(186, 535)
-moveSteps = 2
-maxHealth = 100
+[node name="Game UI" type="Control" parent="Game Manager/Player Handler" unique_id=816921752]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("8_tipki")
 
-[node name="End turn button" type="Button" parent="." unique_id=2021082265]
+[node name="End turn button" type="Button" parent="Game Manager/Player Handler/Game UI" unique_id=2021082265]
 unique_name_in_owner = true
+layout_mode = 1
 anchors_preset = -1
 offset_left = 147.0
 offset_top = 383.0
 offset_right = 230.0
 offset_bottom = 414.0
 text = "end turn"
+
+[node name="Spawn appliers" type="Button" parent="Game Manager/Player Handler/Game UI" unique_id=1606487837]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1667.0
+offset_top = 462.0
+offset_right = 1834.0
+offset_bottom = 493.0
+text = "spawn applier group"
+
+[connection signal="pressed" from="Game Manager/Player Handler/Game UI/End turn button" to="Game Manager/Player Handler/Game UI" method="_on_end_turn_button_pressed"]
+[connection signal="button_down" from="Game Manager/Player Handler/Game UI/Spawn appliers" to="Game Manager/Player Handler/Game UI" method="_on_spawn_appliers_button_down"]

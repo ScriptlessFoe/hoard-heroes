@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://kllds1u4wh3p" path="res://scenes/border_sprite.tscn" id="2_xtoso"]
 
 [node name="ApplierGroup" type="Node2D" unique_id=501698357]
+z_index = 2
 script = ExtResource("1_o87jh")
 borderSpriteScene = ExtResource("2_xtoso")
 

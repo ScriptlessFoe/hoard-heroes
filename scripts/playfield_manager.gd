@@ -6,21 +6,19 @@ extends Node
 @onready var enemyGenerator:EnemyGenerator = %"Enemy Generator"
 @onready var applierGroupGenerator:ApplierGroupGenerator = %"ApplierGroup Generator"
 @onready var marker:Marker2D = %"Playfield Marker"
-@onready var endTurnButton:Button = %"End turn button"
 
 var position:
 	get: 
 		return marker.position
 var globalActionSignal:Signal = GlobalSignalBus.globalActionRequest
 var enemyDeathSignal:Signal = GlobalSignalBus.enemyDeathSignal
+var endTurnSignal:Signal = GlobalSignalBus.endTurnSignal
 
-var endTurnSignal:Signal
 var turnNumber:int
 var playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]
 
 # initialization functions
 func _ready() -> void:
-	endTurnSignal = endTurnButton.pressed
 	turnNumber = 0
 	
 	endTurnSignal.connect(_on_end_turn)
@@ -53,7 +51,7 @@ func propagate_action_enemy(location:Vector2i, type:GlobalEnums.Type, tags:Dicti
 	enemy._on_action_event(GlobalEnums.Target.PARENT, type, tags)
 
 func propagate_action_tile(location:Vector2i, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
-	if not gridGenerator.has(location):
+	if not gridGenerator.playfield.has(location):
 		return
 	var tile:TileNode = gridGenerator.playfield[location]
 	
@@ -71,7 +69,7 @@ func _on_end_turn() -> void:
 	gridGenerator.resolve_playfield()
 	
 	if turnNumber % 5 == 0:
-		spawn_new_enemies(3)
+		spawn_new_enemies(2)
 	
 	update_enemy_visual_positions()
 	turnNumber += 1

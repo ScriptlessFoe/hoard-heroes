@@ -9,7 +9,8 @@ var tileSpacing:int
 var tileSize:Vector2:
 	get:
 		return Vector2(tileSpacing, tileSpacing)
-var originalPos:Vector2
+var gridPosition:Vector2
+var originalPosition:Vector2
 var gridOffset:Vector2
 
 var isDragging = false
@@ -18,13 +19,14 @@ var isHoveringGrid = false
 var appliers:Dictionary[Vector2i, String]
 var overlappingAreasCount:int = 0
 
-func init_applier_group(tileSpace:int, pos:Vector2, offset:Vector2, apps:Dictionary[Vector2i, String]) -> void: # will eventually set up parameters like shape and element type, as a dict?
+func init_applier_group(tileSpace:int, gridPos, orgPos:Vector2, offset:Vector2, apps:Dictionary[Vector2i, String]) -> void: # will eventually set up parameters like shape and element type, as a dict?
 	tileSpacing = tileSpace
-	originalPos = pos
+	gridPosition = gridPos
+	originalPosition = orgPos
 	gridOffset = offset
 	appliers = apps
 	
-	global_position = originalPos
+	global_position = originalPosition
 	setup_border_sprites()
 
 func _process(_delta: float) -> void:
@@ -79,10 +81,21 @@ func setup_border_sprites():
 		newBorder.init_border_sprite(appliers[location])
 		newBorder.position = Vector2(location.x*tileSpacing, location.y*tileSpacing)
 
-func release_applier() -> void: # add detection for when dropped onto valid tiles
+func release_applier() -> void:
 	isDragging = false
 	if not isHoveringGrid:
-		global_position = originalPos 
+		global_position = originalPosition 
+		return
+	
+	# dropped onto the grid
+	var relativePos:Vector2 = global_position - gridPosition
+	var gridLoc:Vector2i = Vector2i(round(relativePos.x/tileSpacing), round(relativePos.y/tileSpacing))
+	
+	var tags:Dictionary[String, Variant] = {"location":gridLoc, "area":appliers.keys(), "value":1, "element":appliers.values().front()}
+	# currently only accounts for appliers consisting entirely of a single element
+	GlobalSignalBus.globalActionRequest.emit(GlobalEnums.Target.AREA, GlobalEnums.Type.ELEMENT, tags)
+	
+	queue_free()
 
 # basic dragging
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
