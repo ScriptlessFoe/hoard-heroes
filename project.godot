@@ -22,6 +22,7 @@ GlobalSignalBus="*uid://d23t33g43n1on"
 
 [debug]
 
+gdscript/warnings/unused_signal=0
 gdscript/warnings/integer_division=0
 
 [display]

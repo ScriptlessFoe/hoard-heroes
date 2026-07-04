@@ -1,10 +1,11 @@
 extends Marker2D
 class_name ElementSpriteGen
 
+@export var queueWidth:int = 100
+@export var spacingSize:int = 25
+@export var iconScale:float = 0.1
+
 var elementSpriteLoader:ElementSpriteLoader = ElementSpriteLoader.new()
-var queueWidth:int = 100
-var spacingSize:int = 25
-var iconScale:float = 0.1
 
 func show_short_queue(elementQueue:Array[Element]) -> void:
 	delete_children()

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cgq3tog84qlbp" path="res://scripts/element helpers/ele_q_sprite_generator.gd" id="2_78l2h"]
 
 [node name="ElementQueue" type="Node2D" unique_id=394779179]
+z_index = 1
 script = ExtResource("1_ici88")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=738117710]

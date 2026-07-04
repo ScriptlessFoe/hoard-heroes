@@ -69,8 +69,8 @@ func check_reaction(i:int) -> bool:
 	if reaction == "":
 		return false
 	
-	pop_element(i+1, false)
-	pop_element(i, false)
+	pop_element(i+1)
+	pop_element(i)
 	push_element(reaction)
 	return true
 

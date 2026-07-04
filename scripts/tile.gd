@@ -2,13 +2,15 @@ extends Node2D
 class_name TileNode
 
 @export var currentState:int = 0
-@export var maxStates:int = 10
 @export var tileTextures:Array[Texture] = []
+var maxStates:int:
+	get: return tileTextures.size()
 
-@onready var sprite = %Sprite2D
+@onready var sprite:Sprite2D = %Sprite2D
 @onready var elementQueue:ElementQueue = %ElementQueue
 
 var location:Vector2i
+var spriteOpacity:float = 0.5
 
 func _ready() -> void:
 	elementQueue.elementSignalBubble.connect(_on_action_event)
@@ -22,14 +24,12 @@ func init_tile(loc:Vector2i):
 
 func update_sprite() -> void:
 	sprite.texture = tileTextures[currentState]
+	sprite.self_modulate.a = spriteOpacity
 
 func change_currentState(state: int) -> void:
 	currentState = state
 	
-	if currentState < 0:
-		currentState = 0
-	if currentState >= maxStates:
-		currentState = maxStates-1
+	clamp(currentState, 0, maxStates)
 	
 	update_sprite()
 
@@ -61,11 +61,15 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 		#change_currentState(elementQueue.queueSize)
 
 func _on_element_queue_changed(_elementQueue:Array[Element], _displayFull:bool) -> void:
-	change_currentState(elementQueue.queueSize)
+	# change_currentState(elementQueue.queueSize)
 	update_sprite()
 
 func _on_area_2d_mouse_entered() -> void:
 	elementQueue.displayFull = true
+	spriteOpacity = 1
+	update_sprite()
 
 func _on_area_2d_mouse_exited() -> void:
 	elementQueue.displayFull = false
+	spriteOpacity = 0.5
+	update_sprite()

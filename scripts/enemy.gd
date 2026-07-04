@@ -20,6 +20,7 @@ enum MovementActions { # what to do for different kinds of tile occupation
 
 var health:int
 var stepCount:int
+var isInEndZone:bool = false
 
 var identifer:int
 var location:Vector2i
@@ -51,6 +52,10 @@ func add_steps(steps:int) -> void:
 func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
 	stepCount -= 1
 	if stepCount <= 0:
+		if isInEndZone:
+			GlobalSignalBus.enemyReachedHoard.emit(identifer)
+			queue_free()
+		
 		for moveVector:Vector2i in movementPattern:
 			var action:MovementActions = movementPattern[moveVector]
 			if move(moveVector, playfieldOccupation):
@@ -73,6 +78,7 @@ func move(moveVector:Vector2i, playfieldOccupation:Dictionary[Vector2i, GlobalEn
 	playfieldOccupation[location] = GlobalEnums.Occupation.EMPTY 
 	playfieldOccupation[location + moveVector] = GlobalEnums.Occupation.ENEMY
 	location = location + moveVector
+	isInEndZone = false # assume movement places enemy outside of end zone
 	return true
 
 func _on_end_turn(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:

@@ -5,3 +5,4 @@ signal globalActionRequest(target:GlobalEnums.Target, type:GlobalEnums.Type, tag
 signal enemyDeathSignal(id:int)
 signal endTurnSignal
 signal spawnApplierGroup(applierPos:Vector2, apps:Dictionary[Vector2i, String])
+signal enemyReachedHoard(id:int)

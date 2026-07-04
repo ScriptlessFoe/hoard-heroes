@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bidcsvgckuexc"
-path="res://.godot/imported/8.jpg-262be50f108d7c0ea3fc24d0ae19ba7a.ctex"
+uid="uid://ip4bpdpgg2t0"
+path="res://.godot/imported/curtains bright.png-4071b266d87e8cb507ab7a5ba657d384.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/8.jpg"
-dest_files=["res://.godot/imported/8.jpg-262be50f108d7c0ea3fc24d0ae19ba7a.ctex"]
+source_file="res://textures/curtains bright.png"
+dest_files=["res://.godot/imported/curtains bright.png-4071b266d87e8cb507ab7a5ba657d384.ctex"]
 
 [params]
 
