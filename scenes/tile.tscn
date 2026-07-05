@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://b3rhwb148siso"]
 
-[ext_resource type="Script" uid="uid://blw64vtim065f" path="res://scripts/tile.gd" id="1_jm5cm"]
+[ext_resource type="Script" uid="uid://blw64vtim065f" path="res://scripts/main control/game control/playfield control/tile.gd" id="1_jm5cm"]
 [ext_resource type="Texture2D" uid="uid://bejibpv5ke32o" path="res://textures/tile indicator.png" id="2_q7utx"]
+[ext_resource type="Texture2D" uid="uid://c44vw841s7bi0" path="res://textures/tile indicator yellow.png" id="3_q7utx"]
 [ext_resource type="PackedScene" uid="uid://d10od02kpqxgr" path="res://scenes/element_queue.tscn" id="12_jm5cm"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jy7pm"]
@@ -12,7 +13,7 @@ size = Vector2(104, 104)
 [node name="Tile" type="Node2D" unique_id=1796337754]
 z_index = 10
 script = ExtResource("1_jm5cm")
-tileTextures = Array[Texture]([ExtResource("2_q7utx")])
+tileTextures = Array[Texture]([ExtResource("2_q7utx"), ExtResource("3_q7utx")])
 
 [node name="ElementQueue" parent="." unique_id=394779179 instance=ExtResource("12_jm5cm")]
 unique_name_in_owner = true

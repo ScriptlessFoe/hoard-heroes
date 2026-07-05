@@ -1,8 +1,11 @@
 extends Marker2D
 class_name ElementSpriteGen
 
-@export var queueWidth:int = 100
-@export var spacingSize:int = 25
+@export var queueWidth:float = 75
+@export var elementsPerLine:int = 4
+var spacingSize:float:
+	get:
+		return queueWidth / (elementsPerLine - 1)
 @export var iconScale:float = 0.1
 
 var elementSpriteLoader:ElementSpriteLoader = ElementSpriteLoader.new()
@@ -10,8 +13,8 @@ var elementSpriteLoader:ElementSpriteLoader = ElementSpriteLoader.new()
 func show_short_queue(elementQueue:Array[Element]) -> void:
 	delete_children()
 	var length:int = elementQueue.size()
-	if length > 5:
-		length = 5
+	if length > elementsPerLine:
+		length = elementsPerLine
 	for i in range(length):
 		var new_sprite:Sprite2D = Sprite2D.new()
 		add_child(new_sprite)
@@ -28,7 +31,7 @@ func show_long_queue(elementQueue:Array[Element]) -> void:
 		add_child(new_sprite)
 		new_sprite.texture = elementSpriteLoader.get_element_sprite(elementQueue[i].elementName)
 		new_sprite.scale = Vector2(iconScale, iconScale)
-		new_sprite.position = Vector2(((i%5)*spacingSize) - (queueWidth/2), -i/5*spacingSize)
+		new_sprite.position = Vector2(((i%elementsPerLine)*spacingSize) - (queueWidth/2), -i/elementsPerLine*spacingSize)
 
 func hide_queue() -> void:
 	delete_children()

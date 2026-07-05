@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://kllds1u4wh3p"]
 
-[ext_resource type="Script" uid="uid://cb5gxxxti2x0b" path="res://scripts/border_sprite.gd" id="1_4g0lq"]
+[ext_resource type="Script" uid="uid://cb5gxxxti2x0b" path="res://scripts/main control/game control/playfield control/border_sprite.gd" id="1_4g0lq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ydui3"]
 size = Vector2(120, 120)

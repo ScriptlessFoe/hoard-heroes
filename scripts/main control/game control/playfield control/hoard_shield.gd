@@ -15,8 +15,8 @@ func _ready() -> void:
 func reduce_shield(num:int) -> void:
 	shieldNumber -= num
 	
-	if shieldNumber <= 0:
-		pass
+	if shieldNumber < 0:
+		GlobalSignalBus.endGame.emit()
 	
 	shieldBar.update_health_bar(shieldNumber, startShields)
 

@@ -16,15 +16,19 @@ var gridOffset:Vector2
 var isDragging = false
 var isHoveringGrid = false
 
-var appliers:Dictionary[Vector2i, String]
+var applierArea:Array[Vector2i]
+var element:String
+var multiplier:int
 var overlappingAreasCount:int = 0
 
-func init_applier_group(tileSpace:int, gridPos, orgPos:Vector2, offset:Vector2, apps:Dictionary[Vector2i, String]) -> void: # will eventually set up parameters like shape and element type, as a dict?
+func init_applier_group(tileSpace:int, gridPos, orgPos:Vector2, offset:Vector2, area:Array[Vector2i], ele:String, multi:int) -> void: # will eventually set up parameters like shape and element type, as a dict?
 	tileSpacing = tileSpace
 	gridPosition = gridPos
 	originalPosition = orgPos
 	gridOffset = offset
-	appliers = apps
+	applierArea = area
+	element = ele
+	multiplier = multi
 	
 	global_position = originalPosition
 	setup_border_sprites()
@@ -75,10 +79,10 @@ func is_position_valid(test_global_position: Vector2) -> bool:
 	return overlapFound
 
 func setup_border_sprites():
-	for location:Vector2i in appliers:
+	for location:Vector2i in applierArea:
 		var newBorder:BorderSprite = borderSpriteScene.instantiate()
 		area2d.add_child(newBorder)
-		newBorder.init_border_sprite(appliers[location])
+		newBorder.init_border_sprite(element)
 		newBorder.position = Vector2(location.x*tileSpacing, location.y*tileSpacing)
 
 func release_applier() -> void:
@@ -91,9 +95,9 @@ func release_applier() -> void:
 	var relativePos:Vector2 = global_position - gridPosition
 	var gridLoc:Vector2i = Vector2i(round(relativePos.x/tileSpacing), round(relativePos.y/tileSpacing))
 	
-	var tags:Dictionary[String, Variant] = {"location":gridLoc, "area":appliers.keys(), "value":1, "element":appliers.values().front()}
+	var tags:Dictionary[String, Variant] = {"location":gridLoc, "area":applierArea, "value":multiplier, "element":element}
 	# currently only accounts for appliers consisting entirely of a single element
-	GlobalSignalBus.globalActionRequest.emit(GlobalEnums.Target.AREA, GlobalEnums.Type.ELEMENT, tags)
+	GlobalSignalBus.playfieldActionRequest.emit(GlobalEnums.Target.AREA, GlobalEnums.Type.ELEMENT, tags)
 	
 	queue_free()
 

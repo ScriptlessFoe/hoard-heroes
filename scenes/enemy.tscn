@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dxhl8ao1a2qct"]
 
-[ext_resource type="Script" uid="uid://bpjg2cd1smwgt" path="res://scripts/enemy.gd" id="1_4ra3w"]
+[ext_resource type="Script" uid="uid://bpjg2cd1smwgt" path="res://scripts/main control/game control/playfield control/enemy.gd" id="1_4ra3w"]
 [ext_resource type="PackedScene" uid="uid://d10od02kpqxgr" path="res://scenes/element_queue.tscn" id="1_md0e3"]
 [ext_resource type="Texture2D" uid="uid://bh6s8dfu8hked" path="res://textures/salt shaker costume 2.png" id="2_4ra3w"]
 [ext_resource type="PackedScene" uid="uid://bkvi8wtm3nx1" path="res://scenes/health_bar.tscn" id="4_5uy6h"]

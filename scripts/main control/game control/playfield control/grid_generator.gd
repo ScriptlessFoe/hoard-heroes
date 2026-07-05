@@ -40,6 +40,7 @@ func pick_end_zone() -> Array[Vector2i]:
 		if key.y != currentRow:
 			currentRow = key.y
 			endLocations.append(key)
+			playfield[key].change_currentState(1)
 	return endLocations
 
 func generate_playgrid() -> Dictionary[Vector2i, GlobalEnums.Occupation]:

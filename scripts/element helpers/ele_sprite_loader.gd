@@ -2,6 +2,9 @@ extends Resource
 class_name ElementSpriteLoader
 
 var elementSpritesDict:Dictionary = {
+	# null element
+	"null" : preload("res://textures/elements/null.png"),
+	
 	# base elements
 	"air" : preload("res://textures/elements/air.png"),
 	"cold" : preload("res://textures/elements/cold.png"),
@@ -37,7 +40,7 @@ var borderSpritesDict:Dictionary = {
 func get_element_sprite(elementName:String) -> Texture2D:
 	if elementSpritesDict.has(elementName):
 		return elementSpritesDict[elementName]
-	return elementSpritesDict["air"]
+	return elementSpritesDict["null"]
 
 func get_border_sprite(elementName:String) -> Texture2D:
 	if borderSpritesDict.has(elementName):

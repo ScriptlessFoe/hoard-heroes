@@ -39,7 +39,7 @@ func _on_end_turn() -> void:
 func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	if not target == GlobalEnums.Target.PARENT:
 		tags.merge({"location" : location})
-		GlobalSignalBus.globalActionRequest.emit(target, type, tags)
+		GlobalSignalBus.playfieldActionRequest.emit(target, type, tags)
 		return
 	match type:
 		GlobalEnums.Type.ELEMENT:

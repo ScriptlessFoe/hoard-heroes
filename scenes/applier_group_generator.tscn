@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bpmy003klgc8q"]
 
-[ext_resource type="Script" uid="uid://cundu7qcmqmtx" path="res://scripts/applier_group_generator.gd" id="1_g0kav"]
+[ext_resource type="Script" uid="uid://cundu7qcmqmtx" path="res://scripts/main control/game control/playfield control/applier_group_generator.gd" id="1_g0kav"]
 
 [node name="ApplierGroup Generator" type="Node" unique_id=430096598]
 script = ExtResource("1_g0kav")

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dckguveh5qnl6"]
 
-[ext_resource type="Script" uid="uid://dbvxsv437v05t" path="res://scripts/applier_group.gd" id="1_o87jh"]
+[ext_resource type="Script" uid="uid://dbvxsv437v05t" path="res://scripts/main control/game control/playfield control/applier_group.gd" id="1_o87jh"]
 [ext_resource type="PackedScene" uid="uid://kllds1u4wh3p" path="res://scenes/border_sprite.tscn" id="2_xtoso"]
 
 [node name="ApplierGroup" type="Node2D" unique_id=501698357]
-z_index = 14
+z_index = 114
 script = ExtResource("1_o87jh")
 borderSpriteScene = ExtResource("2_xtoso")
 

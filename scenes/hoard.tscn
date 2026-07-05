@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dkxsrgadvyeg7"]
 
-[ext_resource type="Script" uid="uid://bywuhihh60joh" path="res://scripts/hoard.gd" id="1_chjlu"]
+[ext_resource type="Script" uid="uid://bywuhihh60joh" path="res://scripts/main control/game control/playfield control/hoard_shield.gd" id="1_chjlu"]
 [ext_resource type="Texture2D" uid="uid://lrg56oyf4rx2" path="res://textures/borders/air border.png" id="2_kk8ad"]
 [ext_resource type="PackedScene" uid="uid://bkvi8wtm3nx1" path="res://scenes/health_bar.tscn" id="2_wm8gi"]
 
-[node name="Hoard" type="Node2D" unique_id=1217062020]
+[node name="HoardShield" type="Node2D" unique_id=1217062020]
 z_index = 16
 script = ExtResource("1_chjlu")
 

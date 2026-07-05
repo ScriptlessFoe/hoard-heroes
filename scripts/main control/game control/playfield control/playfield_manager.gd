@@ -1,4 +1,5 @@
 extends Node
+class_name PlayfieldManager
 
 @export var gridSpacing:int = 120
 
@@ -10,21 +11,16 @@ extends Node
 var position:
 	get: 
 		return marker.position
-var globalActionSignal:Signal = GlobalSignalBus.globalActionRequest
+var playfieldActionSignal:Signal = GlobalSignalBus.playfieldActionRequest
 var enemyDeathSignal:Signal = GlobalSignalBus.enemyDeathSignal
 var enemyReachedHoardSignal:Signal = GlobalSignalBus.enemyReachedHoard
-var endTurnSignal:Signal = GlobalSignalBus.endTurnSignal
 
-var turnNumber:int
 var playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]
 var endZone:Array[Vector2i]
 
 # initialization functions
 func _ready() -> void:
-	turnNumber = 0
-	
-	endTurnSignal.connect(_on_end_turn)
-	globalActionSignal.connect(_on_global_action)
+	playfieldActionSignal.connect(_on_playfield_action)
 	enemyDeathSignal.connect(_on_enemy_death)
 	enemyReachedHoardSignal.connect(_on_enemy_reached_hoard)
 	
@@ -79,13 +75,9 @@ func _on_end_turn() -> void:
 	
 	check_end_zone()
 	
-	if turnNumber % 5 == 0:
-		spawn_new_enemies(2)
-	
 	update_enemy_visual_positions()
-	turnNumber += 1
 
-func _on_global_action(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
+func _on_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	if not tags.has("location"): 
 		print("missing location:Vector2i tag: ", tags)
 		return

@@ -16,17 +16,14 @@ func _init(src:GlobalEnums.ElementSource) -> void:
 
 # returns false if stays on stack, return true if pops
 func on_creation() -> bool:
-	print("on_creation: Element created")
 	return popOnCreation
 
 # returns false if stays on stack, return true if pops
 func on_pop() -> bool:
-	print("on_pop: Element popped")
 	return popOnPop
 
 # returns false if stays on stack, return true if pops
 func on_stay() -> bool:
-	print("on_stay: Element staying")
 	return popOnStay
 
 # send signal to parent

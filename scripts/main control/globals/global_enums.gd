@@ -25,3 +25,12 @@ enum ElementSource { ## used to define how elements behave depending on what it 
 	ENEMY,
 	TILE
 }
+
+enum BalconyCharacters { ## used to identify different main characters
+	FIRE_AERO,
+	EARTH_FLICKER,
+	LIGHTNING_KRIOS,
+	COLD_PENGUIN,
+	WATER_SHRIMP,
+	AIR_STREAM
+}

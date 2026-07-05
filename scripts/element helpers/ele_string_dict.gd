@@ -2,6 +2,9 @@ extends Resource
 class_name String2Element
 
 var stringDict:Dictionary[String, GDScript] = {
+	# null element
+	"null" : Element,
+	
 	# base elements
 	"air" : Element_Air,
 	"cold" : Element_Cold,
