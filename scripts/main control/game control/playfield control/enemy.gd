@@ -6,7 +6,7 @@ enum MovementActions { # what to do for different kinds of tile occupation
 	STOP
 }
 
-@export var moveSteps:int = 2
+@export var moveSteps:int = 1
 @export var movementPattern:Dictionary[Vector2i, MovementActions] = {
 	Vector2i(-1, 0) : MovementActions.AVOID,
 	Vector2i(-1, 1) : MovementActions.AVOID,

@@ -8,4 +8,5 @@ signal enemyReachedHoard(id:int)
 signal spawnApplierGroup(applierPos:Vector2, area:Array[Vector2i], ele:String, multi:int)
 
 signal endTurnSignal
-signal endGame
+signal endWaveSignal
+signal endGameSignal

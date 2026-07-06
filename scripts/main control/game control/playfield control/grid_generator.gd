@@ -59,7 +59,7 @@ func make_default_grid() -> void:
 
 func generate_rect_grid(numRows:int, numCols:int) -> void:
 	playfield.clear()
-	for row in range(numRows):
+	for row in range(-floor(numRows/2.0), ceil(numRows/2.0)):
 		for col in range(numCols):
 			var newTile:TileNode = tileScene.instantiate()
 			add_child(newTile)

@@ -40,6 +40,7 @@ func spawn_new_enemies(numEnemies:int) -> void:
 	var newEnemyLocations:Array[Vector2i] = enemyGenerator.spawn_enemies_random(spawnLocations, numEnemies)
 	for enemyLoc:Vector2i in newEnemyLocations:
 		playfieldOccupation[enemyLoc] = GlobalEnums.Occupation.ENEMY
+	update_enemy_visual_positions()
 
 func propagate_action_enemy(location:Vector2i, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	var res = enemyGenerator.get_enemy_from_location(location)

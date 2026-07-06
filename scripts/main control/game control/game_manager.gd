@@ -1,9 +1,14 @@
 extends Node
+class_name GameManager
 
 @onready var playfieldManager:PlayfieldManager = %"Playfield Manager"
 @onready var playerManager:PlayerManager = %"Player Handler"
 
 var endTurnSignal:Signal = GlobalSignalBus.endTurnSignal
+var endWaveSignal:Signal = GlobalSignalBus.endWaveSignal
+var endGameSingal:Signal = GlobalSignalBus.endGameSignal
+var gameLayout:GameLayout
+
 var waveNumber:int
 var turnNumber:int
 
@@ -12,8 +17,43 @@ func _ready() -> void:
 	turnNumber = 0
 	
 	endTurnSignal.connect(_on_end_turn)
+	endWaveSignal.connect(_on_end_wave)
+	endGameSingal.connect(_on_end_game)
 
+func init_game(gameLay:GameLayout) -> void:
+	gameLayout = gameLay
+	
+	start_next_turn()
+
+func start_next_turn() -> void:
+	print("wave: ", waveNumber, ", turn: ", turnNumber)
+	var turnInfo:Dictionary = gameLayout.get_turn_info(waveNumber, turnNumber)
+	if turnInfo.has(GameLayout.GameEventMarkers.GAME_END):
+		GlobalSignalBus.endGameSignal.emit()
+		return
+	if turnInfo.has(GameLayout.GameEventMarkers.WAVE_END):
+		GlobalSignalBus.endWaveSignal.emit()
+		return
+	if turnInfo.has(GameLayout.GameEventMarkers.SPAWN_ENEMY):
+		var info:Dictionary = turnInfo[GameLayout.GameEventMarkers.SPAWN_ENEMY]
+		if info.has("value") and info.has("type"):
+			playfieldManager.spawn_new_enemies(info["value"])
+
+# signal funcs
 func _on_end_turn() -> void:
 	playfieldManager._on_end_turn()
+	playerManager._on_end_turn()
 	
 	turnNumber += 1
+	start_next_turn()
+
+func _on_end_wave() -> void:
+	waveNumber += 1
+	turnNumber = 0
+	
+	playerManager._on_end_wave(waveNumber)
+	
+	start_next_turn()
+
+func _on_end_game() -> void:
+	pass

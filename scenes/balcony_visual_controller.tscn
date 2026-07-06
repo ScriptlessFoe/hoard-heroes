@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://duxd10gx0jthh"]
+
+[ext_resource type="Script" uid="uid://do2k7om04bfl8" path="res://scripts/main control/game control/player control/balcony_visual_controller.gd" id="1_b4jlb"]
+[ext_resource type="Texture2D" uid="uid://dlf4on27ogf1" path="res://textures/balcony sprites/aero_placeholder.png" id="2_x8l1y"]
+[ext_resource type="Texture2D" uid="uid://yut8d8nisuau" path="res://textures/balcony sprites/shrimp_placeholder.png" id="3_gc8ns"]
+[ext_resource type="Texture2D" uid="uid://c54l3gwrgxmq4" path="res://textures/balcony sprites/balcony.png" id="4_s5e45"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jpvo0"]
+
+[node name="Balcony Visual Controller" type="Control" unique_id=1158314019]
+z_index = 110
+layout_mode = 3
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+script = ExtResource("1_b4jlb")
+characterTextures = Array[Texture]([ExtResource("2_x8l1y"), null, null, null, ExtResource("3_gc8ns"), null])
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=534227209]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_right = 40.0
+offset_bottom = -80.0
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="TopBalcony" type="PanelContainer" parent="VBoxContainer" unique_id=1697325578]
+custom_minimum_size = Vector2(400, 250)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jpvo0")
+
+[node name="TopCharacterSpr" type="TextureRect" parent="VBoxContainer/TopBalcony" unique_id=507885947]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 4
+
+[node name="BalconySpr" type="TextureRect" parent="VBoxContainer/TopBalcony" unique_id=170500997]
+layout_mode = 2
+texture = ExtResource("4_s5e45")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="MiddleBalcony" type="PanelContainer" parent="VBoxContainer" unique_id=294382038]
+custom_minimum_size = Vector2(400, 250)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jpvo0")
+
+[node name="MidCharacterSpr" type="TextureRect" parent="VBoxContainer/MiddleBalcony" unique_id=1614368830]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 4
+
+[node name="BalconySpr" type="TextureRect" parent="VBoxContainer/MiddleBalcony" unique_id=1444835002]
+layout_mode = 2
+texture = ExtResource("4_s5e45")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="BottomBalcony" type="PanelContainer" parent="VBoxContainer" unique_id=1565108613]
+custom_minimum_size = Vector2(400, 250)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jpvo0")
+
+[node name="BotCharacterSpr" type="TextureRect" parent="VBoxContainer/BottomBalcony" unique_id=1253285472]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 4
+
+[node name="BalconySpr" type="TextureRect" parent="VBoxContainer/BottomBalcony" unique_id=684987148]
+layout_mode = 2
+texture = ExtResource("4_s5e45")
+expand_mode = 1
+stretch_mode = 4

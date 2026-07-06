@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://c4cuoc5swwn2u"]
-
-[ext_resource type="Script" uid="uid://gie7op3m7i1b" path="res://scripts/main control/game control/playfield control/enemy_generator.gd" id="1_3kdfa"]
-[ext_resource type="PackedScene" uid="uid://dxhl8ao1a2qct" path="res://scenes/enemy.tscn" id="2_23525"]
-
-[node name="Enemy Generator" type="Node" unique_id=663280360]
-script = ExtResource("1_3kdfa")
-enemyScene = ExtResource("2_23525")

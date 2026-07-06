@@ -34,3 +34,7 @@ enum BalconyCharacters { ## used to identify different main characters
 	WATER_SHRIMP,
 	AIR_STREAM
 }
+
+enum EnemyType { ## used to identify different enemy types
+	NORMAL
+}
