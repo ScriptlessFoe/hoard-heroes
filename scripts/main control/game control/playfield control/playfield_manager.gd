@@ -18,6 +18,8 @@ var enemyReachedHoardSignal:Signal = GlobalSignalBus.enemyReachedHoard
 var playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]
 var endZone:Array[Vector2i]
 
+var layoutOver:bool = false
+
 # initialization functions
 func _ready() -> void:
 	playfieldActionSignal.connect(_on_playfield_action)
@@ -69,12 +71,18 @@ func check_end_zone() -> void:
 			var enemy:EnemyNode = enemyGenerator.get_enemy_from_location(tile)
 			enemy.isInEndZone = true
 
+func check_remaining_enemies() -> void:
+	if enemyGenerator.enemyCount == 0:
+		GlobalSignalBus.endGameSignal.emit(true)
+
 # signal functions
 func _on_end_turn() -> void:
 	enemyGenerator.resolve_enemies(playfieldOccupation)
 	gridGenerator.resolve_playfield()
 	
 	check_end_zone()
+	if layoutOver and not is_queued_for_deletion():
+		check_remaining_enemies()
 	
 	update_enemy_visual_positions()
 

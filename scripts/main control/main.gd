@@ -8,9 +8,11 @@ var mainMenu:MainMenu
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	GlobalSignalBus.quitToMainMenu.connect(_on_quit_to_main_menu)
+	
 	init_main_menu()
 
-func init_main_menu() -> void:
+func init_main_menu() -> void:	
 	mainMenu = mainMenuScene.instantiate()
 	add_child(mainMenu)
 	
@@ -21,8 +23,13 @@ func init_main_menu() -> void:
 func choose_game_layout() -> GameLayout:
 	return GameLayout.new()
 
-func _on_start_button_pressed() -> void:
+func _on_quit_to_main_menu() -> void:
+	gameManager = null
+	init_main_menu()
+
+func _on_start_button_pressed() -> void: # move these button thingies to the main_menu node to allow for sub menus
 	mainMenu.queue_free()
+	mainMenu = null
 	
 	var gameLayout:GameLayout = choose_game_layout()
 	gameManager = gameManagerScene.instantiate()

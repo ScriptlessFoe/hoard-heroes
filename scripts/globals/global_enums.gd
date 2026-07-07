@@ -35,6 +35,12 @@ enum BalconyCharacters { ## used to identify different main characters
 	AIR_STREAM
 }
 
+enum BalconyLocation { ## defines the 3 balcony spaces
+	TOP,
+	MID,
+	BOT
+}
+
 enum EnemyType { ## used to identify different enemy types
 	NORMAL
 }

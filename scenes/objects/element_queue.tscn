@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d10od02kpqxgr"]
 
 [ext_resource type="Script" uid="uid://dabl8fqsypdct" path="res://scripts/main control/game control/playfield control/element_queue.gd" id="1_ici88"]
-[ext_resource type="Script" uid="uid://cgq3tog84qlbp" path="res://scripts/element helpers/ele_q_sprite_generator.gd" id="2_78l2h"]
+[ext_resource type="Script" uid="uid://cgq3tog84qlbp" path="res://scripts/helper/ele_q_sprite_generator.gd" id="2_78l2h"]
 
 [node name="ElementQueue" type="Node2D" unique_id=394779179]
 z_index = 1

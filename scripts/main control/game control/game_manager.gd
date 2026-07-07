@@ -2,7 +2,8 @@ extends Node
 class_name GameManager
 
 @onready var playfieldManager:PlayfieldManager = %"Playfield Manager"
-@onready var playerManager:PlayerManager = %"Player Handler"
+@onready var playerManager:PlayerManager = %"Player Manager"
+@onready var gameUI:GameUI = %"Game UI"
 
 var endTurnSignal:Signal = GlobalSignalBus.endTurnSignal
 var endWaveSignal:Signal = GlobalSignalBus.endWaveSignal
@@ -23,21 +24,28 @@ func _ready() -> void:
 func init_game(gameLay:GameLayout) -> void:
 	gameLayout = gameLay
 	
+	playerManager.init_player_manager(gameLayout.startingCharacterNum, gameLayout.startingCharacterOptions)
+	
 	start_next_turn()
 
 func start_next_turn() -> void:
 	print("wave: ", waveNumber, ", turn: ", turnNumber)
 	var turnInfo:Dictionary = gameLayout.get_turn_info(waveNumber, turnNumber)
 	if turnInfo.has(GameLayout.GameEventMarkers.GAME_END):
-		GlobalSignalBus.endGameSignal.emit()
+		playfieldManager.layoutOver = true
 		return
 	if turnInfo.has(GameLayout.GameEventMarkers.WAVE_END):
 		GlobalSignalBus.endWaveSignal.emit()
 		return
+	if turnInfo.has(GameLayout.GameEventMarkers.NEW_CHAR):
+		playerManager.select_balcony_character(gameLayout.totalCharacterOptions)
+	if turnInfo.has(GameLayout.GameEventMarkers.CHAR_UPGRADE):
+		pass
 	if turnInfo.has(GameLayout.GameEventMarkers.SPAWN_ENEMY):
 		var info:Dictionary = turnInfo[GameLayout.GameEventMarkers.SPAWN_ENEMY]
 		if info.has("value") and info.has("type"):
 			playfieldManager.spawn_new_enemies(info["value"])
+
 
 # signal funcs
 func _on_end_turn() -> void:
@@ -55,5 +63,7 @@ func _on_end_wave() -> void:
 	
 	start_next_turn()
 
-func _on_end_game() -> void:
-	pass
+func _on_end_game(isWin:bool) -> void:
+	await gameUI.game_over_prompt(isWin)
+	GlobalSignalBus.quitToMainMenu.emit()
+	queue_free()

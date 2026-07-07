@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://d1fe3wyyq3y5p"]
+
+[ext_resource type="Script" uid="uid://bfgr62xfkkohd" path="res://scripts/applier_spawn_button.gd" id="1_mg6cf"]
+
+[node name="ApplierSpawnButton" type="Button" unique_id=884627894]
+clip_contents = true
+custom_minimum_size = Vector2(80, 120)
+script = ExtResource("1_mg6cf")
+
+[node name="Spell Name" type="Label" parent="." unique_id=380399197]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -48.0
+offset_right = 20.0
+offset_bottom = -0.33332825
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 13
+text = "Spell Name"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2
+max_lines_visible = 2
+
+[node name="Multi" type="Label" parent="." unique_id=441123956]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -2.0
+offset_right = -4.0
+offset_bottom = 21.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "x1"
+horizontal_alignment = 2

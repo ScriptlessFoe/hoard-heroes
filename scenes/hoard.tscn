@@ -2,25 +2,28 @@
 
 [ext_resource type="Script" uid="uid://bywuhihh60joh" path="res://scripts/main control/game control/playfield control/hoard_shield.gd" id="1_chjlu"]
 [ext_resource type="Texture2D" uid="uid://lrg56oyf4rx2" path="res://textures/borders/air border.png" id="2_kk8ad"]
-[ext_resource type="PackedScene" uid="uid://bkvi8wtm3nx1" path="res://scenes/objects/health_bar.tscn" id="2_wm8gi"]
+[ext_resource type="PackedScene" uid="uid://bkvi8wtm3nx1" path="res://scenes/ui objects/health_bar.tscn" id="3_kk8ad"]
 
-[node name="HoardShield" type="Node2D" unique_id=1217062020]
+[node name="HoardShield" type="Control" unique_id=731160229]
 z_index = 16
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_chjlu")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=303614562]
-position = Vector2(1.1920929e-07, 1.1920929e-07)
-scale = Vector2(0.38000003, 0.17666668)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1480580913]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 0
+offset_left = -100.0
+offset_top = -50.0
+offset_right = 100.0
+offset_bottom = 50.0
 texture = ExtResource("2_kk8ad")
+expand_mode = 1
 
-[node name="HealthBar" parent="." unique_id=1951990997 instance=ExtResource("2_wm8gi")]
+[node name="HealthBar" parent="TextureRect" unique_id=1656862022 instance=ExtResource("3_kk8ad")]
 unique_name_in_owner = true
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_top = -13.5
-offset_bottom = 13.5
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 44.0
+offset_top = 28.0
+offset_right = 159.0
+offset_bottom = 74.0

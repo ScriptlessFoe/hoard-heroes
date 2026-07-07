@@ -2,10 +2,11 @@ extends Node
 class_name GameLayout
 
 enum GameEventMarkers {
-	WAVE_END, # null
-	GAME_END, # null
+	WAVE_END, # null: indicate wave end
+	GAME_END, # null: indicate game end
 	SPAWN_ENEMY, # Dictionary[String, Varient]: "value":int - number of enemies to spawn, "type":GlobalEnums.EnemyType - type of enemy to spawn
-	NEW_CHAR # int: allow the player to select a new character out of this many options (randomly selected)
+	NEW_CHAR, # null: allow the player to select a new character out of 3 options
+	CHAR_UPGRADE # null: allow player to upgrade their current character(s) out of 3 options 
 }
 
 @export var layoutData:Array[Array] = [[]]
@@ -35,7 +36,7 @@ func _init() -> void:
 			{GameEventMarkers.WAVE_END:null}, # turn 5
 		],
 		[ # wave 2
-			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.NEW_CHAR:null}, # turn 0 (this occurs before player's first turn)
 			{}, # turn 1
 			{}, # turn 2
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 3
@@ -43,7 +44,7 @@ func _init() -> void:
 			{GameEventMarkers.WAVE_END:null}, # turn 5
 		],
 		[ # wave 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:null}, # turn 0 (this occurs before player's first turn)
 			{}, # turn 1
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 3

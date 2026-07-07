@@ -1,32 +1,26 @@
 extends Control
 class_name BalconyVisualController
 
-@export var characterTextures:Array[Texture] = []
-
 @onready var topSprite:TextureRect = %TopCharacterSpr
 @onready var midSprite:TextureRect = %MidCharacterSpr
 @onready var botSprite:TextureRect = %BotCharacterSpr
 
-enum Balcony {
-	TOP,
-	MID,
-	BOT
-}
+var characterSpriteLoader:CharacterSpriteLoader = CharacterSpriteLoader.new()
 
-func set_balcony_character(location:Balcony, character:GlobalEnums.BalconyCharacters) -> void:
+func set_balcony_character(location:GlobalEnums.BalconyLocation, character:GlobalEnums.BalconyCharacters) -> void:
 	match location:
-		Balcony.TOP:
-			topSprite.texture = characterTextures[character]
-		Balcony.MID:
-			midSprite.texture = characterTextures[character]
-		Balcony.BOT:
-			botSprite.texture = characterTextures[character]
+		GlobalEnums.BalconyLocation.TOP:
+			topSprite.texture = characterSpriteLoader.get_character_sprite(character, characterSpriteLoader.SpriteType.BALCONY_DEFAULT)
+		GlobalEnums.BalconyLocation.MID:
+			midSprite.texture = characterSpriteLoader.get_character_sprite(character, characterSpriteLoader.SpriteType.BALCONY_DEFAULT)
+		GlobalEnums.BalconyLocation.BOT:
+			botSprite.texture = characterSpriteLoader.get_character_sprite(character, characterSpriteLoader.SpriteType.BALCONY_DEFAULT)
 
-func clear_balcony_character(location:Balcony) -> void:
+func clear_balcony_character(location:GlobalEnums.BalconyLocation) -> void:
 	match location:
-		Balcony.TOP:
+		GlobalEnums.BalconyLocation.TOP:
 			topSprite.texture = null
-		Balcony.MID:
+		GlobalEnums.BalconyLocation.MID:
 			midSprite.texture = null
-		Balcony.BOT:
+		GlobalEnums.BalconyLocation.BOT:
 			botSprite.texture = null

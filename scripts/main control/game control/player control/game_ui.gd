@@ -1,6 +1,24 @@
 extends Control
+class_name GameUI
 
 @onready var endTurnButton:Button = %"End turn button"
+@onready var balconyVisualController:BalconyVisualController = %"Balcony Visual Controller"
+
+@onready var characterSelectPrompt:UI_CharacterSelection = %"Character Selection"
+@onready var gameOverPrompt:UI_GameOver = %"Game Over Popup"
+
+func _ready() -> void:
+	pass
+
+func character_selection_prompt(characterSelection:Array[GlobalEnums.BalconyCharacters]) -> GlobalEnums.BalconyCharacters:
+	var selectedCharacter:GlobalEnums.BalconyCharacters = await characterSelectPrompt.prompt(characterSelection)
+	return selectedCharacter
+
+func set_balcony_character(loc:GlobalEnums.BalconyLocation, character:GlobalEnums.BalconyCharacters) -> void:
+	balconyVisualController.set_balcony_character(loc, character)
+
+func game_over_prompt(isWin:bool) -> void:
+	await gameOverPrompt.prompt(isWin)
 
 # signals
 func _on_end_turn(turnNumber:int) -> void:

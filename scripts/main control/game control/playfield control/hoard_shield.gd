@@ -1,10 +1,12 @@
-extends Node
+extends Control
 
 @onready var shieldBar:HealthBar = %HealthBar
 
 @export var startShields:int = 5
 
 var shieldNumber:int
+
+var endGameSignalSent:bool = false
 
 func _ready() -> void:
 	GlobalSignalBus.enemyReachedHoard.connect(_on_enemy_reached_hoard)
@@ -15,8 +17,9 @@ func _ready() -> void:
 func reduce_shield(num:int) -> void:
 	shieldNumber -= num
 	
-	if shieldNumber < 0:
-		GlobalSignalBus.endGameSignal.emit()
+	if shieldNumber < 0 and not endGameSignalSent:
+		GlobalSignalBus.endGameSignal.emit(false)
+		endGameSignalSent = true
 	
 	shieldBar.update_health_bar(shieldNumber, startShields)
 
