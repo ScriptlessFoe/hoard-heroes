@@ -2,7 +2,7 @@ extends Button
 class_name ApplierSpawnButton
 
 # parameters for the dots
-@export var dot_area:Array[Vector2i] = [Vector2i(0,0)]
+@export var dot_area:Array[Vector2i] = []
 @export var dot_radius:float = 3.0
 @export var dot_color:Color = Color.WHITE
 @export var dot_spacing:float = 10.0

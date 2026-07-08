@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://mrbo8kbcaiu8"]
 
+[ext_resource type="Script" uid="uid://sbxglquoar0j" path="res://scripts/applier_spawn_buttons.gd" id="1_fd3ii"]
 [ext_resource type="PackedScene" uid="uid://d1fe3wyyq3y5p" path="res://scenes/ui objects/applier_spawn_button.tscn" id="1_j6y53"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wax2l"]
@@ -21,6 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 grow_horizontal = 0
 grow_vertical = 2
+script = ExtResource("1_fd3ii")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1451591088]
 layout_mode = 1
@@ -45,15 +47,16 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_wax2l")
 layout_mode = 2
 theme_override_constants/separation = 25
 
-[node name="ApplierSpawnButton" parent="VBoxContainer/TopPanel/HBoxContainer" unique_id=884627894 instance=ExtResource("1_j6y53")]
+[node name="TopBut1" parent="VBoxContainer/TopPanel/HBoxContainer" unique_id=884627894 instance=ExtResource("1_j6y53")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="TopButton2" type="Button" parent="VBoxContainer/TopPanel/HBoxContainer" unique_id=1876680942]
-custom_minimum_size = Vector2(80, 120)
+[node name="TopBut2" parent="VBoxContainer/TopPanel/HBoxContainer" unique_id=931419059 instance=ExtResource("1_j6y53")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="TopButton3" type="Button" parent="VBoxContainer/TopPanel/HBoxContainer" unique_id=754714022]
-custom_minimum_size = Vector2(80, 120)
+[node name="TopBut3" parent="VBoxContainer/TopPanel/HBoxContainer" unique_id=1916378315 instance=ExtResource("1_j6y53")]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="MidPanel" type="PanelContainer" parent="VBoxContainer" unique_id=618095763]
@@ -64,16 +67,16 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_wax2l")
 layout_mode = 2
 theme_override_constants/separation = 25
 
-[node name="MidButton1" type="Button" parent="VBoxContainer/MidPanel/HBoxContainer" unique_id=1503658939]
-custom_minimum_size = Vector2(80, 120)
+[node name="MidBut1" parent="VBoxContainer/MidPanel/HBoxContainer" unique_id=1350969274 instance=ExtResource("1_j6y53")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="MidButton2" type="Button" parent="VBoxContainer/MidPanel/HBoxContainer" unique_id=549427219]
-custom_minimum_size = Vector2(80, 120)
+[node name="MidBut2" parent="VBoxContainer/MidPanel/HBoxContainer" unique_id=598192324 instance=ExtResource("1_j6y53")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="MidButton3" type="Button" parent="VBoxContainer/MidPanel/HBoxContainer" unique_id=858371376]
-custom_minimum_size = Vector2(80, 120)
+[node name="MidBut3" parent="VBoxContainer/MidPanel/HBoxContainer" unique_id=1321938257 instance=ExtResource("1_j6y53")]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="BotPanel" type="PanelContainer" parent="VBoxContainer" unique_id=11916352]
@@ -84,14 +87,14 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_wax2l")
 layout_mode = 2
 theme_override_constants/separation = 25
 
-[node name="BotButton1" type="Button" parent="VBoxContainer/BotPanel/HBoxContainer" unique_id=1847668873]
-custom_minimum_size = Vector2(80, 120)
+[node name="BotBut1" parent="VBoxContainer/BotPanel/HBoxContainer" unique_id=228785116 instance=ExtResource("1_j6y53")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="BotButton2" type="Button" parent="VBoxContainer/BotPanel/HBoxContainer" unique_id=1387549306]
-custom_minimum_size = Vector2(80, 120)
+[node name="BotBut2" parent="VBoxContainer/BotPanel/HBoxContainer" unique_id=255095623 instance=ExtResource("1_j6y53")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="BotButton3" type="Button" parent="VBoxContainer/BotPanel/HBoxContainer" unique_id=1741531999]
-custom_minimum_size = Vector2(80, 120)
+[node name="BotBut3" parent="VBoxContainer/BotPanel/HBoxContainer" unique_id=1620218097 instance=ExtResource("1_j6y53")]
+unique_name_in_owner = true
 layout_mode = 2
