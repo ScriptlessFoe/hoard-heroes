@@ -21,7 +21,7 @@ func pick_spawn_locations(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.O
 	sortedKeys.sort_custom(sort_vectors_row_reverse)
 	
 	# selects unoccupied tiles at the end of each row
-	var currentRow:int = -1
+	var currentRow:int = -50
 	for key:Vector2i in sortedKeys:
 		if key.y != currentRow:
 			currentRow = key.y
@@ -35,7 +35,7 @@ func pick_end_zone() -> Array[Vector2i]:
 	sortedKeys.sort_custom(sort_vectors_row)
 	
 	# selects tiles at the start of each row
-	var currentRow:int = -1
+	var currentRow:int = -50
 	for key:Vector2i in sortedKeys:
 		if key.y != currentRow:
 			currentRow = key.y
@@ -43,9 +43,12 @@ func pick_end_zone() -> Array[Vector2i]:
 			playfield[key].change_currentState(1)
 	return endLocations
 
-func generate_playgrid() -> Dictionary[Vector2i, GlobalEnums.Occupation]:
+func generate_playgrid(_rows:int = -1, _cols:int = -1) -> Dictionary[Vector2i, GlobalEnums.Occupation]:
 	var playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]
-	make_default_grid()
+	if _rows == -1 or _cols == -1:
+		make_default_grid()
+	else:
+		generate_rect_grid(_rows, _cols)
 	for key in playfield:
 		playfieldOccupation[key] = GlobalEnums.Occupation.EMPTY
 	return playfieldOccupation

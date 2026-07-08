@@ -25,12 +25,13 @@ func _ready() -> void:
 	playfieldActionSignal.connect(_on_playfield_action)
 	enemyDeathSignal.connect(_on_enemy_death)
 	enemyReachedHoardSignal.connect(_on_enemy_reached_hoard)
-	
+
+func init_playfield(gridRows:int, gridCols:int) -> void:
 	gridGenerator.init_grid_gen(gridSpacing, position)
 	enemyGenerator.init_enemy_gen()
 	applierGroupGenerator.init_applier_gen(gridSpacing, position)
 	
-	playfieldOccupation = gridGenerator.generate_playgrid()
+	playfieldOccupation = gridGenerator.generate_playgrid(gridRows, gridCols)
 	endZone = gridGenerator.pick_end_zone()
 
 # general functions

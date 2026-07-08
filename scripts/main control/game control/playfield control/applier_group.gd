@@ -21,7 +21,7 @@ var element:String
 var multiplier:int
 var overlappingAreasCount:int = 0
 
-func init_applier_group(tileSpace:int, gridPos, orgPos:Vector2, offset:Vector2, area:Array[Vector2i], ele:String, multi:int) -> void: # will eventually set up parameters like shape and element type, as a dict?
+func init_applier_group(tileSpace:int, gridPos:Vector2, orgPos:Vector2, offset:Vector2, area:Array[Vector2i], ele:String, multi:int) -> void: # will eventually set up parameters like shape and element type, as a dict?
 	tileSpacing = tileSpace
 	gridPosition = gridPos
 	originalPosition = orgPos
@@ -88,7 +88,8 @@ func setup_border_sprites():
 func release_applier() -> void:
 	isDragging = false
 	if not isHoveringGrid:
-		global_position = originalPosition 
+		GlobalSignalBus.placedApplierGroup.emit(false)
+		queue_free()
 		return
 	
 	# dropped onto the grid
@@ -98,6 +99,7 @@ func release_applier() -> void:
 	var tags:Dictionary[String, Variant] = {"location":gridLoc, "area":applierArea, "value":multiplier, "element":element}
 	# currently only accounts for appliers consisting entirely of a single element
 	GlobalSignalBus.playfieldActionRequest.emit(GlobalEnums.Target.AREA, GlobalEnums.Type.ELEMENT, tags)
+	GlobalSignalBus.placedApplierGroup.emit(true)
 	
 	queue_free()
 

@@ -24,6 +24,7 @@ func _ready() -> void:
 func init_game(gameLay:GameLayout) -> void:
 	gameLayout = gameLay
 	
+	playfieldManager.init_playfield(gameLayout.playfieldRows, gameLayout.playfieldCols)
 	playerManager.init_player_manager(gameLayout.startingCharacterNum, gameLayout.startingCharacterOptions)
 	
 	start_next_turn()
@@ -40,7 +41,7 @@ func start_next_turn() -> void:
 	if turnInfo.has(GameLayout.GameEventMarkers.NEW_CHAR):
 		playerManager.select_balcony_character(gameLayout.totalCharacterOptions)
 	if turnInfo.has(GameLayout.GameEventMarkers.CHAR_UPGRADE):
-		pass
+		pass # TODO
 	if turnInfo.has(GameLayout.GameEventMarkers.SPAWN_ENEMY):
 		var info:Dictionary = turnInfo[GameLayout.GameEventMarkers.SPAWN_ENEMY]
 		if info.has("value") and info.has("type"):

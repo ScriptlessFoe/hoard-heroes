@@ -18,6 +18,8 @@ var finalWave:int:
 @export var startingCharacterOptions:Array[GlobalEnums.BalconyCharacters]
 @export var totalCharacterOptions:Array[GlobalEnums.BalconyCharacters]
 
+@export var playfieldRows:int
+@export var playfieldCols:int
 
 func _init() -> void:
 	# layout data is formatted as a nested/2d array. Each inner array represents a single wave, containing information for each turn in a Dictionary
@@ -63,6 +65,10 @@ func _init() -> void:
 		GlobalEnums.BalconyCharacters.FIRE_AERO, 
 		GlobalEnums.BalconyCharacters.WATER_SHRIMP
 	]
+	
+	# set the size of the playfield (max is 5 rows and 9 columns)
+	playfieldRows = 3
+	playfieldCols = 9
 
 func get_wave_info(waveNumber:int) -> Array[Dictionary]:
 	if waveNumber > finalWave:

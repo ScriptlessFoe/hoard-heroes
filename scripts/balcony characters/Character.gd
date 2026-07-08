@@ -9,6 +9,7 @@ enum SPELL_INDEX {
 
 @export var characterEnum:GlobalEnums.BalconyCharacters
 @export var element:String
+@export var color:Color
 
 # the key is the name of the spell
 # each array is a struct-like that defines an applier: waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
@@ -19,13 +20,16 @@ enum SPELL_INDEX {
 
 @export var maxSpells = 3
 
-var currentSpellList:Array[String] = [
-	# holds list of spell names
-]
+# holds list of spell names
+var currentSpellList:Array[String] = []
+var numCurrentSpells:int:
+	get:
+		return currentSpellList.size()
 
 func _init() -> void:
 	characterEnum = GlobalEnums.BalconyCharacters.FIRE_AERO
 	element = "null"
+	color = Color.GRAY
 	
 	startSpell = "Basic Element"
 	fullSpellList = {
@@ -54,6 +58,19 @@ func change_current_spell(spellSlot:int, spellName:String) -> void:
 		return
 	
 	currentSpellList[spellSlot] = spellName
+
+## the format for spells are slightly different than in character definition, with the spell name prepended to the front of the array
+## spellName:String, waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+func get_current_spell_details() -> Array[Array]:
+	var allSpellDetails:Array[Array]
+	for spellName:String in currentSpellList:
+		if not fullSpellList.has(spellName):
+			continue
+		var spellDetails:Array
+		spellDetails.assign(fullSpellList[spellName])
+		spellDetails.push_front(spellName)
+		allSpellDetails.append(spellDetails)
+	return allSpellDetails
 
 func init_currentSpellList() -> void:
 	currentSpellList.resize(maxSpells)

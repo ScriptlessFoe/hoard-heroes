@@ -5,7 +5,8 @@ signal playfieldActionRequest(target:GlobalEnums.Target, type:GlobalEnums.Type, 
 signal enemyDeathSignal(id:int)
 signal enemyReachedHoard(id:int)
 
-signal spawnApplierGroup(applierPos:Vector2, area:Array[Vector2i], ele:String, multi:int)
+signal spawnApplierGroup(area:Array[Vector2i], ele:String, multi:int)
+signal placedApplierGroup(isPlaced:bool)
 
 signal endTurnSignal
 signal endWaveSignal

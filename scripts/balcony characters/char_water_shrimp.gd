@@ -4,6 +4,7 @@ class_name CharacterWaterShrimp
 func _init() -> void:
 	characterEnum = GlobalEnums.BalconyCharacters.WATER_SHRIMP
 	element = "water"
+	color = Color.MEDIUM_BLUE
 	
 	startSpell = "Basic Water"
 	fullSpellList = {

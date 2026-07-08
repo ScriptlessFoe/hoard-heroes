@@ -40,6 +40,7 @@ grow_vertical = 2
 theme_override_constants/separation = 160
 
 [node name="TopPanel" type="PanelContainer" parent="VBoxContainer" unique_id=1575571285]
+custom_minimum_size = Vector2(290, 120)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wax2l")
 
@@ -60,6 +61,7 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="MidPanel" type="PanelContainer" parent="VBoxContainer" unique_id=618095763]
+custom_minimum_size = Vector2(290, 120)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wax2l")
 
@@ -80,6 +82,7 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="BotPanel" type="PanelContainer" parent="VBoxContainer" unique_id=11916352]
+custom_minimum_size = Vector2(290, 120)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wax2l")
 
