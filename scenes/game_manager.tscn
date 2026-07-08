@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://duxd10gx0jthh" path="res://scenes/balcony_visual_controller.tscn" id="11_aonbx"]
 [ext_resource type="Script" uid="uid://dnh667p3yg4q7" path="res://scripts/main control/game control/player control/game_ui.gd" id="11_yxe1x"]
 [ext_resource type="PackedScene" uid="uid://c4o0ij0vq8i43" path="res://scenes/ui objects/game_over_popup.tscn" id="14_30v7y"]
+[ext_resource type="PackedScene" uid="uid://b4ecfuyo6gn0h" path="res://scenes/ui objects/character_upgrade.tscn" id="14_cjvif"]
 [ext_resource type="PackedScene" uid="uid://mrbo8kbcaiu8" path="res://scenes/ui objects/applier_spawn_buttons.tscn" id="15_5xtl8"]
 
 [node name="Game Manager" type="Node" unique_id=1441922064]
@@ -89,6 +90,11 @@ offset_bottom = 115.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 30
 text = "End Turn"
+
+[node name="Character Upgrade" parent="Game UI" unique_id=903376373 instance=ExtResource("14_cjvif")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
 
 [node name="Character Selection" parent="Game UI" unique_id=433394195 instance=ExtResource("11_30v7y")]
 unique_name_in_owner = true

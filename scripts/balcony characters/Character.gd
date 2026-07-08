@@ -43,14 +43,19 @@ func _init() -> void:
 	
 	init_currentSpellList()
 
-func get_possible_spell_upgrades(waveNumber:int) -> Dictionary[String, Array]:
-	var possibleSpells:Dictionary[String, Array] = {}
+## the format for spells are slightly different than in character definition, with the spell name prepended to the front of the array
+## spellName:String, waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+func get_possible_spell_upgrades(waveNumber:int) -> Array[Array]:
+	var possibleSpells:Array[Array] = []
 	for spellName:String in fullSpellList:
 		if spellName == startSpell:
 			continue
 		var spell:Array = fullSpellList[spellName]
 		if waveNumber >= spell[SPELL_INDEX.WAVE_AVAILABLE]:
-			possibleSpells.set(spellName, spell)
+			var spellDetails:Array
+			spellDetails.assign(spell)
+			spellDetails.push_front(spellName)
+			possibleSpells.append(spellDetails)
 	return possibleSpells
 
 func change_current_spell(spellSlot:int, spellName:String) -> void:

@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://b4ecfuyo6gn0h"]
+
+[ext_resource type="PackedScene" uid="uid://d1fe3wyyq3y5p" path="res://scenes/ui objects/applier_spawn_button.tscn" id="1_b703n"]
+[ext_resource type="Script" uid="uid://cih1ivos2s726" path="res://scripts/main control/character_upgrade.gd" id="1_gt0kw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gt0kw"]
+bg_color = Color(0.2051174, 0.20511746, 0.20511737, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+
+[node name="Character Upgrade" type="Control" unique_id=903376373]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gt0kw")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1112871813]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gt0kw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2098649614]
+layout_mode = 2
+theme_override_constants/separation = 44
+
+[node name="Prompt" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1155983723]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Choose a Character Spell Upgrade"
+horizontal_alignment = 1
+
+[node name="ChoiceContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=348148873]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Control" type="Control" parent="PanelContainer/VBoxContainer/ChoiceContainer" unique_id=1160124291]
+custom_minimum_size = Vector2(160, 240)
+layout_mode = 2
+
+[node name="SpellOption1" parent="PanelContainer/VBoxContainer/ChoiceContainer/Control" unique_id=884627894 instance=ExtResource("1_b703n")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+
+[node name="Control2" type="Control" parent="PanelContainer/VBoxContainer/ChoiceContainer" unique_id=1347946916]
+custom_minimum_size = Vector2(160, 240)
+layout_mode = 2
+
+[node name="SpellOption2" parent="PanelContainer/VBoxContainer/ChoiceContainer/Control2" unique_id=425521192 instance=ExtResource("1_b703n")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+
+[node name="Control3" type="Control" parent="PanelContainer/VBoxContainer/ChoiceContainer" unique_id=2006189505]
+custom_minimum_size = Vector2(160, 240)
+layout_mode = 2
+
+[node name="SpellOption3" parent="PanelContainer/VBoxContainer/ChoiceContainer/Control3" unique_id=712823502 instance=ExtResource("1_b703n")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)

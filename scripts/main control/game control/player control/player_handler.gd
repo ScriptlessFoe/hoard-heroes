@@ -58,7 +58,7 @@ func add_balcony_character(character:GlobalEnums.BalconyCharacters) -> void:
 		update_spell_buttons(GlobalEnums.BalconyLocation.BOT)
 	print("player_handler: all balcony slots filled already")
 
-func upgrade_characters() -> void:
+func select_character_upgrade() -> void:
 	pass # TODO
 
 func update_all_spell_buttons() -> void:
