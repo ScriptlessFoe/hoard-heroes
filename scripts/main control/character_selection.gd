@@ -1,6 +1,7 @@
 extends Control
 class_name UI_CharacterSelection
 
+@onready var animatedPanel:Anim_SlideFromEdge = %PanelContainer
 @onready var charButtons:Array[Button] = [%"Character 1",%"Character 2",%"Character 3"]
 
 var characterSpriteLoader:CharacterSpriteLoader = CharacterSpriteLoader.new()
@@ -18,6 +19,7 @@ func _ready() -> void:
 func prompt(characterSelection:Array[GlobalEnums.BalconyCharacters]) -> GlobalEnums.BalconyCharacters:
 	set_buttons(characterSelection)
 	show()
+	animatedPanel.slide_in()
 	set_process_unhandled_input(true)
 	var characterIndex = await selection
 	return characterSelection[characterIndex]
@@ -38,7 +40,8 @@ func set_buttons(characterSelection:Array[GlobalEnums.BalconyCharacters]) -> voi
 func _close_prompt(number:int) -> void:
 	set_process_unhandled_input(false)
 	selection.emit(number)
-	hide()
+	animatedPanel.slide_out()
+	animatedPanel.tween.tween_callback(func(): hide())
 
 func _on_button_1_pressed() -> void:
 	_close_prompt(0)

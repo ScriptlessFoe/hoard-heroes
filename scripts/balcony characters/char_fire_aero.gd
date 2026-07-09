@@ -4,7 +4,7 @@ class_name CharacterFireAero
 func _init() -> void:
 	characterEnum = GlobalEnums.BalconyCharacters.FIRE_AERO
 	element = "fire"
-	color = Color.DARK_RED
+	color = Color.RED
 	
 	startSpell = "Basic Fire"
 	fullSpellList = {

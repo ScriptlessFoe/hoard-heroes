@@ -1,6 +1,7 @@
 extends Control
 class_name UI_GameOver
 
+@onready var panel:Anim_SlideFromEdge = %Panel
 @onready var label:Label = %Label
 @onready var button:Button = %MainMenuBut
 
@@ -17,6 +18,7 @@ func _ready() -> void:
 func prompt(isWin:bool) -> void:
 	set_label(isWin)
 	show()
+	panel.slide_in()
 	set_process_unhandled_input(true)
 	await selection
 
@@ -29,7 +31,8 @@ func set_label(isWin:bool) -> void:
 func _close_prompt() -> void:
 	set_process_unhandled_input(false)
 	selection.emit()
-	hide()
+	panel.slide_out()
+	panel.tween.tween_callback(func(): hide())
 
 func _on_button_pressed() -> void:
 	_close_prompt()

@@ -1,6 +1,7 @@
 extends Control
 class_name UI_CharacterUpgrade
 
+@onready var animatedPanel:Anim_SlideFromEdge = %PanelContainer
 @onready var spellOptionButtons:Array[Button] = [%SpellOption1, %SpellOption2, %SpellOption3]
 
 var characterNameDict:CharacterNameDict = CharacterNameDict.new()
@@ -17,6 +18,7 @@ func _ready() -> void:
 func prompt(colors:Array[Color], spellList:Array[Array]) -> int:
 	set_buttons(colors, spellList)
 	show()
+	animatedPanel.slide_in()
 	set_process_unhandled_input(true)
 	queue_redraw()
 	var spellIndex = await selection
@@ -39,7 +41,8 @@ func set_buttons(colors:Array[Color], spellList:Array[Array]) -> void:
 func _close_prompt(number:int) -> void:
 	set_process_unhandled_input(false)
 	selection.emit(number)
-	hide()
+	animatedPanel.slide_out()
+	animatedPanel.tween.tween_callback(func(): hide())
 
 func _on_button_1_pressed() -> void:
 	_close_prompt(0)

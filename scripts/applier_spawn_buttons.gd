@@ -1,6 +1,12 @@
 extends Control
 class_name UI_ApplierSpawners
 
+@onready var topPanel:Anim_SlideFromEdge = %TopPanel
+@onready var midPanel:Anim_SlideFromEdge = %MidPanel
+@onready var botPanel:Anim_SlideFromEdge = %BotPanel
+
+@onready var panelShowing:Array[bool] = [false, false, false]
+
 @onready var topButtons:Array[ApplierSpawnButton] = [%TopBut1, %TopBut2, %TopBut3]
 @onready var midButtons:Array[ApplierSpawnButton] = [%MidBut1, %MidBut2, %MidBut3]
 @onready var botButtons:Array[ApplierSpawnButton] = [%BotBut1, %BotBut2, %BotBut3]
@@ -21,13 +27,19 @@ func _ready() -> void:
 # spell Array: [spellName:String, waveAvailable:int, applierArea:Array[Vector2i], multiplier:int]
 func set_buttons(loc:GlobalEnums.BalconyLocation, color:Color, spellList:Array[Array]) -> void:
 	var buttonList:Array[ApplierSpawnButton]
+	var panel:Anim_SlideFromEdge
 	match loc:
 		GlobalEnums.BalconyLocation.TOP:
 			buttonList = topButtons
+			panel = topPanel
 		GlobalEnums.BalconyLocation.MID:
 			buttonList = midButtons
+			panel = midPanel
 		GlobalEnums.BalconyLocation.BOT:
 			buttonList = botButtons
+			panel = botPanel
+	
+	var hasButtons:bool = false
 	
 	for i in range(3):
 		if i < spellList.size():
@@ -37,9 +49,19 @@ func set_buttons(loc:GlobalEnums.BalconyLocation, color:Color, spellList:Array[A
 			buttonList[i].show()
 			buttonList[i].disabled = false
 			buttonList[i].queue_redraw()
+			
+			hasButtons = true
 		else:
 			buttonList[i].hide()
 			buttonList[i].disabled = true
+	
+	if panelShowing[loc] == false and hasButtons:
+		panelShowing[loc] = true
+		panel.slide_in()
+	elif panelShowing[loc] == true and not hasButtons:
+		panelShowing[loc] = false
+		panel.slide_out()
+	
 
 func disable_button(loc:GlobalEnums.BalconyLocation, spellIndex:int) -> void:
 	match loc:

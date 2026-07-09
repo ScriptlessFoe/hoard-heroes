@@ -2,6 +2,7 @@ extends Node
 class_name PlayfieldManager
 
 @export var gridSpacing:int = 120
+@export var enemyTweenDuration:float = 0.4
 
 @onready var gridGenerator:GridGenerator = %"Grid Generator"
 @onready var enemyGenerator:EnemyGenerator = %"Enemy Generator"
@@ -52,6 +53,7 @@ func propagate_action_enemy(location:Vector2i, type:GlobalEnums.Type, tags:Dicti
 	var enemy:EnemyNode = res
 	
 	enemy._on_action_event(GlobalEnums.Target.PARENT, type, tags)
+	update_enemy_visual_positions()
 
 func propagate_action_tile(location:Vector2i, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	if not gridGenerator.playfield.has(location):
@@ -59,12 +61,24 @@ func propagate_action_tile(location:Vector2i, type:GlobalEnums.Type, tags:Dictio
 	var tile:TileNode = gridGenerator.playfield[location]
 	
 	tile._on_action_event(GlobalEnums.Target.PARENT, type, tags)
+	update_enemy_visual_positions()
 
 func update_enemy_visual_positions() -> void:
 	for id:int in enemyGenerator.enemies:
 		var enemy = enemyGenerator.enemies[id]
 		var enemyLoc:Vector2i = enemy.location
-		enemy.position = Vector2(enemyLoc.x*gridSpacing, enemyLoc.y*gridSpacing) + position
+		var newPosition = Vector2(enemyLoc.x*gridSpacing, enemyLoc.y*gridSpacing) + position
+		
+		# if enemy just spawned, move them behind the right side curtain
+		if enemy.position == Vector2(0,0):
+			enemy.position = Vector2(1920, 540)
+		
+		# animate movement
+		var tween:Tween = create_tween()
+		tween.tween_property(enemy, "position", newPosition, enemyTweenDuration)\
+			.from(enemy.position)\
+			.set_trans(Tween.TRANS_CUBIC)\
+			.set_ease(Tween.EASE_IN_OUT)
 
 func check_end_zone() -> void:
 	for tile:Vector2i in endZone:

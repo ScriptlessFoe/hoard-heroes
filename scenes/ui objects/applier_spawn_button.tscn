@@ -4,7 +4,7 @@
 
 [node name="ApplierSpawnButton" type="Button" unique_id=884627894]
 clip_contents = true
-custom_minimum_size = Vector2(80, 120)
+custom_minimum_size = Vector2(100, 140)
 script = ExtResource("1_mg6cf")
 
 [node name="Spell Name" type="Label" parent="." unique_id=380399197]
@@ -16,16 +16,17 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -34.0
-offset_top = -40.0
+offset_top = -63.0
 offset_right = 35.0
-offset_bottom = -3.7083282
+offset_bottom = -26.708328
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_constants/line_spacing = 0
 theme_override_font_sizes/font_size = 13
 text = "Spell Name"
 horizontal_alignment = 1
-vertical_alignment = 1
+vertical_alignment = 2
 autowrap_mode = 2
 max_lines_visible = 2
 
@@ -37,12 +38,13 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -44.0
-offset_top = -2.0
-offset_right = -4.0
-offset_bottom = 21.0
+offset_left = -55.0
+offset_top = -8.0
+offset_right = -15.0
+offset_bottom = 15.0
 grow_horizontal = 0
 grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 13
 text = "x1"
 horizontal_alignment = 2

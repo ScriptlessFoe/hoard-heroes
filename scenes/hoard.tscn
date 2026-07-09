@@ -1,29 +1,42 @@
 [gd_scene format=3 uid="uid://dkxsrgadvyeg7"]
 
 [ext_resource type="Script" uid="uid://bywuhihh60joh" path="res://scripts/main control/game control/playfield control/hoard_shield.gd" id="1_chjlu"]
-[ext_resource type="Texture2D" uid="uid://lrg56oyf4rx2" path="res://textures/borders/air border.png" id="2_kk8ad"]
+[ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="2_kk8ad"]
 [ext_resource type="PackedScene" uid="uid://bkvi8wtm3nx1" path="res://scenes/ui objects/health_bar.tscn" id="3_kk8ad"]
 
 [node name="HoardShield" type="Control" unique_id=731160229]
-z_index = 16
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_chjlu")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1480580913]
-custom_minimum_size = Vector2(200, 100)
-layout_mode = 0
-offset_left = -100.0
-offset_top = -50.0
-offset_right = 100.0
-offset_bottom = 50.0
-texture = ExtResource("2_kk8ad")
-expand_mode = 1
-
-[node name="HealthBar" parent="TextureRect" unique_id=1656862022 instance=ExtResource("3_kk8ad")]
+[node name="TextureRect" type="PanelContainer" parent="." unique_id=1706859238]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 44.0
-offset_top = 28.0
-offset_right = 159.0
-offset_bottom = 74.0
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -149.5
+offset_top = -50.0
+offset_right = 154.5
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_kk8ad")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect" unique_id=930318797]
+layout_mode = 2
+theme_override_constants/separation = 31
+
+[node name="Label" type="Label" parent="TextureRect/HBoxContainer" unique_id=695205613]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Health"
+
+[node name="HealthBar" parent="TextureRect/HBoxContainer" unique_id=1656862022 instance=ExtResource("3_kk8ad")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3

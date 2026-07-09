@@ -6,7 +6,7 @@ class_name ApplierSpawnButton
 @export var dot_radius:float = 3.0
 @export var dot_color:Color = Color.WHITE
 @export var dot_spacing:float = 10.0
-@export var pattern_offset:Vector2 = Vector2(40, 40)
+@export var pattern_offset:Vector2 = Vector2(50, 50)
 
 @onready var spellNameLabel:Label = %"Spell Name"
 @onready var multiplierLabel:Label = %Multi

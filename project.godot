@@ -46,6 +46,8 @@ enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
 [gui]
 
 theme/default_font_multichannel_signed_distance_field=true
+theme/custom="uid://byfqlmb06cuj8"
+theme/custom_font="uid://bicafkxxi3y45"
 
 [input]
 

@@ -16,7 +16,8 @@ func _ready() -> void:
 func init_player_manager(startCharacterNum:int, startCharacters:Array[GlobalEnums.BalconyCharacters]) -> void:
 	update_all_spell_buttons()
 	for i in range(startCharacterNum):
-		select_balcony_character(startCharacters)
+		await select_balcony_character(startCharacters)
+		await get_tree().process_frame
 
 func select_balcony_character(characterSelection:Array[GlobalEnums.BalconyCharacters]) -> void:
 	if balconyCharacters.size() >= maxBalconyCharacters:
