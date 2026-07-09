@@ -39,27 +39,62 @@ func select_balcony_character(characterSelection:Array[GlobalEnums.BalconyCharac
 	add_balcony_character(newCharacter)
 
 func add_balcony_character(character:GlobalEnums.BalconyCharacters) -> void:
+	var loc:GlobalEnums.BalconyLocation
 	if not balconyCharacters.has(GlobalEnums.BalconyLocation.TOP):
-		balconyCharacters[GlobalEnums.BalconyLocation.TOP] = characterNameDict.get_character_script(character).new()
-		balconyCharactersEnum[GlobalEnums.BalconyLocation.TOP] = character
-		gameUI.set_balcony_character(GlobalEnums.BalconyLocation.TOP, character)
-		update_spell_buttons(GlobalEnums.BalconyLocation.TOP)
+		loc = GlobalEnums.BalconyLocation.TOP
+	elif not balconyCharacters.has(GlobalEnums.BalconyLocation.MID):
+		loc = GlobalEnums.BalconyLocation.MID
+	elif not balconyCharacters.has(GlobalEnums.BalconyLocation.BOT):
+		loc = GlobalEnums.BalconyLocation.BOT
+	
+	if loc == null:
+		print("player_handler: all balcony slots filled already")
 		return
-	if not balconyCharacters.has(GlobalEnums.BalconyLocation.MID):
-		balconyCharacters[GlobalEnums.BalconyLocation.MID] = characterNameDict.get_character_script(character).new()
-		balconyCharactersEnum[GlobalEnums.BalconyLocation.MID] = character
-		gameUI.set_balcony_character(GlobalEnums.BalconyLocation.MID, character)
-		update_spell_buttons(GlobalEnums.BalconyLocation.MID)
-		return
-	if not balconyCharacters.has(GlobalEnums.BalconyLocation.BOT):
-		balconyCharacters[GlobalEnums.BalconyLocation.BOT] = characterNameDict.get_character_script(character).new()
-		balconyCharactersEnum[GlobalEnums.BalconyLocation.BOT] = character
-		gameUI.set_balcony_character(GlobalEnums.BalconyLocation.BOT, character)
-		update_spell_buttons(GlobalEnums.BalconyLocation.BOT)
-	print("player_handler: all balcony slots filled already")
+	
+	balconyCharacters[loc] = characterNameDict.get_character_script(character).new()
+	balconyCharactersEnum[loc] = character
+	gameUI.set_balcony_character(loc, character)
+	update_spell_buttons(loc)
 
-func select_character_upgrade() -> void:
-	pass # TODO
+func select_character_upgrade(waveNumber:int) -> void:
+	var spellSelection:Array[Array]
+	var spellColor:Array[Color]
+	var characterLoc:Array[GlobalEnums.BalconyLocation]
+	for loc:GlobalEnums.BalconyLocation in balconyCharacters:
+		var character = balconyCharacters[loc]
+		var possibleUpgrades:Array[Array] = character.get_possible_spell_upgrades(waveNumber)
+		var tempColor:Array[Color]
+		tempColor.resize(possibleUpgrades.size())
+		tempColor.fill(character.color)
+		var tempLoc:Array[GlobalEnums.BalconyLocation]
+		tempLoc.resize(possibleUpgrades.size())
+		tempLoc.fill(loc)
+		
+		spellSelection.append_array(possibleUpgrades)
+		spellColor.append_array(tempColor)
+		characterLoc.append_array(tempLoc)
+	
+	# reduce list to 3 or less
+	while spellSelection.size() > 3:
+		var index:int = randi()%spellSelection.size()
+		spellSelection.pop_at(index)
+		spellColor.pop_at(index)
+		characterLoc.pop_at(index)
+	
+	if spellSelection.is_empty():
+		return
+	
+	var resultIndex:int = await gameUI.character_upgrade_prompt(spellColor, spellSelection)
+	var chosenCharacter:Character = balconyCharacters[characterLoc[resultIndex]]
+	
+	var spellSlot:int
+	if chosenCharacter.numCurrentSpells >= 3:
+		pass # another prompt to choose what to replace
+	else:
+		spellSlot = chosenCharacter.numCurrentSpells
+	
+	chosenCharacter.change_current_spell(spellSlot, spellSelection[resultIndex][0])
+	update_spell_buttons(characterLoc[resultIndex])
 
 func update_all_spell_buttons() -> void:
 	update_spell_buttons(GlobalEnums.BalconyLocation.TOP)

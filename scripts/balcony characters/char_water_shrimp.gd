@@ -16,13 +16,13 @@ func _init() -> void:
 		],
 		"Wash Away" : [ 
 			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
-			3,
+			0,
 			[Vector2i(0,0), Vector2i(0,-1), Vector2i(0,1), Vector2i(1,0)],
 			1
 		],
 		"Spray" : [ 
 			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
-			3,
+			0,
 			[Vector2i(0,0), Vector2i(0,-1)],
 			2
 		],

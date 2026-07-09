@@ -16,13 +16,13 @@ func _init() -> void:
 		],
 		"Stronger Flame" : [ 
 			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
-			3,
+			0,
 			[Vector2i(0,0)],
 			3
 		],
 		"Heatwave" : [ 
 			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
-			3,
+			0,
 			[Vector2i(0,0), Vector2i(0,-1), Vector2i(0,1)],
 			1
 		],

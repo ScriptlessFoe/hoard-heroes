@@ -48,18 +48,37 @@ func _init() -> void:
 func get_possible_spell_upgrades(waveNumber:int) -> Array[Array]:
 	var possibleSpells:Array[Array] = []
 	for spellName:String in fullSpellList:
+		# ignore starting spell and currently obtained spells
 		if spellName == startSpell:
 			continue
+		if spellName in currentSpellList:
+			continue
+			
 		var spell:Array = fullSpellList[spellName]
-		if waveNumber >= spell[SPELL_INDEX.WAVE_AVAILABLE]:
-			var spellDetails:Array
-			spellDetails.assign(spell)
-			spellDetails.push_front(spellName)
-			possibleSpells.append(spellDetails)
+		# spell not available at this wave yet
+		if waveNumber < spell[SPELL_INDEX.WAVE_AVAILABLE]:
+			continue
+		
+		# lower wave spells have a lower chance of being selected - 3 waves of leeway
+		# 10% lower chance per wave after 3 waves
+		var chance:int = 12 - (waveNumber - spell[SPELL_INDEX.WAVE_AVAILABLE])
+		if (randi() % 10) > chance:
+			print("spell discarded")
+			continue
+		
+		var spellDetails:Array
+		spellDetails.assign(spell)
+		spellDetails.push_front(spellName)
+		possibleSpells.append(spellDetails)
+	
 	return possibleSpells
 
 func change_current_spell(spellSlot:int, spellName:String) -> void:
 	if spellSlot >= maxSpells:
+		return
+		
+	if spellSlot >= numCurrentSpells:
+		currentSpellList.append(spellName)
 		return
 	
 	currentSpellList[spellSlot] = spellName
@@ -78,5 +97,4 @@ func get_current_spell_details() -> Array[Array]:
 	return allSpellDetails
 
 func init_currentSpellList() -> void:
-	currentSpellList.resize(maxSpells)
-	currentSpellList[0] = startSpell
+	currentSpellList.append(startSpell)

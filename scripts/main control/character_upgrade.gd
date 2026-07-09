@@ -18,6 +18,7 @@ func prompt(colors:Array[Color], spellList:Array[Array]) -> int:
 	set_buttons(colors, spellList)
 	show()
 	set_process_unhandled_input(true)
+	queue_redraw()
 	var spellIndex = await selection
 	return spellIndex
 

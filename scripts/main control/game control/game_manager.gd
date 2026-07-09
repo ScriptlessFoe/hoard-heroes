@@ -39,9 +39,15 @@ func start_next_turn() -> void:
 		GlobalSignalBus.endWaveSignal.emit()
 		return
 	if turnInfo.has(GameLayout.GameEventMarkers.NEW_CHAR):
-		playerManager.select_balcony_character(gameLayout.totalCharacterOptions)
+		var num:int = turnInfo[GameLayout.GameEventMarkers.NEW_CHAR]
+		for _i in range(num):
+			await playerManager.select_balcony_character(gameLayout.totalCharacterOptions)
+			await get_tree().process_frame
 	if turnInfo.has(GameLayout.GameEventMarkers.CHAR_UPGRADE):
-		pass # TODO
+		var num:int = turnInfo[GameLayout.GameEventMarkers.CHAR_UPGRADE]
+		for _i in range(num):
+			await playerManager.select_character_upgrade(waveNumber)
+			await get_tree().process_frame
 	if turnInfo.has(GameLayout.GameEventMarkers.SPAWN_ENEMY):
 		var info:Dictionary = turnInfo[GameLayout.GameEventMarkers.SPAWN_ENEMY]
 		if info.has("value") and info.has("type"):
