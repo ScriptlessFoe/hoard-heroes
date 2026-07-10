@@ -11,4 +11,6 @@ signal placedApplierGroup(isPlaced:bool)
 signal endTurnSignal
 signal endGameSignal(isWin:bool)
 
+signal changeAudience(num:int)
+
 signal quitToMainMenu

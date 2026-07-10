@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://co7lcrf8pgvom"]
 
 [ext_resource type="Texture2D" uid="uid://bh6s8dfu8hked" path="res://textures/salt shaker costume 2.png" id="1_g4v4d"]
-[ext_resource type="Script" uid="uid://blkx13g3rkkxh" path="res://scripts/main control/character_selection.gd" id="1_sx88s"]
+[ext_resource type="Script" uid="uid://blkx13g3rkkxh" path="res://scripts/main control/ui control/character_selection.gd" id="1_sx88s"]
 [ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="2_gqg4a"]
 
 [node name="Character Selection" type="Control" unique_id=2098988559]

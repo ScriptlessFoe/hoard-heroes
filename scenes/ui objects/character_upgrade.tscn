@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b4ecfuyo6gn0h"]
 
 [ext_resource type="PackedScene" uid="uid://d1fe3wyyq3y5p" path="res://scenes/ui objects/applier_spawn_button.tscn" id="1_b703n"]
-[ext_resource type="Script" uid="uid://cih1ivos2s726" path="res://scripts/main control/character_upgrade.gd" id="1_gt0kw"]
+[ext_resource type="Script" uid="uid://cih1ivos2s726" path="res://scripts/main control/ui control/character_upgrade.gd" id="1_gt0kw"]
 [ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="2_ulmt6"]
 
 [node name="Character Upgrade" type="Control" unique_id=903376373]

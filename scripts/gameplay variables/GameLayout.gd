@@ -67,7 +67,7 @@ func _init() -> void:
 	]
 	
 	# set the size of the playfield (max is 5 rows and 9 columns)
-	playfieldRows = 3
+	playfieldRows = 5
 	playfieldCols = 9
 
 func get_wave_info(waveNumber:int) -> Array[Dictionary]:

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://duxd10gx0jthh"]
 
-[ext_resource type="Script" uid="uid://do2k7om04bfl8" path="res://scripts/main control/game control/player control/balcony_visual_controller.gd" id="1_b4jlb"]
+[ext_resource type="Script" uid="uid://do2k7om04bfl8" path="res://scripts/main control/ui control/balcony_visual_controller.gd" id="1_b4jlb"]
 [ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="2_atnxi"]
 [ext_resource type="Texture2D" uid="uid://c54l3gwrgxmq4" path="res://textures/balcony sprites/balcony.png" id="4_s5e45"]
 

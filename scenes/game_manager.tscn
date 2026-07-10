@@ -9,16 +9,20 @@
 [ext_resource type="Script" uid="uid://cundu7qcmqmtx" path="res://scripts/main control/game control/playfield control/applier_group_generator.gd" id="7_pc0jn"]
 [ext_resource type="PackedScene" uid="uid://dckguveh5qnl6" path="res://scenes/objects/applier_group.tscn" id="7_ry0e6"]
 [ext_resource type="PackedScene" uid="uid://dkxsrgadvyeg7" path="res://scenes/hoard.tscn" id="8_pc0jn"]
-[ext_resource type="Script" uid="uid://clcicbdhnmr5a" path="res://scripts/main control/game control/player control/player_handler.gd" id="9_c7a3q"]
+[ext_resource type="Script" uid="uid://clcicbdhnmr5a" path="res://scripts/main control/game control/player_handler.gd" id="9_c7a3q"]
+[ext_resource type="Script" uid="uid://ebetaxdo5kmh" path="res://scripts/main control/game control/audience_manager.gd" id="10_4vth2"]
 [ext_resource type="PackedScene" uid="uid://co7lcrf8pgvom" path="res://scenes/ui objects/character_selection.tscn" id="11_30v7y"]
 [ext_resource type="PackedScene" uid="uid://duxd10gx0jthh" path="res://scenes/balcony_visual_controller.tscn" id="11_aonbx"]
-[ext_resource type="Script" uid="uid://dnh667p3yg4q7" path="res://scripts/main control/game control/player control/game_ui.gd" id="11_yxe1x"]
+[ext_resource type="Script" uid="uid://dm8urd8agx0sy" path="res://scripts/main control/game control/audience_sprite_spawner.gd" id="11_jrl6a"]
+[ext_resource type="Script" uid="uid://dnh667p3yg4q7" path="res://scripts/main control/ui control/game_ui.gd" id="11_yxe1x"]
+[ext_resource type="Texture2D" uid="uid://bh6s8dfu8hked" path="res://textures/salt shaker costume 2.png" id="12_wcunu"]
 [ext_resource type="PackedScene" uid="uid://c4o0ij0vq8i43" path="res://scenes/ui objects/game_over_popup.tscn" id="14_30v7y"]
 [ext_resource type="PackedScene" uid="uid://b4ecfuyo6gn0h" path="res://scenes/ui objects/character_upgrade.tscn" id="14_cjvif"]
 [ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="14_ry0e6"]
 [ext_resource type="PackedScene" uid="uid://mrbo8kbcaiu8" path="res://scenes/ui objects/applier_spawn_buttons.tscn" id="15_5xtl8"]
 [ext_resource type="PackedScene" uid="uid://34tx02ha602s" path="res://scenes/enemy_turn_panel.tscn" id="15_pc0jn"]
 [ext_resource type="PackedScene" uid="uid://byna703ubni56" path="res://scenes/ui objects/wave_end_popup.tscn" id="16_c7a3q"]
+[ext_resource type="PackedScene" uid="uid://dqu5m71yr81ni" path="res://scenes/ui objects/audience_counter.tscn" id="17_2j6ol"]
 
 [node name="Game Manager" type="Node" unique_id=1441922064]
 script = ExtResource("1_0rse5")
@@ -51,6 +55,13 @@ unique_name_in_owner = true
 script = ExtResource("9_c7a3q")
 
 [node name="Audience Manager" type="Node" parent="." unique_id=260515172]
+unique_name_in_owner = true
+script = ExtResource("10_4vth2")
+
+[node name="Audience Sprite Spawner" type="Node" parent="Audience Manager" unique_id=246645432]
+unique_name_in_owner = true
+script = ExtResource("11_jrl6a")
+audienceSpriteTextures = Array[Texture2D]([ExtResource("12_wcunu")])
 
 [node name="Game UI" type="Control" parent="." unique_id=1635857585]
 unique_name_in_owner = true
@@ -80,6 +91,10 @@ offset_bottom = 89.0
 unique_name_in_owner = true
 layout_mode = 1
 
+[node name="Audience Counter" parent="Game UI" unique_id=485954 instance=ExtResource("17_2j6ol")]
+unique_name_in_owner = true
+layout_mode = 1
+
 [node name="End turn button" type="Button" parent="Game UI" unique_id=426424625]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 75)
@@ -99,6 +114,7 @@ slideInOnReady = true
 
 [node name="Enemy Turn Panel" parent="Game UI" unique_id=1864917665 instance=ExtResource("15_pc0jn")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 
 [node name="Wave End Popup" parent="Game UI" unique_id=762285181 instance=ExtResource("16_c7a3q")]

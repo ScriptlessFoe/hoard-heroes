@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d1fe3wyyq3y5p"]
 
-[ext_resource type="Script" uid="uid://bfgr62xfkkohd" path="res://scripts/applier_spawn_button.gd" id="1_mg6cf"]
+[ext_resource type="Script" uid="uid://bfgr62xfkkohd" path="res://scripts/main control/ui control/applier_spawn_button.gd" id="1_mg6cf"]
 
 [node name="ApplierSpawnButton" type="Button" unique_id=884627894]
 clip_contents = true

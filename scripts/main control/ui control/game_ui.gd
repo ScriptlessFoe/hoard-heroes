@@ -13,6 +13,8 @@ class_name GameUI
 @onready var applierSpawnButtons:UI_ApplierSpawners = %ApplierSpawnButtons
 signal applierSpawnButtonPressedBubbler(loc:GlobalEnums.BalconyLocation, spellIndex:int)
 
+@onready var audienceCounter:UI_AudienceCounter = %"Audience Counter"
+
 func _ready() -> void:
 	applierSpawnButtons.applierSpawnButtonPressed.connect(_on_applier_spawn_button_pressed)
 
@@ -24,6 +26,9 @@ func set_spell_buttons(loc:GlobalEnums.BalconyLocation, color:Color, spellList:A
 
 func disable_spell_button(loc:GlobalEnums.BalconyLocation, spellIndex:int) -> void:
 	applierSpawnButtons.disable_button(loc, spellIndex)
+
+func update_audience_count(audienceCount:int) -> void:
+	audienceCounter.update_audience_label(audienceCount)
 
 # ui prompts
 func character_selection_prompt(characterSelection:Array[GlobalEnums.BalconyCharacters]) -> GlobalEnums.BalconyCharacters:

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4o0ij0vq8i43"]
 
-[ext_resource type="Script" uid="uid://blwtvfsg11uim" path="res://scripts/main control/game_over_popup.gd" id="1_hfokb"]
+[ext_resource type="Script" uid="uid://blwtvfsg11uim" path="res://scripts/main control/ui control/game_over_popup.gd" id="1_hfokb"]
 [ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="2_l356i"]
 
 [node name="Game Over Popup" type="Control" unique_id=268752307]

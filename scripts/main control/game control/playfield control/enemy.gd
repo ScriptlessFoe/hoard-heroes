@@ -44,8 +44,9 @@ func take_damage(damage:int) -> void:
 	health -= damage
 	healthBar.update_health_bar(health, maxHealth)
 	
-	if health <= 0:
+	if health <= 0 and exitingTree == false:
 		GlobalSignalBus.enemyDeathSignal.emit(identifer)
+		GlobalSignalBus.changeAudience.emit(1)
 		exitingTree = true
 
 func add_steps(steps:int) -> void:
@@ -54,7 +55,7 @@ func add_steps(steps:int) -> void:
 func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
 	stepCount -= 1
 	if stepCount <= 0:
-		if isInEndZone:
+		if isInEndZone and exitingTree == false:
 			GlobalSignalBus.enemyReachedHoard.emit(identifer)
 			exitingTree = true
 		

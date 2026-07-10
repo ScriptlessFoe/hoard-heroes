@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://34tx02ha602s"]
 
-[ext_resource type="Script" uid="uid://b204et138pn0y" path="res://scripts/main control/enemy_turn_panel.gd" id="1_8u47h"]
+[ext_resource type="Script" uid="uid://b204et138pn0y" path="res://scripts/main control/ui control/enemy_turn_panel.gd" id="1_8u47h"]
 [ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="2_rspye"]
 
 [node name="Enemy Turn Panel" type="Control" unique_id=1864917665]

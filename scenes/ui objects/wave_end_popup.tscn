@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://byna703ubni56"]
 
-[ext_resource type="Script" uid="uid://b87bmaxfgwkjl" path="res://scripts/main control/wave_end_popup.gd" id="1_2vrh1"]
+[ext_resource type="Script" uid="uid://b87bmaxfgwkjl" path="res://scripts/main control/ui control/wave_end_popup.gd" id="1_2vrh1"]
 [ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="2_78kn1"]
 
 [node name="Wave End Popup" type="Control" unique_id=762285181]
