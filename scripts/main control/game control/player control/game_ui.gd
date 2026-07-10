@@ -2,11 +2,13 @@ extends Control
 class_name GameUI
 
 @onready var endTurnButton:Button = %"End turn button"
-@onready var balconyVisualController:BalconyVisualController = %"Balcony Visual Controller"
+@onready var endTurnPanel:UI_EndTurnPopup = %"Enemy Turn Panel"
+@onready var endWavePanel:UI_EndWavePopup = %"Wave End Popup"
+@onready var gameOverPrompt:UI_GameOver = %"Game Over Popup"
 
+@onready var balconyVisualController:BalconyVisualController = %"Balcony Visual Controller"
 @onready var characterSelectPrompt:UI_CharacterSelection = %"Character Selection"
 @onready var characterUpgradePrompt:UI_CharacterUpgrade = %"Character Upgrade"
-@onready var gameOverPrompt:UI_GameOver = %"Game Over Popup"
 
 @onready var applierSpawnButtons:UI_ApplierSpawners = %ApplierSpawnButtons
 signal applierSpawnButtonPressedBubbler(loc:GlobalEnums.BalconyLocation, spellIndex:int)
@@ -37,10 +39,17 @@ func game_over_prompt(isWin:bool) -> void:
 
 # signals
 func _on_end_turn(turnNumber:int) -> void:
-	pass
+	await endTurnPanel.open_panel()
+	
+	endTurnButton.text = "End Turn " + str(turnNumber+2)
+
+func _on_enemy_turn_finished() -> void:
+	endTurnPanel.close_panel()
 
 func _on_end_wave(waveNumber:int) -> void:
-	pass
+	if waveNumber != 0:
+		await endWavePanel.open_panel(waveNumber)
+		await endWavePanel.close_panel()
 
 func _on_applier_spawn_button_pressed(loc:GlobalEnums.BalconyLocation, spellIndex:int) -> void:
 	applierSpawnButtonPressedBubbler.emit(loc, spellIndex)

@@ -53,19 +53,23 @@ func update_enemy_locations() -> void:
 
 func resolve_enemies(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
 	if queueEnemyDeletion:
-		_delete_enemies()
+		await _delete_enemies()
 	
 	for id:int in enemies:
 		enemies[id]._on_end_turn(playfieldOccupation)
 	
 	if queueEnemyDeletion:
-		_delete_enemies()
+		await _delete_enemies()
 	
 	update_enemy_locations()
 
 func _delete_enemies() -> void:
 	for id:int in enemyDeletionQueue:
 		if enemies.has(id):
+			#animate death first
+			var enemy:EnemyNode = enemies[id]
+			await enemy.animate_death()
+			
 			enemies.erase(id)
 			unusedIds.append(id)
 	

@@ -26,14 +26,14 @@ func _init() -> void:
 	# full datatype: Array[Array[Dictionary[GameEventMarkers, Variant]]]
 	# below is a sample layout with 3 waves, each with 5 turns containing enemy spawn information
 	layoutData = [
-		[ # wave 0 (a setup wave if you want to do anything fancy, this is usually skipped
+		[ # wave 0 (a setup wave if you want to do anything fancy, this is usually skipped. turns are progressed automatically, without hitting end turn)
 			{GameEventMarkers.WAVE_END:null} # this flag instantly ends the wave and moves onto turn 0 of the next wave
 		],
 		[ # wave 1 
 			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 0 (this occurs before player's first turn)
 			{}, # turn 1
 			{}, # turn 2
-			{GameEventMarkers.CHAR_UPGRADE:2}, # turn 3
+			{GameEventMarkers.CHAR_UPGRADE:1}, # turn 3
 			{}, # turn 4
 			{GameEventMarkers.WAVE_END:null}, # turn 5
 		],

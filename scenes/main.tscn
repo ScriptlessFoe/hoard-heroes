@@ -44,3 +44,4 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_tefeu")
+metadata/_edit_lock_ = true

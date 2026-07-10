@@ -9,7 +9,6 @@ signal spawnApplierGroup(area:Array[Vector2i], ele:String, multi:int)
 signal placedApplierGroup(isPlaced:bool)
 
 signal endTurnSignal
-signal endWaveSignal
 signal endGameSignal(isWin:bool)
 
 signal quitToMainMenu

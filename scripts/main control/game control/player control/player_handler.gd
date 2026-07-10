@@ -110,10 +110,6 @@ func update_spell_buttons(loc:GlobalEnums.BalconyLocation) -> void:
 		gameUI.set_spell_buttons(loc, Color.GRAY, [])
 
 # signals
-func _on_end_wave(waveNumber:int) -> void:
-	waveNumber = waveNumber
-	pass
-
 func _on_end_turn() -> void:
 	update_all_spell_buttons()
 	pass

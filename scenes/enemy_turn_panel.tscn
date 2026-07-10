@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://34tx02ha602s"]
+
+[ext_resource type="Script" uid="uid://b204et138pn0y" path="res://scripts/main control/enemy_turn_panel.gd" id="1_8u47h"]
+[ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="2_rspye"]
+
+[node name="Enemy Turn Panel" type="Control" unique_id=1864917665]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8u47h")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2046135504]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 150)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -137.0
+offset_right = 137.0
+offset_bottom = 129.0
+grow_horizontal = 2
+script = ExtResource("2_rspye")
+slideDuration = 0.2
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=96145742]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Enemy Turn"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -25,6 +25,8 @@ var isInEndZone:bool = false
 var identifer:int
 var location:Vector2i
 
+var exitingTree:bool = false
+
 func _ready() -> void:
 	elementQueue.elementSignalBubble.connect(_on_action_event)
 	elementQueue.source = GlobalEnums.ElementSource.ENEMY
@@ -44,7 +46,7 @@ func take_damage(damage:int) -> void:
 	
 	if health <= 0:
 		GlobalSignalBus.enemyDeathSignal.emit(identifer)
-		queue_free() 
+		exitingTree = true
 
 func add_steps(steps:int) -> void:
 	stepCount += steps
@@ -54,7 +56,7 @@ func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupatio
 	if stepCount <= 0:
 		if isInEndZone:
 			GlobalSignalBus.enemyReachedHoard.emit(identifer)
-			queue_free()
+			exitingTree = true
 		
 		for moveVector:Vector2i in movementPattern:
 			var action:MovementActions = movementPattern[moveVector]
@@ -68,7 +70,7 @@ func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupatio
 					break
 
 func move(moveVector:Vector2i, playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> bool:
-	if is_queued_for_deletion():
+	if exitingTree:
 		return false
 	
 	if not playfieldOccupation.has(location + moveVector):
@@ -84,9 +86,31 @@ func move(moveVector:Vector2i, playfieldOccupation:Dictionary[Vector2i, GlobalEn
 	isInEndZone = false # assume movement places enemy outside of end zone
 	return true
 
+func animate_death() -> void:
+	var tweenDuration = 0.7
+	
+	var finalPos:Vector2 = Vector2(global_position.x + (randf_range(100,200)*([-1, 1].pick_random())), 950)
+	var finalRot:float = randf_range(-3,3)
+	
+	var tween:Tween = create_tween().set_parallel(true)
+	tween.tween_property(self, "global_position:x", finalPos.x, tweenDuration)\
+		.from(global_position.x)\
+		.set_trans(Tween.TRANS_LINEAR)
+	tween.tween_property(self, "global_position:y", finalPos.y, tweenDuration)\
+		.from(global_position.y)\
+		.set_trans(Tween.TRANS_CUBIC)\
+		.set_ease(Tween.EASE_IN)
+	tween.tween_property(self, "rotation", finalRot, tweenDuration)\
+		.from(rotation)\
+		.set_trans(Tween.TRANS_QUAD)\
+		.set_ease(Tween.EASE_IN)
+	
+	await tween.finished
+	queue_free()
+
 func _on_end_turn(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
 	elementQueue._on_end_turn()
-	if not is_queued_for_deletion(): # prevent stepping after dying
+	if not exitingTree: # prevent stepping after dying
 		perform_step(playfieldOccupation)
 
 func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
