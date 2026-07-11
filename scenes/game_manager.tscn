@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://duxd10gx0jthh" path="res://scenes/balcony_visual_controller.tscn" id="11_aonbx"]
 [ext_resource type="Script" uid="uid://dm8urd8agx0sy" path="res://scripts/main control/game control/audience_sprite_spawner.gd" id="11_jrl6a"]
 [ext_resource type="Script" uid="uid://dnh667p3yg4q7" path="res://scripts/main control/ui control/game_ui.gd" id="11_yxe1x"]
-[ext_resource type="Texture2D" uid="uid://bh6s8dfu8hked" path="res://textures/salt shaker costume 2.png" id="12_wcunu"]
+[ext_resource type="Texture2D" uid="uid://385l1lvo8yry" path="res://textures/audience sprites/audience_placeholder.png" id="12_wcunu"]
 [ext_resource type="PackedScene" uid="uid://c4o0ij0vq8i43" path="res://scenes/ui objects/game_over_popup.tscn" id="14_30v7y"]
 [ext_resource type="PackedScene" uid="uid://b4ecfuyo6gn0h" path="res://scenes/ui objects/character_upgrade.tscn" id="14_cjvif"]
 [ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="14_ry0e6"]

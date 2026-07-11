@@ -14,6 +14,9 @@ enum MovementActions { # what to do for different kinds of tile occupation
 }
 @export var maxHealth:int = 10
 
+@export var audienceOnDeath:int = 1
+@export var audienceOnHoard:int = -5
+
 @onready var sprite = %Sprite2D
 @onready var elementQueue:ElementQueue = %ElementQueue
 @onready var healthBar:HealthBar = %HealthBar
@@ -46,7 +49,7 @@ func take_damage(damage:int) -> void:
 	
 	if health <= 0 and exitingTree == false:
 		GlobalSignalBus.enemyDeathSignal.emit(identifer)
-		GlobalSignalBus.changeAudience.emit(1)
+		GlobalSignalBus.changeAudience.emit(audienceOnDeath)
 		exitingTree = true
 
 func add_steps(steps:int) -> void:
@@ -57,6 +60,7 @@ func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupatio
 	if stepCount <= 0:
 		if isInEndZone and exitingTree == false:
 			GlobalSignalBus.enemyReachedHoard.emit(identifer)
+			GlobalSignalBus.changeAudience.emit(audienceOnHoard)
 			exitingTree = true
 		
 		for moveVector:Vector2i in movementPattern:

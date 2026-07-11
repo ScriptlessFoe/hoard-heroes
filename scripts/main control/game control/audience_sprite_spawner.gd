@@ -22,7 +22,6 @@ func add_audience_member() -> void:
 	currentAudienceSprites.append(newSprite)
 	newSprite.texture = texture
 	newSprite.z_index = 51
-	newSprite.scale = Vector2(0.2, 0.2)
 	animate_sprite_enter(newSprite)
 
 func animate_sprite_enter(sprite:Sprite2D):

@@ -19,10 +19,14 @@ tileTextures = Array[Texture]([ExtResource("2_q7utx"), ExtResource("3_q7utx")])
 unique_name_in_owner = true
 position = Vector2(0, -60)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1948372792]
+[node name="Tile Sprite" type="Sprite2D" parent="." unique_id=1948372792]
 unique_name_in_owner = true
 scale = Vector2(0.35, 0.35)
 texture = SubResource("CompressedTexture2D_jy7pm")
+
+[node name="Effect Sprite" type="Sprite2D" parent="." unique_id=1982868188]
+unique_name_in_owner = true
+scale = Vector2(0.35, 0.35)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=187273861]
 

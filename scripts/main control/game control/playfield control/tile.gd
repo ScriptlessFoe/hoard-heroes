@@ -6,7 +6,8 @@ class_name TileNode
 var maxStates:int:
 	get: return tileTextures.size()
 
-@onready var sprite:Sprite2D = %Sprite2D
+@onready var tileSprite:Sprite2D = %"Tile Sprite"
+@onready var effectSprite:Sprite2D = %"Effect Sprite"
 @onready var elementQueue:ElementQueue = %ElementQueue
 
 var location:Vector2i
@@ -23,8 +24,8 @@ func init_tile(loc:Vector2i):
 	location = loc
 
 func update_sprite() -> void:
-	sprite.texture = tileTextures[currentState]
-	sprite.self_modulate.a = spriteOpacity
+	tileSprite.texture = tileTextures[currentState]
+	tileSprite.self_modulate.a = spriteOpacity
 
 func change_currentState(state: int) -> void:
 	currentState = state
