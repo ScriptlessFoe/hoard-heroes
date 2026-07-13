@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://gt8b4tdy48yc"]
+
+[ext_resource type="Script" uid="uid://cg26qdo2mkg2y" path="res://scripts/main control/ui control/audience_effect_panel.gd" id="1_jqo1w"]
+[ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="2_ui602"]
+
+[node name="Audience Effect Panel" type="Control" unique_id=1775399934]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jqo1w")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1086156481]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -30.5
+offset_right = 20.5
+offset_bottom = 30.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ui602")
+slideDirection = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1366949550]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=882170596]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[u]Audience Effect:[/u]"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=551465581]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Effect goes here Effect goes here Effect goes here"
+autowrap_mode = 2

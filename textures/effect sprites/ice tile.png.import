@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lrg56oyf4rx2"
-path="res://.godot/imported/air border.png-02fee943e9d8a83f1dd7fba508366462.ctex"
+uid="uid://hjo3erudmhda"
+path="res://.godot/imported/ice tile.png-ade61fe12ff1bd1523455f63e17e653f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/borders/air border.png"
-dest_files=["res://.godot/imported/air border.png-02fee943e9d8a83f1dd7fba508366462.ctex"]
+source_file="res://textures/effect sprites/ice tile.png"
+dest_files=["res://.godot/imported/ice tile.png-ade61fe12ff1bd1523455f63e17e653f.ctex"]
 
 [params]
 

@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://34tx02ha602s" path="res://scenes/enemy_turn_panel.tscn" id="15_pc0jn"]
 [ext_resource type="PackedScene" uid="uid://byna703ubni56" path="res://scenes/ui objects/wave_end_popup.tscn" id="16_c7a3q"]
 [ext_resource type="PackedScene" uid="uid://dqu5m71yr81ni" path="res://scenes/ui objects/audience_counter.tscn" id="17_2j6ol"]
+[ext_resource type="PackedScene" uid="uid://gt8b4tdy48yc" path="res://scenes/ui objects/audience_effect_panel.tscn" id="20_2j6ol"]
 
 [node name="Game Manager" type="Node" unique_id=1441922064]
 script = ExtResource("1_0rse5")
@@ -34,6 +35,9 @@ script = ExtResource("2_aonbx")
 [node name="Grid Generator" type="Node" parent="Playfield Manager" unique_id=777934416]
 unique_name_in_owner = true
 script = ExtResource("3_lcbjr")
+maxGridEdgeSize = null
+spawnRows = null
+spawnCols = null
 tileScene = ExtResource("4_30v7y")
 
 [node name="Enemy Generator" type="Node" parent="Playfield Manager" unique_id=663280360]
@@ -113,6 +117,11 @@ script = ExtResource("14_ry0e6")
 slideInOnReady = true
 
 [node name="Enemy Turn Panel" parent="Game UI" unique_id=1864917665 instance=ExtResource("15_pc0jn")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="Audience Effect Panel" parent="Game UI" unique_id=1775399934 instance=ExtResource("20_2j6ol")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1

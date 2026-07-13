@@ -2,24 +2,25 @@
 
 [ext_resource type="Script" uid="uid://bpjg2cd1smwgt" path="res://scripts/main control/game control/playfield control/enemy.gd" id="1_ptshl"]
 [ext_resource type="PackedScene" uid="uid://d10od02kpqxgr" path="res://scenes/objects/element_queue.tscn" id="2_d83f0"]
-[ext_resource type="Texture2D" uid="uid://bh6s8dfu8hked" path="res://textures/salt shaker costume 2.png" id="3_3ch6f"]
+[ext_resource type="Texture2D" uid="uid://bhdp5bcr388hu" path="res://textures/enemy sprites/normal_red.png" id="2_ptshl"]
 [ext_resource type="PackedScene" uid="uid://bkvi8wtm3nx1" path="res://scenes/ui objects/health_bar.tscn" id="4_hlxuo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
-size = Vector2(68, 82)
+size = Vector2(82, 92)
 
 [node name="Enemy" type="Node2D" unique_id=1044233174]
 z_index = 12
 script = ExtResource("1_ptshl")
+spriteTexture = ExtResource("2_ptshl")
 
 [node name="ElementQueue" parent="." unique_id=394779179 instance=ExtResource("2_d83f0")]
 unique_name_in_owner = true
 position = Vector2(0, -50)
+reactionsPerAudience = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1014168866]
 unique_name_in_owner = true
-scale = Vector2(0.12, 0.12049999)
-texture = ExtResource("3_3ch6f")
+texture = ExtResource("2_ptshl")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=425126160]
 
@@ -33,8 +34,8 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_top = 44.0
-offset_bottom = 71.0
+offset_top = 38.0
+offset_bottom = 65.0
 grow_horizontal = 2
 grow_vertical = 2
 

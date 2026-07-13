@@ -53,9 +53,9 @@ func generate_playgrid(_rows:int = -1, _cols:int = -1) -> Dictionary[Vector2i, G
 		playfieldOccupation[key] = GlobalEnums.Occupation.EMPTY
 	return playfieldOccupation
 
-func resolve_playfield() -> void:
+func resolve_playfield(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
 	for tile:Vector2i in playfield:
-		playfield[tile]._on_end_turn()
+		playfield[tile]._on_end_turn(playfieldOccupation)
 
 func make_default_grid() -> void:
 	generate_rect_grid(spawnRows, spawnCols)

@@ -6,6 +6,16 @@ class_name TileNode
 var maxStates:int:
 	get: return tileTextures.size()
 
+enum Effect {
+	NONE,
+	LAVA,
+	MUD,
+	ICE
+}
+
+@export var currentEffect:Effect = Effect.NONE
+@export var effectTextures:Array[Texture] = []
+
 @onready var tileSprite:Sprite2D = %"Tile Sprite"
 @onready var effectSprite:Sprite2D = %"Effect Sprite"
 @onready var elementQueue:ElementQueue = %ElementQueue
@@ -34,8 +44,80 @@ func change_currentState(state: int) -> void:
 	
 	update_sprite()
 
-func _on_end_turn() -> void:
+func update_tile_effect() -> void:
+	if elementQueue.elementQueue.size() == 0:
+		currentEffect = Effect.NONE
+	else:
+		for element:Element in elementQueue.elementQueue:
+			match element.elementName:
+				"lava":
+					currentEffect = Effect.LAVA
+					break
+				"mud":
+					currentEffect = Effect.MUD
+					break
+				"ice":
+					currentEffect = Effect.ICE
+					break
+				"fire":
+					if currentEffect != Effect.LAVA:
+						currentEffect = Effect.NONE
+				"earth":
+					if currentEffect != Effect.LAVA and currentEffect != Effect.MUD:
+						currentEffect = Effect.NONE
+				"water":
+					if currentEffect != Effect.MUD and currentEffect != Effect.ICE:
+						currentEffect = Effect.NONE
+				"cold":
+					if currentEffect != Effect.ICE:
+						currentEffect = Effect.NONE
+				_:
+					currentEffect = Effect.NONE
+	
+	effectSprite.texture = effectTextures[currentEffect]
+
+func trigger_tile_effect(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
+	var tags:Dictionary[String, Variant]
+	match currentEffect:
+		Effect.LAVA:
+			tags = {
+					"location" : location,
+					"value" : 2
+				}
+			GlobalSignalBus.playfieldActionRequest.emit(GlobalEnums.Target.ENEMY, GlobalEnums.Type.DAMAGE, tags)
+			tags = {
+					"location" : location,
+					"value" : 1,
+					"element" : "fire"
+				}
+			GlobalSignalBus.playfieldActionRequest.emit(GlobalEnums.Target.ENEMY, GlobalEnums.Type.ELEMENT, tags)
+		Effect.MUD:
+			tags = {
+					"location" : location,
+					"value" : 1,
+					"element" : "mud"
+				}
+			GlobalSignalBus.playfieldActionRequest.emit(GlobalEnums.Target.ENEMY, GlobalEnums.Type.ELEMENT, tags)
+		Effect.ICE:
+			if playfieldOccupation[location] == GlobalEnums.Occupation.ENEMY:
+				tags = {
+					"location" : location,
+					"value" : 1,
+					"frozen" : true
+				}
+				GlobalSignalBus.playfieldActionRequest.emit(GlobalEnums.Target.ENEMY, GlobalEnums.Type.SLOW, tags)
+			else:
+				playfieldOccupation[location] = GlobalEnums.Occupation.OBJECT
+	
+	if currentEffect != Effect.ICE and playfieldOccupation[location] == GlobalEnums.Occupation.OBJECT:
+		playfieldOccupation[location] = GlobalEnums.Occupation.EMPTY
+
+# enemies resolve first, so trigger tile effects before updating queue and tile effect
+func _on_end_turn(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
+	update_tile_effect()
+	trigger_tile_effect(playfieldOccupation)
 	elementQueue._on_end_turn()
+	update_tile_effect()
 
 func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	if not target == GlobalEnums.Target.PARENT:
@@ -47,6 +129,7 @@ func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dic
 			if tags.has("value") and tags.has("element"):
 				for _i in range(tags["value"]):
 					elementQueue.push_element(tags["element"])
+				update_tile_effect()
 			else:
 				print("missing value or type tag: ", tags)
 

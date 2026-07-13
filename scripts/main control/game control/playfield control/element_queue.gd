@@ -1,6 +1,8 @@
 extends Node2D
 class_name ElementQueue
 
+@export var reactionsPerAudience:int = 1
+
 @onready var elementSpriteGen:ElementSpriteGen = %Marker2D
 
 var elementReactionTable:ReactionTable = ReactionTable.new()
@@ -15,17 +17,24 @@ var displayFull:bool = false:
 		update_visual_list()
 var source:GlobalEnums.ElementSource
 
+var reactionCounter:int = 0
+
 signal elementSignalBubble
 signal elementQueueChanged
 
-func push_element(elementString:String) -> void:
+func push_element(elementString:String, _gustElement:String = "null") -> void:
 	var v = elementString2Element.string_to_element(elementString)
 	if v is not GDScript:
 		return
 	var value:GDScript = v
 	var element:Element = value.new(source)
 	
-	var popNow:bool = element.on_creation()
+	var popNow:bool
+	if element is Element_Gust:
+		popNow = element.on_creation(_gustElement)
+	else:
+		popNow = element.on_creation()
+	
 	if not popNow:
 		elementQueue.push_back(element)
 		element.elementSignal.connect(_element_action_signal_bubbler)
@@ -36,7 +45,13 @@ func pop_element(_index:int = 0, _triggerEffect = true) -> void:
 		return
 	var element:Element = elementQueue[_index]
 	if _triggerEffect:
-		var popNow:bool = element.on_pop()
+		var popNow:bool
+		if element is Element_Charged:
+			var count:int = elementQueue.reduce(func(accum, ele:Element): if ele is Element_Lightning: return accum+1 else: return accum, 0)
+			popNow = element.on_pop(count)
+		else:
+			popNow = element.on_pop()
+		
 		if popNow:
 			elementQueue.pop_at(_index)
 	else: 
@@ -65,13 +80,26 @@ func iterate_stack() -> void:
 func check_reaction(i:int) -> bool:
 	if (i + 1) >= queueSize:
 		return false
-	var reaction:String = elementReactionTable.getReaction(elementQueue[i].elementName, elementQueue[i+1].elementName)
+	
+	var element1:String = elementQueue[i].elementName
+	var element2:String = elementQueue[i+1].elementName
+	var reaction:String = elementReactionTable.getReaction(element1, element2)
 	if reaction == "":
 		return false
 	
 	pop_element(i+1)
 	pop_element(i)
-	push_element(reaction)
+	if reaction == "gust":
+		if element1 == "air":
+			push_element(reaction, element2)
+		else:
+			push_element(reaction, element1)
+	else:
+		push_element(reaction)
+	
+	reactionCounter += 1
+	if reactionCounter % reactionsPerAudience == 0:
+		GlobalSignalBus.changeAudience.emit(1)
 	return true
 
 func update_visual_list():

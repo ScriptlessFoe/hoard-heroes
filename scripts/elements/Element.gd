@@ -11,19 +11,21 @@ var source:GlobalEnums.ElementSource
 
 signal elementSignal
 
+# use _element_action_signal(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) to send action requests
+
 func _init(src:GlobalEnums.ElementSource) -> void:
 	source = src
 
 # returns false if stays on stack, return true if pops
-func on_creation() -> bool:
+func on_creation(_arg:Variant = null) -> bool:
 	return popOnCreation
 
 # returns false if stays on stack, return true if pops
-func on_pop() -> bool:
+func on_pop(_arg:Variant = null) -> bool:
 	return popOnPop
 
 # returns false if stays on stack, return true if pops
-func on_stay() -> bool:
+func on_stay(_arg:Variant = null) -> bool:
 	return popOnStay
 
 # send signal to parent

@@ -6,6 +6,8 @@ enum MovementActions { # what to do for different kinds of tile occupation
 	STOP
 }
 
+@export var spriteTexture:Texture
+
 @export var moveSteps:int = 1
 @export var movementPattern:Dictionary[Vector2i, MovementActions] = {
 	Vector2i(-1, 0) : MovementActions.AVOID,
@@ -14,16 +16,17 @@ enum MovementActions { # what to do for different kinds of tile occupation
 }
 @export var maxHealth:int = 10
 
-@export var audienceOnDeath:int = 1
+@export var audienceOnDeath:int = 3
 @export var audienceOnHoard:int = -5
 
-@onready var sprite = %Sprite2D
+@onready var sprite:Sprite2D = %Sprite2D
 @onready var elementQueue:ElementQueue = %ElementQueue
 @onready var healthBar:HealthBar = %HealthBar
 
 var health:int
 var stepCount:int
 var isInEndZone:bool = false
+var slowed:bool = false
 
 var identifer:int
 var location:Vector2i
@@ -34,6 +37,7 @@ func _ready() -> void:
 	elementQueue.elementSignalBubble.connect(_on_action_event)
 	elementQueue.source = GlobalEnums.ElementSource.ENEMY
 	
+	sprite.texture = spriteTexture
 	health = maxHealth
 	stepCount = moveSteps
 	
@@ -53,7 +57,8 @@ func take_damage(damage:int) -> void:
 		exitingTree = true
 
 func add_steps(steps:int) -> void:
-	stepCount += steps
+	if not slowed:
+		stepCount += steps
 
 func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
 	stepCount -= 1
@@ -67,6 +72,7 @@ func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupatio
 			var action:MovementActions = movementPattern[moveVector]
 			if move(moveVector, playfieldOccupation):
 				stepCount = moveSteps
+				slowed = false
 				break
 			else:
 				if action == MovementActions.AVOID:
@@ -135,10 +141,17 @@ func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dic
 			else:
 				print("missing value or occupation tag: ", tags)
 		GlobalEnums.Type.SLOW:
-			if tags.has("value"):
-				add_steps(tags["value"])
+			if tags.has("value") and tags.has("frozen"):
+				# if frozen, bypass slowed buffer
+				if tags["frozen"]:
+					slowed = false
+					add_steps(tags["value"])
+					slowed = true
+				else:
+					add_steps(tags["value"])
+					slowed = true
 			else:
-				print("missing value tag: ", tags)
+				print("missing value or frozen tag: ", tags)
 		GlobalEnums.Type.ELEMENT:
 			if tags.has("value") and tags.has("element"):
 				for _i in range(tags["value"]):

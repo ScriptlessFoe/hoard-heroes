@@ -15,6 +15,7 @@ var gridOffset:Vector2
 
 var isDragging = false
 var isHoveringGrid = false
+var isSnapping = false
 
 var applierArea:Array[Vector2i]
 var element:String
@@ -40,9 +41,11 @@ func _process(_delta: float) -> void:
 	if isHoveringGrid:
 		var proposedSnap:Vector2 = (get_global_mouse_position() - gridOffset).snapped(tileSize) + gridOffset
 		if is_position_valid(proposedSnap):
+			isSnapping = true
 			global_position = proposedSnap
 			return
 	
+	isSnapping = false
 	global_position = get_global_mouse_position()
 
 # extra check to prevent not dragging
@@ -87,7 +90,7 @@ func setup_border_sprites():
 
 func release_applier() -> void:
 	isDragging = false
-	if not isHoveringGrid:
+	if not isSnapping:
 		GlobalSignalBus.placedApplierGroup.emit(false)
 		queue_free()
 		return

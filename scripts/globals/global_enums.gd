@@ -11,7 +11,7 @@ enum Target {
 enum Type {
 	DAMAGE, ## "value" : int to define damage (maybe eventually damage types for weakness thingies?)
 	MOVE, ## "value" : Vector2Di to define movement. only applies to enemies. "occupation" : Dict to provide current board occupation
-	SLOW, ## "value" : int to define steps to add. only applies to enemies.
+	SLOW, ## "value" : int to define steps to add. "frozen" : bool to indicate if frozen. only applies to enemies.
 	ELEMENT ## "value" : int to define how many elements to add. "element" : String to specify type of element
 }
 
@@ -42,5 +42,7 @@ enum BalconyLocation { ## defines the 3 balcony spaces
 }
 
 enum EnemyType { ## used to identify different enemy types
-	NORMAL
+	NORMAL,
+	TOUGH,
+	FAST
 }

@@ -1,30 +1,30 @@
 extends Character
-class_name CharacterWaterShrimp
+class_name CharacterColdPenguin
 
 func _init() -> void:
-	characterEnum = GlobalEnums.BalconyCharacters.WATER_SHRIMP
-	element = "water"
-	color = Color.BLUE
+	characterEnum = GlobalEnums.BalconyCharacters.COLD_PENGUIN
+	element = "cold"
+	color = Color.MEDIUM_SLATE_BLUE
 	
-	startSpell = "Basic Water"
+	startSpell = "Basic Cold"
 	fullSpellList = {
-		"Basic Water" : [ 
+		"Basic Cold" : [ 
 			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
 			0,
 			[Vector2i(0,0)],
 			1
 		],
-		"Wash Away" : [ 
+		"Chill" : [ 
 			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
 			0,
-			[Vector2i(0,0), Vector2i(0,-1), Vector2i(0,1), Vector2i(1,0)],
-			1
-		],
-		"Spray" : [ 
-			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
-			0,
-			[Vector2i(0,0), Vector2i(0,-1)],
+			[Vector2i(0,0), Vector2(1,0)],
 			2
+		],
+		"Fridge" : [ 
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			0,
+			[Vector2i(0,0), Vector2i(1,0), Vector2i(0,1), Vector2i(1,1)],
+			1
 		],
 	}
 	

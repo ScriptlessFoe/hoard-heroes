@@ -27,13 +27,16 @@ func _ready() -> void:
 	enemyDeathSignal.connect(_on_enemy_death)
 	enemyReachedHoardSignal.connect(_on_enemy_reached_hoard)
 
-func init_playfield(gridRows:int, gridCols:int) -> void:
+func init_playfield(gridRows:int, gridCols:int) -> Array[Vector2i]:
 	gridGenerator.init_grid_gen(gridSpacing, position)
 	enemyGenerator.init_enemy_gen()
 	applierGroupGenerator.init_applier_gen(gridSpacing, position)
 	
 	playfieldOccupation = gridGenerator.generate_playgrid(gridRows, gridCols)
 	endZone = gridGenerator.pick_end_zone()
+	
+	var playArea:Array[Vector2i] = playfieldOccupation.keys()
+	return playArea
 
 # general functions
 func spawn_new_enemies(numEnemies:int) -> void:
@@ -108,7 +111,7 @@ func check_remaining_enemies() -> void:
 # signal functions
 func _on_end_turn() -> void:
 	await enemyGenerator.resolve_enemies(playfieldOccupation)
-	gridGenerator.resolve_playfield()
+	gridGenerator.resolve_playfield(playfieldOccupation)
 	
 	check_end_zone()
 	if layoutOver and not is_queued_for_deletion():

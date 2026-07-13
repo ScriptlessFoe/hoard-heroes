@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://blw64vtim065f" path="res://scripts/main control/game control/playfield control/tile.gd" id="1_jm5cm"]
 [ext_resource type="Texture2D" uid="uid://bejibpv5ke32o" path="res://textures/tile indicator.png" id="2_q7utx"]
 [ext_resource type="Texture2D" uid="uid://c44vw841s7bi0" path="res://textures/tile indicator yellow.png" id="3_q7utx"]
+[ext_resource type="Texture2D" uid="uid://c8qktcdxuufi" path="res://textures/effect sprites/lava tile.png" id="4_glc0s"]
+[ext_resource type="Texture2D" uid="uid://c2edheryjuq7l" path="res://textures/effect sprites/mud tile.png" id="5_k6w0s"]
+[ext_resource type="Texture2D" uid="uid://hjo3erudmhda" path="res://textures/effect sprites/ice tile.png" id="6_htqs1"]
 [ext_resource type="PackedScene" uid="uid://d10od02kpqxgr" path="res://scenes/objects/element_queue.tscn" id="12_jm5cm"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jy7pm"]
@@ -14,10 +17,12 @@ size = Vector2(104, 104)
 z_index = 10
 script = ExtResource("1_jm5cm")
 tileTextures = Array[Texture]([ExtResource("2_q7utx"), ExtResource("3_q7utx")])
+effectTextures = Array[Texture]([null, ExtResource("4_glc0s"), ExtResource("5_k6w0s"), ExtResource("6_htqs1")])
 
 [node name="ElementQueue" parent="." unique_id=394779179 instance=ExtResource("12_jm5cm")]
 unique_name_in_owner = true
 position = Vector2(0, -60)
+reactionsPerAudience = 4
 
 [node name="Tile Sprite" type="Sprite2D" parent="." unique_id=1948372792]
 unique_name_in_owner = true
@@ -26,7 +31,6 @@ texture = SubResource("CompressedTexture2D_jy7pm")
 
 [node name="Effect Sprite" type="Sprite2D" parent="." unique_id=1982868188]
 unique_name_in_owner = true
-scale = Vector2(0.35, 0.35)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=187273861]
 

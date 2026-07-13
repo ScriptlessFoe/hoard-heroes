@@ -14,6 +14,7 @@ class_name GameUI
 signal applierSpawnButtonPressedBubbler(loc:GlobalEnums.BalconyLocation, spellIndex:int)
 
 @onready var audienceCounter:UI_AudienceCounter = %"Audience Counter"
+@onready var audienceEffectPopup:UI_AudienceEffectPopup = %"Audience Effect Panel"
 
 func _ready() -> void:
 	applierSpawnButtons.applierSpawnButtonPressed.connect(_on_applier_spawn_button_pressed)
@@ -29,6 +30,10 @@ func disable_spell_button(loc:GlobalEnums.BalconyLocation, spellIndex:int) -> vo
 
 func update_audience_count(audienceCount:int) -> void:
 	audienceCounter.update_audience_label(audienceCount)
+
+func audience_effect_popup(text:String) -> void:
+	await audienceEffectPopup.open_panel(text)
+	await audienceEffectPopup.close_panel()
 
 # ui prompts
 func character_selection_prompt(characterSelection:Array[GlobalEnums.BalconyCharacters]) -> GlobalEnums.BalconyCharacters:
@@ -48,7 +53,7 @@ func _on_end_turn(turnNumber:int) -> void:
 	
 	endTurnButton.text = "End Turn " + str(turnNumber+2)
 
-func _on_enemy_turn_finished() -> void:
+func _on_start_turn() -> void:
 	endTurnPanel.close_panel()
 
 func _on_end_wave(waveNumber:int) -> void:

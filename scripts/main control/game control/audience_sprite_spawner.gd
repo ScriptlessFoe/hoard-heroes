@@ -24,6 +24,14 @@ func add_audience_member() -> void:
 	newSprite.z_index = 51
 	animate_sprite_enter(newSprite)
 
+func remove_audience_member() -> void:
+	if currentAudienceSprites.is_empty():
+		return
+	var audienceMember:Sprite2D = currentAudienceSprites.pick_random()
+	currentAudienceSprites.erase(audienceMember)
+	
+	animate_sprite_exit(audienceMember)
+
 func animate_sprite_enter(sprite:Sprite2D):
 	var faceDirection:int = [-1,1].pick_random()
 	var xPos:float = 960 + randf_range(100, 740)*faceDirection
@@ -39,3 +47,16 @@ func animate_sprite_enter(sprite:Sprite2D):
 		.from(startPos.y)\
 		.set_trans(Tween.TRANS_CUBIC)\
 		.set_ease(Tween.EASE_OUT)
+
+func animate_sprite_exit(sprite:Sprite2D):
+	var yPos:float = sprite.position.y
+	var finalYPos:float = 1080+sprite.size.y
+	
+	var tween = create_tween()
+	tween.tween_property(sprite, "global_position:y", finalYPos, slideDuration)\
+		.from(yPos)\
+		.set_trans(Tween.TRANS_CUBIC)\
+		.set_ease(Tween.EASE_OUT)
+	
+	await tween.finished
+	sprite.queue_free()

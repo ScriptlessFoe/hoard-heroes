@@ -29,7 +29,7 @@ var elementSpritesDict:Dictionary = {
 
 var borderSpritesDict:Dictionary = {
 	# base elements
-	"air" : preload("res://textures/borders/air border.png"),
+	"air" : preload("res://textures/borders/air_border.png"),
 	"cold" : preload("res://textures/borders/cold_border.png"),
 	"earth" : preload("res://textures/borders/earth_border.png"),
 	"fire" : preload("res://textures/borders/fire_border.png"),

@@ -3,6 +3,7 @@ class_name GameManager
 
 @onready var playfieldManager:PlayfieldManager = %"Playfield Manager"
 @onready var playerManager:PlayerManager = %"Player Manager"
+@onready var audienceManager:AudienceManager = %"Audience Manager"
 @onready var gameUI:GameUI = %"Game UI"
 
 var endTurnSignal:Signal = GlobalSignalBus.endTurnSignal
@@ -22,13 +23,15 @@ func _ready() -> void:
 func init_game(gameLay:GameLayout) -> void:
 	gameLayout = gameLay
 	
-	playfieldManager.init_playfield(gameLayout.playfieldRows, gameLayout.playfieldCols)
+	var playArea:Array[Vector2i] = playfieldManager.init_playfield(gameLayout.playfieldRows, gameLayout.playfieldCols)
 	playerManager.init_player_manager(gameLayout.startingCharacterNum, gameLayout.startingCharacterOptions)
+	audienceManager._init_audience_manager(playArea)
 	
 	start_next_turn()
 
 func start_next_turn() -> void:
-	gameUI._on_enemy_turn_finished()
+	gameUI._on_start_turn()
+	await audienceManager._on_start_turn()
 	print("wave: ", waveNumber, ", turn: ", turnNumber)
 	var turnInfo:Dictionary = gameLayout.get_turn_info(waveNumber, turnNumber)
 	if turnInfo.has(GameLayout.GameEventMarkers.GAME_END):
