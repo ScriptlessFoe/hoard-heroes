@@ -40,6 +40,8 @@ func set_buttons(characterSelection:Array[GlobalEnums.BalconyCharacters]) -> voi
 func _close_prompt(number:int) -> void:
 	set_process_unhandled_input(false)
 	selection.emit(number)
+	for button:Button in charButtons:
+		button.disabled = true
 	animatedPanel.slide_out()
 	animatedPanel.tween.tween_callback(func(): hide())
 

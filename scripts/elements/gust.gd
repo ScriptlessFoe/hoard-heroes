@@ -23,12 +23,9 @@ func on_creation(_arg:Variant = null) -> bool:
 			Vector2i(0,1), 
 			Vector2i(0,-1), 
 			Vector2i(-1,0), 
-			Vector2i(1,0), 
-			Vector2i(1,1), 
-			Vector2i(1,-1), 
-			Vector2i(-1,1), 
-			Vector2i(-1,-1)
-		]
+			Vector2i(1,0)
+		],
+		"delayed" : null
 	}
 	_element_action_signal(GlobalEnums.Target.AREA, GlobalEnums.Type.ELEMENT, tags)
 	return popOnCreation

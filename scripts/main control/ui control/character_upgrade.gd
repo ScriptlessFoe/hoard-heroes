@@ -41,6 +41,8 @@ func set_buttons(colors:Array[Color], spellList:Array[Array]) -> void:
 func _close_prompt(number:int) -> void:
 	set_process_unhandled_input(false)
 	selection.emit(number)
+	for button:Button in spellOptionButtons:
+		button.disabled = true
 	animatedPanel.slide_out()
 	animatedPanel.tween.tween_callback(func(): hide())
 

@@ -14,6 +14,7 @@ enum MovementActions { # what to do for different kinds of tile occupation
 	Vector2i(-1, 1) : MovementActions.AVOID,
 	Vector2i(-1, -1) : MovementActions.STOP
 }
+@export var isDasher:bool = false
 @export var maxHealth:int = 10
 
 @export var audienceOnDeath:int = 3
@@ -61,6 +62,8 @@ func add_steps(steps:int) -> void:
 		stepCount += steps
 
 func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
+	if exitingTree:
+		return
 	stepCount -= 1
 	if stepCount <= 0:
 		if isInEndZone and exitingTree == false:
@@ -70,7 +73,7 @@ func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupatio
 		
 		for moveVector:Vector2i in movementPattern:
 			var action:MovementActions = movementPattern[moveVector]
-			if move(moveVector, playfieldOccupation):
+			if move(moveVector, playfieldOccupation, isDasher):
 				stepCount = moveSteps
 				slowed = false
 				break
@@ -80,16 +83,40 @@ func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupatio
 				if action == MovementActions.STOP:
 					break
 
-func move(moveVector:Vector2i, playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> bool:
+func move(moveVector:Vector2i, playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation], isJump = false) -> bool:
 	if exitingTree:
 		return false
 	
-	if not playfieldOccupation.has(location + moveVector):
-		return false
-	
-	var tileOccupation:GlobalEnums.Occupation = playfieldOccupation[location + moveVector]
-	if tileOccupation != GlobalEnums.Occupation.EMPTY:
-		return false
+	if isJump:
+		if not playfieldOccupation.has(location + moveVector):
+			return false
+		
+		var tileOccupation:GlobalEnums.Occupation = playfieldOccupation[location + moveVector]
+		if tileOccupation != GlobalEnums.Occupation.EMPTY:
+			return false
+	else:
+		# test x coords up to the target movement, and stop early if obstacle incountered
+		var xBetweens:Array
+		if moveVector.x > 0:
+			xBetweens = range(1, moveVector.x + 1)
+		else:
+			xBetweens = range(-1, moveVector.x - 1, -1)
+		
+		var lastValid:Vector2i = Vector2i(0,0)
+		for xCoord:int in xBetweens:
+			var testLoc:Vector2i = Vector2i(xCoord, moveVector.y)
+			if not playfieldOccupation.has(location + testLoc):
+				break
+			
+			var tileOccupation:GlobalEnums.Occupation = playfieldOccupation[location + testLoc]
+			if tileOccupation != GlobalEnums.Occupation.EMPTY:
+				break
+			lastValid = testLoc
+		
+		if lastValid.length() == 0:
+			return false
+		
+		moveVector = lastValid
 	
 	playfieldOccupation[location] = GlobalEnums.Occupation.EMPTY 
 	playfieldOccupation[location + moveVector] = GlobalEnums.Occupation.ENEMY
@@ -119,14 +146,12 @@ func animate_death() -> void:
 	await tween.finished
 	queue_free()
 
-func _on_end_turn(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
+func _on_end_turn() -> void:
 	elementQueue._on_end_turn()
-	if not exitingTree: # prevent stepping after dying
-		perform_step(playfieldOccupation)
 
 func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	if not target == GlobalEnums.Target.PARENT:
-		tags.merge({"location" : location})
+		tags["location"] = location
 		GlobalSignalBus.playfieldActionRequest.emit(target, type, tags)
 		return
 	match type:
@@ -136,6 +161,7 @@ func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dic
 			else:
 				print("missing value tag: ", tags)
 		GlobalEnums.Type.MOVE:
+			print("got move action: ", tags)
 			if tags.has("value") and tags.has("occupation"):
 				move(tags["value"], tags["occupation"])
 			else:

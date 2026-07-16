@@ -121,7 +121,7 @@ func _on_end_turn(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupatio
 
 func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	if not target == GlobalEnums.Target.PARENT:
-		tags.merge({"location" : location})
+		tags["location"] = location
 		GlobalSignalBus.playfieldActionRequest.emit(target, type, tags)
 		return
 	match type:

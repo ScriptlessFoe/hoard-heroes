@@ -60,6 +60,7 @@ func pop_element(_index:int = 0, _triggerEffect = true) -> void:
 	update_visual_list()
 
 # checks for reactions AND actives on_stay effects - may want to separate these
+# returns bool for if a reaction was created in the front
 func iterate_stack() -> void:
 	var size = queueSize
 	var i = 0

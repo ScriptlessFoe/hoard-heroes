@@ -58,12 +58,8 @@ func _init() -> void:
 	# set up character options for who and how many balcony characters the player can start with/obtain through the game
 	startingCharacterNum = 2  # how many can the player select at the start of the game
 	startingCharacterOptions = [  # which characters can the player select at the start of the game
-		GlobalEnums.BalconyCharacters.FIRE_AERO, 
-		GlobalEnums.BalconyCharacters.EARTH_FLICKER,
-		GlobalEnums.BalconyCharacters.LIGHTNING_KRIOS,
-		GlobalEnums.BalconyCharacters.WATER_SHRIMP,
-		GlobalEnums.BalconyCharacters.AIR_STREAM,
-		GlobalEnums.BalconyCharacters.COLD_PENGUIN
+		GlobalEnums.BalconyCharacters.FIRE_AERO,
+		GlobalEnums.BalconyCharacters.WATER_SHRIMP
 		]
 	totalCharacterOptions = [  # which characters can join the balcony characters throughout the game
 		GlobalEnums.BalconyCharacters.FIRE_AERO, 

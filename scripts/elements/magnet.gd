@@ -20,7 +20,7 @@ func on_creation(_arg:Variant = null) -> bool:
 # returns false if stays on stack, return true if pops
 func on_pop(_arg:Variant = null) -> bool:
 	var tags:Dictionary[String, Variant] = {
-		"value" : Vector2i(1,0), 
+		"value" : Vector2i(2,0), 
 		"area" : [
 			Vector2i(0,0), 
 			Vector2i(0,1), 
@@ -33,7 +33,6 @@ func on_pop(_arg:Variant = null) -> bool:
 			Vector2i(-2,-1)
 		]
 	}
-	_element_action_signal(GlobalEnums.Target.AREA, GlobalEnums.Type.MOVE, tags)
 	_element_action_signal(GlobalEnums.Target.AREA, GlobalEnums.Type.MOVE, tags)
 	return popOnPop
 

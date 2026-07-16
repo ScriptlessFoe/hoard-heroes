@@ -51,7 +51,7 @@ func start_next_turn() -> void:
 	if turnInfo.has(GameLayout.GameEventMarkers.SPAWN_ENEMY):
 		var info:Dictionary = turnInfo[GameLayout.GameEventMarkers.SPAWN_ENEMY]
 		if info.has("value") and info.has("type"):
-			playfieldManager.spawn_new_enemies(info["value"])
+			await playfieldManager.spawn_new_enemies(info["value"])
 	
 	# carry out first wave completely automatically
 	if waveNumber == 0:

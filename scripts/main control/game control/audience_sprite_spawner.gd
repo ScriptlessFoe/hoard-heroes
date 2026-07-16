@@ -50,7 +50,7 @@ func animate_sprite_enter(sprite:Sprite2D):
 
 func animate_sprite_exit(sprite:Sprite2D):
 	var yPos:float = sprite.position.y
-	var finalYPos:float = 1080+sprite.size.y
+	var finalYPos:float = 1080+150
 	
 	var tween = create_tween()
 	tween.tween_property(sprite, "global_position:y", finalYPos, slideDuration)\

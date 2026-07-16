@@ -19,6 +19,8 @@ var enemyReachedHoardSignal:Signal = GlobalSignalBus.enemyReachedHoard
 var playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]
 var endZone:Array[Vector2i]
 
+var playfieldActionQueue:Array[Array]
+
 var layoutOver:bool = false
 
 # initialization functions
@@ -47,7 +49,7 @@ func spawn_new_enemies(numEnemies:int) -> void:
 	var newEnemyLocations:Array[Vector2i] = enemyGenerator.spawn_enemies_random(spawnLocations, numEnemies)
 	for enemyLoc:Vector2i in newEnemyLocations:
 		playfieldOccupation[enemyLoc] = GlobalEnums.Occupation.ENEMY
-	update_enemy_visual_positions()
+	await update_enemy_visual_positions()
 
 func propagate_action_enemy(location:Vector2i, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	var res = enemyGenerator.get_enemy_from_location(location)
@@ -56,8 +58,6 @@ func propagate_action_enemy(location:Vector2i, type:GlobalEnums.Type, tags:Dicti
 	var enemy:EnemyNode = res
 	
 	enemy._on_action_event(GlobalEnums.Target.PARENT, type, tags)
-	if type == GlobalEnums.Type.MOVE:
-		update_enemy_visual_positions()
 
 func propagate_action_tile(location:Vector2i, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	if not gridGenerator.playfield.has(location):
@@ -74,10 +74,6 @@ func update_enemy_visual_positions() -> void:
 		var enemy = enemyGenerator.enemies[id]
 		var enemyLoc:Vector2i = enemy.location
 		var newPosition = Vector2(enemyLoc.x*gridSpacing, enemyLoc.y*gridSpacing) + position
-		
-		# if enemy hasn't moved, skip
-		if enemy.position == newPosition:
-			continue
 		
 		# at least one enemy is moving, create tween
 		if isAnimating == false:
@@ -108,19 +104,18 @@ func check_remaining_enemies() -> void:
 	if enemyGenerator.enemyCount == 0:
 		GlobalSignalBus.endGameSignal.emit(true)
 
-# signal functions
-func _on_end_turn() -> void:
-	await enemyGenerator.resolve_enemies(playfieldOccupation)
-	gridGenerator.resolve_playfield(playfieldOccupation)
-	await enemyGenerator.check_enemy_deaths()
+func resolve_playfield_action_queue() -> void:
+	for action:Array in playfieldActionQueue:
+		var target:GlobalEnums.Target = action[0]
+		var type:GlobalEnums.Type = action[1]
+		var tags:Dictionary[String, Variant]
+		tags.assign(action[2])
+		
+		perform_playfield_action(target, type, tags)
 	
-	check_end_zone()
-	if layoutOver and not is_queued_for_deletion():
-		check_remaining_enemies()
-	
-	await update_enemy_visual_positions()
+	playfieldActionQueue.clear()
 
-func _on_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
+func perform_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	if not tags.has("location"): 
 		print("missing location:Vector2i tag: ", tags)
 		return
@@ -150,6 +145,32 @@ func _on_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, tags
 						propagate_action_enemy(location, type, tags)
 					_:
 						propagate_action_tile(location, type, tags)
+
+# signal functions
+func _on_end_turn() -> void:
+	await enemyGenerator.resolve_enemies()
+	gridGenerator.resolve_playfield(playfieldOccupation)
+	
+	resolve_playfield_action_queue()
+	await enemyGenerator.check_enemy_deaths()
+	
+	await update_enemy_visual_positions()
+	
+	enemyGenerator.move_enemies(playfieldOccupation)
+	
+	check_end_zone()
+	if layoutOver and not is_queued_for_deletion():
+		check_remaining_enemies()
+	
+	await update_enemy_visual_positions()
+
+func _on_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
+	print("action event: target: ", target, " type: ", type, " tags: ", tags)
+	if tags.has("delayed"): 
+		playfieldActionQueue.append([target, type, tags])
+	else:
+		perform_playfield_action(target, type, tags)
+	
 
 func _on_enemy_death(id:int):
 	playfieldOccupation[enemyGenerator.enemies[id].location] = GlobalEnums.Occupation.EMPTY

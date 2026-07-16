@@ -14,6 +14,7 @@ enum Type {
 	SLOW, ## "value" : int to define steps to add. "frozen" : bool to indicate if frozen. only applies to enemies.
 	ELEMENT ## "value" : int to define how many elements to add. "element" : String to specify type of element
 }
+## other tags. "delayed" : null, optional tag places action into a queue to be performed last
 
 enum Occupation { ## used for playfield occupation.
 	EMPTY, 

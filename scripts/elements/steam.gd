@@ -24,7 +24,5 @@ func on_pop(_arg:Variant = null) -> bool:
 
 # returns false if stays on stack, return true if pops
 func on_stay(_arg:Variant = null) -> bool:
-	_element_action_signal(GlobalEnums.Target.ENEMY, GlobalEnums.Type.MOVE, {"value": Vector2i(1,0)})
-	_element_action_signal(GlobalEnums.Target.ENEMY, GlobalEnums.Type.MOVE, {"value": Vector2i(1,0)})
-	_element_action_signal(GlobalEnums.Target.ENEMY, GlobalEnums.Type.MOVE, {"value": Vector2i(1,0)})
+	_element_action_signal(GlobalEnums.Target.ENEMY, GlobalEnums.Type.MOVE, {"value": Vector2i(3,0)})
 	return popOnStay
