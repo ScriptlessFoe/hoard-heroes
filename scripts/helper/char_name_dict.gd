@@ -14,7 +14,7 @@ class_name CharacterNameDict
 @export var scriptDict:Dictionary[GlobalEnums.BalconyCharacters, GDScript] = {
 	GlobalEnums.BalconyCharacters.FIRE_AERO : CharacterFireAero,
 	GlobalEnums.BalconyCharacters.EARTH_FLICKER : CharacterEarthFlicker,
-	GlobalEnums.BalconyCharacters.LIGHTNING_KRIOS : CharacterFireAero,
+	GlobalEnums.BalconyCharacters.LIGHTNING_KRIOS : CharacterLightningKrios,
 	GlobalEnums.BalconyCharacters.COLD_PENGUIN : CharacterColdPenguin,
 	GlobalEnums.BalconyCharacters.WATER_SHRIMP : CharacterWaterShrimp,
 	GlobalEnums.BalconyCharacters.AIR_STREAM : CharacterAirStream,

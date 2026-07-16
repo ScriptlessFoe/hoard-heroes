@@ -59,12 +59,19 @@ func _init() -> void:
 	startingCharacterNum = 2  # how many can the player select at the start of the game
 	startingCharacterOptions = [  # which characters can the player select at the start of the game
 		GlobalEnums.BalconyCharacters.FIRE_AERO, 
-		GlobalEnums.BalconyCharacters.EARTH_FLICKER
+		GlobalEnums.BalconyCharacters.EARTH_FLICKER,
+		GlobalEnums.BalconyCharacters.LIGHTNING_KRIOS,
+		GlobalEnums.BalconyCharacters.WATER_SHRIMP,
+		GlobalEnums.BalconyCharacters.AIR_STREAM,
+		GlobalEnums.BalconyCharacters.COLD_PENGUIN
 		]
 	totalCharacterOptions = [  # which characters can join the balcony characters throughout the game
 		GlobalEnums.BalconyCharacters.FIRE_AERO, 
+		GlobalEnums.BalconyCharacters.EARTH_FLICKER,
+		GlobalEnums.BalconyCharacters.LIGHTNING_KRIOS,
 		GlobalEnums.BalconyCharacters.WATER_SHRIMP,
-		GlobalEnums.BalconyCharacters.EARTH_FLICKER
+		GlobalEnums.BalconyCharacters.AIR_STREAM,
+		GlobalEnums.BalconyCharacters.COLD_PENGUIN
 	]
 	
 	# set the size of the playfield (max is 5 rows and 9 columns)

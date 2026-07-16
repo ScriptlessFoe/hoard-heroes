@@ -112,6 +112,7 @@ func check_remaining_enemies() -> void:
 func _on_end_turn() -> void:
 	await enemyGenerator.resolve_enemies(playfieldOccupation)
 	gridGenerator.resolve_playfield(playfieldOccupation)
+	await enemyGenerator.check_enemy_deaths()
 	
 	check_end_zone()
 	if layoutOver and not is_queued_for_deletion():
@@ -137,12 +138,12 @@ func _on_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, tags
 			if not tags.has("area"): 
 				print("missing area:Array[Vector2i] tag: ", tags)
 				return
-			var area:Array[Vector2i] = tags["area"]
+			var area:Array[Vector2i]
+			area.assign(tags["area"])
 			for offset:Vector2i in area:
 				var location = originLoc + offset
 				if not playfieldOccupation.has(location):
 					continue
-				
 				var occupation:GlobalEnums.Occupation = playfieldOccupation[location]
 				match occupation:
 					GlobalEnums.Occupation.ENEMY:

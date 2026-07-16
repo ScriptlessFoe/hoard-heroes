@@ -29,6 +29,8 @@ func push_element(elementString:String, _gustElement:String = "null") -> void:
 	var value:GDScript = v
 	var element:Element = value.new(source)
 	
+	element.elementSignal.connect(_element_action_signal_bubbler)
+	
 	var popNow:bool
 	if element is Element_Gust:
 		popNow = element.on_creation(_gustElement)
@@ -37,7 +39,6 @@ func push_element(elementString:String, _gustElement:String = "null") -> void:
 	
 	if not popNow:
 		elementQueue.push_back(element)
-		element.elementSignal.connect(_element_action_signal_bubbler)
 	update_visual_list()
 
 func pop_element(_index:int = 0, _triggerEffect = true) -> void:
