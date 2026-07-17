@@ -41,12 +41,14 @@ func init_playfield(gridRows:int, gridCols:int) -> Array[Vector2i]:
 	return playArea
 
 # general functions
-func spawn_new_enemies(numEnemies:int) -> void:
+func spawn_new_enemies(numEnemies:int, enemyType:GlobalEnums.EnemyType) -> void:
 	var spawnLocations:Array[Vector2i] = gridGenerator.pick_spawn_locations(playfieldOccupation)
-	if spawnLocations.size() == 0:
+	if spawnLocations.size() == 0: # TODO: add a enemy spawn queue instead of just returning 
 		print("no space for enemies to spawn")
 		return
-	var newEnemyLocations:Array[Vector2i] = enemyGenerator.spawn_enemies_random(spawnLocations, numEnemies)
+	if enemyType == GlobalEnums.EnemyType.RANDOM:
+		enemyType = randi()%3 as GlobalEnums.EnemyType
+	var newEnemyLocations:Array[Vector2i] = enemyGenerator.spawn_enemies(spawnLocations, numEnemies, enemyType)
 	for enemyLoc:Vector2i in newEnemyLocations:
 		playfieldOccupation[enemyLoc] = GlobalEnums.Occupation.ENEMY
 	await update_enemy_visual_positions()
@@ -135,6 +137,16 @@ func perform_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, 
 				return
 			var area:Array[Vector2i]
 			area.assign(tags["area"])
+			
+			# sort move area so that effects only impact enemies once
+			if type == GlobalEnums.Type.MOVE and tags.has("value"):
+				var offset:Vector2i = tags["value"] as Vector2i
+				# moving backwards - sort from back to front
+				if offset.x > 0:
+					area.sort_custom(gridGenerator.sort_vectors_row_reverse)
+				else: # moving forwards - sort from front to back
+					area.sort_custom(gridGenerator.sort_vectors_row)
+			
 			for offset:Vector2i in area:
 				var location = originLoc + offset
 				if not playfieldOccupation.has(location):

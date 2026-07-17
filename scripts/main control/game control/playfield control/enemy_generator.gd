@@ -17,7 +17,7 @@ var queueEnemyDeletion:bool:
 func init_enemy_gen() -> void:
 	pass
 
-func spawn_enemies_random(spawnLocations:Array[Vector2i], spawnAmount:int) -> Array[Vector2i]:
+func spawn_enemies(spawnLocations:Array[Vector2i], spawnAmount:int, enemyType:GlobalEnums.EnemyType) -> Array[Vector2i]:
 	var newEnemyLocations:Array[Vector2i]
 	if spawnAmount > spawnLocations.size(): # currently truncates the enemy spawns if too many
 		spawnAmount = spawnLocations.size()
@@ -25,7 +25,7 @@ func spawn_enemies_random(spawnLocations:Array[Vector2i], spawnAmount:int) -> Ar
 	for _i in range(spawnAmount):
 		var randomIndex:int = randi() % spawnLocations.size()
 		var randomLocation:Vector2i = spawnLocations.pop_at(randomIndex)
-		var newEnemy:EnemyNode = enemyScenes[0].instantiate()
+		var newEnemy:EnemyNode = enemyScenes[enemyType].instantiate()
 		add_child(newEnemy)
 		newEnemyLocations.append(randomLocation)
 		
@@ -52,7 +52,7 @@ func update_enemy_locations() -> void:
 		enemyLocations[enemies[id].location] = id
 
 func resolve_enemies() -> void:
-	await check_enemy_deaths()
+	await check_enemy_deaths() # check for straggling dead enemies just in case
 	
 	for id:int in enemies:
 		enemies[id]._on_end_turn()

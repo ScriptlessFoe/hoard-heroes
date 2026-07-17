@@ -25,7 +25,7 @@ func _ready() -> void:
 	botButtons[2].button_down.connect(_on_bot3_button_pressed)
 
 # spell Array: [spellName:String, waveAvailable:int, applierArea:Array[Vector2i], multiplier:int]
-func set_buttons(loc:GlobalEnums.BalconyLocation, color:Color, spellList:Array[Array]) -> void:
+func set_buttons(loc:GlobalEnums.BalconyLocation, color:Color, spellList:Array[Array], bonusMultiplier:int) -> void:
 	var buttonList:Array[ApplierSpawnButton]
 	var panel:Anim_SlideFromEdge
 	match loc:
@@ -45,7 +45,7 @@ func set_buttons(loc:GlobalEnums.BalconyLocation, color:Color, spellList:Array[A
 		if i < spellList.size():
 			var applierArea:Array[Vector2i]
 			applierArea.assign(spellList[i][2])
-			buttonList[i].setup_button(applierArea, color, spellList[i][3], spellList[i][0])
+			buttonList[i].setup_button(applierArea, color, spellList[i][3], spellList[i][0], bonusMultiplier)
 			buttonList[i].show()
 			buttonList[i].disabled = false
 			buttonList[i].queue_redraw()

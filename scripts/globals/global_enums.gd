@@ -45,5 +45,6 @@ enum BalconyLocation { ## defines the 3 balcony spaces
 enum EnemyType { ## used to identify different enemy types
 	NORMAL,
 	TOUGH,
-	FAST
+	FAST,
+	RANDOM
 }

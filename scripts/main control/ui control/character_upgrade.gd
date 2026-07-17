@@ -2,7 +2,7 @@ extends Control
 class_name UI_CharacterUpgrade
 
 @onready var animatedPanel:Anim_SlideFromEdge = %PanelContainer
-@onready var spellOptionButtons:Array[Button] = [%SpellOption1, %SpellOption2, %SpellOption3]
+@onready var spellOptionButtons:Array[ApplierSpawnButton] = [%SpellOption1, %SpellOption2, %SpellOption3]
 
 var characterNameDict:CharacterNameDict = CharacterNameDict.new()
 
@@ -39,12 +39,12 @@ func set_buttons(colors:Array[Color], spellList:Array[Array]) -> void:
 			button.disabled = true
 
 func _close_prompt(number:int) -> void:
-	set_process_unhandled_input(false)
 	selection.emit(number)
 	for button:Button in spellOptionButtons:
 		button.disabled = true
 	animatedPanel.slide_out()
 	animatedPanel.tween.tween_callback(func(): hide())
+	set_process_unhandled_input(false)
 
 func _on_button_1_pressed() -> void:
 	_close_prompt(0)

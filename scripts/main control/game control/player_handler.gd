@@ -10,8 +10,12 @@ var characterNameDict:CharacterNameDict = CharacterNameDict.new()
 var balconyCharacters:Dictionary[GlobalEnums.BalconyLocation, Character]
 var balconyCharactersEnum:Dictionary[GlobalEnums.BalconyLocation, GlobalEnums.BalconyCharacters]
 
+var bonusActive:bool = false
+var bonusMultiplier:int = 1
+
 func _ready() -> void:
 	gameUI.applierSpawnButtonPressedBubbler.connect(_on_applier_spawner_button_pressed)
+	GlobalSignalBus.activateBonusMulti.connect(_on_bonus_multiplier_activate)
 
 func init_player_manager(startCharacterNum:int, startCharacters:Array[GlobalEnums.BalconyCharacters]) -> void:
 	update_all_spell_buttons()
@@ -105,14 +109,19 @@ func update_all_spell_buttons() -> void:
 func update_spell_buttons(loc:GlobalEnums.BalconyLocation) -> void:
 	if balconyCharacters.has(loc):
 		var character:Character = balconyCharacters[loc]
-		gameUI.set_spell_buttons(loc, character.color, character.get_current_spell_details())
+		gameUI.set_spell_buttons(loc, character.color, character.get_current_spell_details(), bonusMultiplier)
 	else:
-		gameUI.set_spell_buttons(loc, Color.GRAY, [])
+		gameUI.set_spell_buttons(loc, Color.GRAY, [], 1)
 
 # signals
 func _on_end_turn() -> void:
 	update_all_spell_buttons()
 	pass
+
+func _on_bonus_multiplier_activate(bonusMulti:int) -> void:
+	bonusActive = true
+	bonusMultiplier = bonusMulti
+	update_all_spell_buttons()
 
 func _on_applier_spawner_button_pressed(loc:GlobalEnums.BalconyLocation, spellIndex:int) -> void:
 	var character:Character = balconyCharacters[loc]
@@ -123,10 +132,19 @@ func _on_applier_spawner_button_pressed(loc:GlobalEnums.BalconyLocation, spellIn
 	applierArea.assign(targetSpell[2])
 	var multiplier:int = targetSpell[3]
 	
+	# account for potential bonus
+	if bonusActive:
+		multiplier = multiplier * bonusMultiplier
+	
 	# area:Array[Vector2i], ele:String, multi:int
 	GlobalSignalBus.spawnApplierGroup.emit(applierArea, character.element, multiplier)
 	
 	var isPlaced:bool = await GlobalSignalBus.placedApplierGroup
 	
 	if isPlaced:
+		if bonusActive:
+			bonusActive = false
+			bonusMultiplier = 1
+			# bonus should only activate for the first button of a round, so reupdating all buttons is ok
+			update_all_spell_buttons()
 		gameUI.disable_spell_button(loc, spellIndex)

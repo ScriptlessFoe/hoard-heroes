@@ -11,11 +11,16 @@ class_name ApplierSpawnButton
 @onready var spellNameLabel:Label = %"Spell Name"
 @onready var multiplierLabel:Label = %Multi
 
-func setup_button(area:Array[Vector2i], color:Color, multiplier:int, spellName:String) -> void:
+func setup_button(area:Array[Vector2i], color:Color, multiplier:int, spellName:String, bonusMultiplier:int = 1) -> void:
 	dot_area = area
 	dot_color = color
 	
-	multiplierLabel.text = "x" + str(multiplier)
+	multiplierLabel.text = "x" + str(multiplier*bonusMultiplier)
+	if bonusMultiplier > 1:
+		multiplierLabel.add_theme_color_override("font_color", Color.GREEN)
+	else:
+		multiplierLabel.add_theme_color_override("font_color", Color.WHITE)
+	
 	spellNameLabel.text = spellName
 
 func _draw() -> void:

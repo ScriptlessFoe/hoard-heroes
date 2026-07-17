@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://debafhfwjle66"]
+
+[ext_resource type="Script" uid="uid://bpjg2cd1smwgt" path="res://scripts/main control/game control/playfield control/enemy.gd" id="1_ukv1s"]
+[ext_resource type="Texture2D" uid="uid://csh8dhdjnb2t2" path="res://textures/enemy sprites/tough_swivel.png" id="2_5ejtg"]
+[ext_resource type="Texture2D" uid="uid://bhdp5bcr388hu" path="res://textures/enemy sprites/normal_red.png" id="2_movdi"]
+[ext_resource type="PackedScene" uid="uid://d10od02kpqxgr" path="res://scenes/objects/element_queue.tscn" id="3_5ejtg"]
+[ext_resource type="PackedScene" uid="uid://bkvi8wtm3nx1" path="res://scenes/ui objects/health_bar.tscn" id="4_hagn8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(82, 92)
+
+[node name="Enemy_Tough" type="Node2D" unique_id=1044233174]
+z_index = 12
+script = ExtResource("1_ukv1s")
+spriteTexture = ExtResource("2_5ejtg")
+moveSteps = 2
+movementPattern = Dictionary[Vector2i, int]({
+Vector2i(-1, 0): 1
+})
+maxHealth = 35
+
+[node name="ElementQueue" parent="." unique_id=394779179 instance=ExtResource("3_5ejtg")]
+unique_name_in_owner = true
+position = Vector2(0, -50)
+reactionsPerAudience = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1014168866]
+unique_name_in_owner = true
+texture = ExtResource("2_movdi")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=425126160]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=835173039]
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[node name="HealthBar" parent="." unique_id=1951990997 instance=ExtResource("4_hagn8")]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = 38.0
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

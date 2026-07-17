@@ -29,10 +29,10 @@ func set_label(isWin:bool) -> void:
 		label.text = "You Lost..."
 
 func _close_prompt() -> void:
-	set_process_unhandled_input(false)
 	selection.emit()
 	panel.slide_out()
 	panel.tween.tween_callback(func(): hide())
+	set_process_unhandled_input(false)
 
 func _on_button_pressed() -> void:
 	_close_prompt()

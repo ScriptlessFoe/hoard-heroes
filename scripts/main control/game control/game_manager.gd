@@ -31,14 +31,23 @@ func init_game(gameLay:GameLayout) -> void:
 
 func start_next_turn() -> void:
 	gameUI._on_start_turn()
-	await audienceManager._on_start_turn()
+	
+	# do audience effect
+	if turnNumber != 0 and waveNumber != 0:
+		await audienceManager._on_start_turn()
+		await playfieldManager.enemyGenerator.check_enemy_deaths()
+		await playfieldManager.update_enemy_visual_positions()
+		gameUI.set_process_unhandled_input(false)
+	
 	print("wave: ", waveNumber, ", turn: ", turnNumber)
 	var turnInfo:Dictionary = gameLayout.get_turn_info(waveNumber, turnNumber)
 	if turnInfo.has(GameLayout.GameEventMarkers.GAME_END):
 		playfieldManager.layoutOver = true
+		gameUI._on_start_turn_finished()
 		return
 	if turnInfo.has(GameLayout.GameEventMarkers.WAVE_END):
 		await _on_end_wave()
+		gameUI._on_start_turn_finished()
 		return
 	if turnInfo.has(GameLayout.GameEventMarkers.NEW_CHAR):
 		await playerManager.select_balcony_character(gameLayout.totalCharacterOptions)
@@ -51,17 +60,20 @@ func start_next_turn() -> void:
 	if turnInfo.has(GameLayout.GameEventMarkers.SPAWN_ENEMY):
 		var info:Dictionary = turnInfo[GameLayout.GameEventMarkers.SPAWN_ENEMY]
 		if info.has("value") and info.has("type"):
-			await playfieldManager.spawn_new_enemies(info["value"])
+			await playfieldManager.spawn_new_enemies(info["value"], info["type"])
 	
 	# carry out first wave completely automatically
 	if waveNumber == 0:
 		turnNumber += 1
 		start_next_turn()
+	
+	gameUI._on_start_turn_finished()
 
 
 # signal funcs
 func _on_end_turn() -> void:
 	await gameUI._on_end_turn(turnNumber)
+	
 	await playfieldManager._on_end_turn()
 	playerManager._on_end_turn()
 	
@@ -70,6 +82,7 @@ func _on_end_turn() -> void:
 
 func _on_end_wave() -> void:
 	await gameUI._on_end_wave(waveNumber)
+	await gameUI._on_end_turn(-1) # fix end turn button label
 	
 	waveNumber += 1
 	turnNumber = 0

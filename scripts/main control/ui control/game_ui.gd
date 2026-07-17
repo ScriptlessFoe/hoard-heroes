@@ -22,8 +22,8 @@ func _ready() -> void:
 func set_balcony_character(loc:GlobalEnums.BalconyLocation, character:GlobalEnums.BalconyCharacters) -> void:
 	balconyVisualController.set_balcony_character(loc, character)
 
-func set_spell_buttons(loc:GlobalEnums.BalconyLocation, color:Color, spellList:Array[Array]) -> void:
-	applierSpawnButtons.set_buttons(loc, color, spellList)
+func set_spell_buttons(loc:GlobalEnums.BalconyLocation, color:Color, spellList:Array[Array], bonusMultiplier:int) -> void:
+	applierSpawnButtons.set_buttons(loc, color, spellList, bonusMultiplier)
 
 func disable_spell_button(loc:GlobalEnums.BalconyLocation, spellIndex:int) -> void:
 	applierSpawnButtons.disable_button(loc, spellIndex)
@@ -55,6 +55,9 @@ func _on_end_turn(turnNumber:int) -> void:
 
 func _on_start_turn() -> void:
 	endTurnPanel.close_panel()
+
+func _on_start_turn_finished() -> void:
+	endTurnPanel.unblock_input()
 
 func _on_end_wave(waveNumber:int) -> void:
 	if waveNumber != 0:
