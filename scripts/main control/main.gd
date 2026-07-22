@@ -10,6 +10,9 @@ var mainMenu:MainMenu
 func _ready() -> void:
 	GlobalSignalBus.quitToMainMenu.connect(_on_quit_to_main_menu)
 	
+	Dialogic.start("test-timeline")
+	await Dialogic.timeline_ended
+	
 	init_main_menu()
 
 func init_main_menu() -> void:	

@@ -30,8 +30,6 @@ func init_game(gameLay:GameLayout) -> void:
 	start_next_turn()
 
 func start_next_turn() -> void:
-	gameUI._on_start_turn()
-	
 	# do audience effect
 	if turnNumber != 0 and waveNumber != 0:
 		await audienceManager._on_start_turn()
@@ -43,11 +41,8 @@ func start_next_turn() -> void:
 	var turnInfo:Dictionary = gameLayout.get_turn_info(waveNumber, turnNumber)
 	if turnInfo.has(GameLayout.GameEventMarkers.GAME_END):
 		playfieldManager.layoutOver = true
-		gameUI._on_start_turn_finished()
-		return
 	if turnInfo.has(GameLayout.GameEventMarkers.WAVE_END):
 		await _on_end_wave()
-		gameUI._on_start_turn_finished()
 		return
 	if turnInfo.has(GameLayout.GameEventMarkers.NEW_CHAR):
 		await playerManager.select_balcony_character(gameLayout.totalCharacterOptions)
@@ -67,7 +62,7 @@ func start_next_turn() -> void:
 		turnNumber += 1
 		start_next_turn()
 	
-	gameUI._on_start_turn_finished()
+	gameUI._on_start_turn()
 
 
 # signal funcs

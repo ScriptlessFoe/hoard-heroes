@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://x25yusxnr4c1" path="res://textures/ui textures/button_normal.png" id="2_ddll1"]
 [ext_resource type="Texture2D" uid="uid://o5yshh3q63hn" path="res://textures/ui textures/button_hover.png" id="2_jml07"]
 [ext_resource type="Texture2D" uid="uid://b6l5pq3k5v5g1" path="res://textures/ui textures/button_pressed.png" id="4_ddsns"]
-[ext_resource type="Texture2D" uid="uid://c6gkcgcfjgse1" path="res://textures/ui textures/panel.png" id="5_ddsns"]
+[ext_resource type="StyleBox" uid="uid://b0nluehrsb7av" path="res://resouces/style_box_texture.tres" id="5_ddsns"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jml07"]
 texture = ExtResource("1_t68go")
@@ -34,17 +34,6 @@ texture_margin_top = 30.0
 texture_margin_right = 30.0
 texture_margin_bottom = 30.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_thpfu"]
-texture = ExtResource("5_ddsns")
-texture_margin_left = 20.0
-texture_margin_top = 20.0
-texture_margin_right = 20.0
-texture_margin_bottom = 20.0
-expand_margin_left = 10.0
-expand_margin_top = 10.0
-expand_margin_right = 10.0
-expand_margin_bottom = 10.0
-
 [resource]
 Button/styles/disabled = SubResource("StyleBoxTexture_jml07")
 Button/styles/focus = SubResource("StyleBoxTexture_bt247")
@@ -52,8 +41,8 @@ Button/styles/hover = SubResource("StyleBoxTexture_bt247")
 Button/styles/hover_pressed = SubResource("StyleBoxTexture_bt247")
 Button/styles/normal = SubResource("StyleBoxTexture_ddsns")
 Button/styles/pressed = SubResource("StyleBoxTexture_jxbg7")
-Label/colors/font_color = Color(0.29997084, 0.15382648, 0.07769746, 1)
+Label/colors/font_color = Color(0.29803923, 0.15294118, 0.078431375, 1)
 Label/colors/font_shadow_color = Color(0, 0, 0, 1)
-PanelContainer/styles/panel = SubResource("StyleBoxTexture_thpfu")
+PanelContainer/styles/panel = ExtResource("5_ddsns")
 RichTextLabel/colors/default_color = Color(0.29803923, 0.15294118, 0.078431375, 1)
 RichTextLabel/colors/font_shadow_color = Color(0, 0, 0, 1)

@@ -25,15 +25,16 @@ func on_creation(_arg:Variant = null) -> bool:
 # returns false if stays on stack, return true if pops
 func on_pop(_arg:Variant = null) -> bool:
 	var tags:Dictionary[String, Variant]
-	tags = {
-		"value" : 2
-	}
-	_element_action_signal(GlobalEnums.Target.ENEMY, GlobalEnums.Type.DAMAGE, tags)
-	tags = {
-		"value" : 1,
-		"element" : "fire"
-	}
-	_element_action_signal(GlobalEnums.Target.ENEMY, GlobalEnums.Type.ELEMENT, tags)
+	if source == GlobalEnums.ElementSource.ENEMY:
+		tags = {
+			"value" : 2
+		}
+		_element_action_signal(GlobalEnums.Target.ENEMY, GlobalEnums.Type.DAMAGE, tags)
+		tags = {
+			"value" : 1,
+			"element" : "fire"
+		}
+		_element_action_signal(GlobalEnums.Target.ENEMY, GlobalEnums.Type.ELEMENT, tags)
 	return popOnPop
 
 # returns false if stays on stack, return true if pops

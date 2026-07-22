@@ -47,8 +47,8 @@ func character_selection_prompt(characterSelection:Array[GlobalEnums.BalconyChar
 	var selectedCharacter:GlobalEnums.BalconyCharacters = await characterSelectPrompt.prompt(characterSelection)
 	return selectedCharacter
 
-func character_upgrade_prompt(colors:Array[Color], spellList:Array[Array]) -> int:
-	var selectedUpgrade:int = await characterUpgradePrompt.prompt(colors, spellList)
+func character_upgrade_prompt(colors:Array[Color], spellList:Array[Array], replace:bool) -> int:
+	var selectedUpgrade:int = await characterUpgradePrompt.prompt(colors, spellList, replace)
 	return selectedUpgrade
 
 func game_over_prompt(isWin:bool) -> void:
@@ -61,9 +61,7 @@ func _on_end_turn(turnNumber:int) -> void:
 	endTurnButton.text = "End Turn " + str(turnNumber+2)
 
 func _on_start_turn() -> void:
-	endTurnPanel.close_panel()
-
-func _on_start_turn_finished() -> void:
+	await endTurnPanel.close_panel()
 	endTurnPanel.unblock_input()
 
 func _on_end_wave(waveNumber:int) -> void:

@@ -3,6 +3,7 @@ class_name UI_CharacterUpgrade
 
 @onready var animatedPanel:Anim_SlideFromEdge = %PanelContainer
 @onready var spellOptionButtons:Array[ApplierSpawnButton] = [%SpellOption1, %SpellOption2, %SpellOption3]
+@onready var promptLabel:Label = %Prompt
 
 var characterNameDict:CharacterNameDict = CharacterNameDict.new()
 
@@ -15,7 +16,12 @@ func _ready() -> void:
 	spellOptionButtons[2].pressed.connect(_on_button_3_pressed)
 	hide()
 
-func prompt(colors:Array[Color], spellList:Array[Array]) -> int:
+func prompt(colors:Array[Color], spellList:Array[Array], replace:bool) -> int:
+	if replace:
+		promptLabel.text = "Choose a Spell to Replace"
+	else:
+		promptLabel.text = "Choose a Character Spell Upgrade"
+	
 	set_buttons(colors, spellList)
 	show()
 	animatedPanel.slide_in()

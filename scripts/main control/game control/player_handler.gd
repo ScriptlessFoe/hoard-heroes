@@ -65,6 +65,7 @@ func select_character_upgrade(waveNumber:int) -> void:
 	var spellSelection:Array[Array]
 	var spellColor:Array[Color]
 	var characterLoc:Array[GlobalEnums.BalconyLocation]
+	# get all possible spell upgrades from each character
 	for loc:GlobalEnums.BalconyLocation in balconyCharacters:
 		var character = balconyCharacters[loc]
 		var possibleUpgrades:Array[Array] = character.get_possible_spell_upgrades(waveNumber)
@@ -89,12 +90,22 @@ func select_character_upgrade(waveNumber:int) -> void:
 	if spellSelection.is_empty():
 		return
 	
-	var resultIndex:int = await gameUI.character_upgrade_prompt(spellColor, spellSelection)
+	# prompt for selection
+	var resultIndex:int = await gameUI.character_upgrade_prompt(spellColor, spellSelection, false)
 	var chosenCharacter:Character = balconyCharacters[characterLoc[resultIndex]]
 	
 	var spellSlot:int
 	if chosenCharacter.numCurrentSpells >= 3:
-		pass # another prompt to choose what to replace
+		print("full on spells")
+		# if full on spells, select a spell to replace
+		var currentSpells:Array[Array] = chosenCharacter.get_current_spell_details()
+		var tempColor:Array[Color]
+		tempColor.resize(currentSpells.size())
+		tempColor.fill(chosenCharacter.color)
+		
+		await get_tree().process_frame
+		spellSlot = await gameUI.character_upgrade_prompt(tempColor, currentSpells, true)
+		
 	else:
 		spellSlot = chosenCharacter.numCurrentSpells
 	

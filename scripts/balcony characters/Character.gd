@@ -79,9 +79,11 @@ func change_current_spell(spellSlot:int, spellName:String) -> void:
 		
 	if spellSlot >= numCurrentSpells:
 		currentSpellList.append(spellName)
+		print(currentSpellList)
 		return
 	
 	currentSpellList[spellSlot] = spellName
+	print(currentSpellList)
 
 ## the format for spells are slightly different than in character definition, with the spell name prepended to the front of the array
 ## spellName:String, waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
