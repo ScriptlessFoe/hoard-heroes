@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bjt0j7af10hef"]
+
+[ext_resource type="Script" uid="uid://ch0v45g8xonwi" path="res://scripts/main control/ui control/enemy_queue_panel.gd" id="1_lojih"]
+[ext_resource type="Texture2D" uid="uid://c6gkcgcfjgse1" path="res://textures/ui textures/panel.png" id="2_qbm3c"]
+[ext_resource type="Texture2D" uid="uid://csh8dhdjnb2t2" path="res://textures/enemy sprites/tough_swivel.png" id="3_dwq42"]
+[ext_resource type="Texture2D" uid="uid://bhdp5bcr388hu" path="res://textures/enemy sprites/normal_red.png" id="3_j3d8u"]
+[ext_resource type="Texture2D" uid="uid://b5c63nmnt50np" path="res://textures/enemy sprites/fast_spring.png" id="4_bxars"]
+[ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="6_ta7g3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dwq42"]
+texture = ExtResource("2_qbm3c")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+expand_margin_top = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bxars"]
+
+[node name="EnemyQueuePanel" type="Control" unique_id=460955230]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 20.0
+script = ExtResource("1_lojih")
+enemyTextures = Array[Texture]([ExtResource("3_j3d8u"), ExtResource("3_dwq42"), ExtResource("4_bxars")])
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=268488783]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+offset_bottom = 142.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_dwq42")
+script = ExtResource("6_ta7g3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1082035144]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=1517836150]
+layout_mode = 2
+theme_override_constants/separation = 18
+theme_override_styles/separator = SubResource("StyleBoxEmpty_bxars")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=70727867]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("3_j3d8u")
+expand_mode = 1

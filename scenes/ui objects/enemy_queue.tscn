@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://pkko8ftwnss4"]
+
+[ext_resource type="Script" uid="uid://7hwbuk7p0a0g" path="res://scripts/main control/ui control/enemy_queue.gd" id="1_e7st8"]
+[ext_resource type="PackedScene" uid="uid://bjt0j7af10hef" path="res://scenes/ui objects/enemy_queue_panel.tscn" id="2_ffmwj"]
+
+[node name="EnemyQueue" type="Control" unique_id=1974690960]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+script = ExtResource("1_e7st8")
+enemyQueuePanel = ExtResource("2_ffmwj")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1131397667]
+unique_name_in_owner = true
+layout_direction = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_right = 0.8
+grow_horizontal = 0
+theme_override_constants/separation = 19
+alignment = 2

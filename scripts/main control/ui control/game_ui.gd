@@ -15,6 +15,7 @@ signal applierSpawnButtonPressedBubbler(loc:GlobalEnums.BalconyLocation, spellIn
 
 @onready var audienceCounter:UI_AudienceCounter = %"Audience Counter"
 @onready var audienceEffectPopup:UI_AudienceEffectPopup = %"Audience Effect Panel"
+@onready var enemyVisualQueue:UI_EnemyQueue = %EnemyQueue
 
 func _ready() -> void:
 	applierSpawnButtons.applierSpawnButtonPressed.connect(_on_applier_spawn_button_pressed)
@@ -34,6 +35,12 @@ func update_audience_count(audienceCount:int) -> void:
 func audience_effect_popup(text:String) -> void:
 	await audienceEffectPopup.open_panel(text)
 	await audienceEffectPopup.close_panel()
+
+func add_enemy_queue_panel(enemyType:GlobalEnums.EnemyType) -> void:
+	enemyVisualQueue.add_panel(enemyType)
+
+func pop_enemy_queue_panel() -> void:
+	enemyVisualQueue.pop_panel()
 
 # ui prompts
 func character_selection_prompt(characterSelection:Array[GlobalEnums.BalconyCharacters]) -> GlobalEnums.BalconyCharacters:

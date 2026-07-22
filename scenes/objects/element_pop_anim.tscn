@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://whbrw32sqjft"]
+
+[ext_resource type="Script" uid="uid://c77aytvwji2fm" path="res://scripts/animation/element_pop_anim.gd" id="1_6a4ic"]
+
+[node name="element pop anim" type="Sprite2D" unique_id=1264533035]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_6a4ic")

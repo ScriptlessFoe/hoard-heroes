@@ -9,6 +9,8 @@ class_name PlayfieldManager
 @onready var applierGroupGenerator:ApplierGroupGenerator = %"ApplierGroup Generator"
 @onready var marker:Marker2D = %"Playfield Marker"
 
+@onready var gameUI:GameUI = %"Game UI"
+
 var position:
 	get: 
 		return marker.position
@@ -20,6 +22,7 @@ var playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]
 var endZone:Array[Vector2i]
 
 var playfieldActionQueue:Array[Array]
+var enemySpawnQueue:Array[GlobalEnums.EnemyType]
 
 var layoutOver:bool = false
 
@@ -43,11 +46,13 @@ func init_playfield(gridRows:int, gridCols:int) -> Array[Vector2i]:
 # general functions
 func spawn_new_enemies(numEnemies:int, enemyType:GlobalEnums.EnemyType) -> void:
 	var spawnLocations:Array[Vector2i] = gridGenerator.pick_spawn_locations(playfieldOccupation)
-	if spawnLocations.size() == 0: # TODO: add a enemy spawn queue instead of just returning 
-		print("no space for enemies to spawn")
-		return
 	if enemyType == GlobalEnums.EnemyType.RANDOM:
 		enemyType = randi()%3 as GlobalEnums.EnemyType
+	if spawnLocations.size() < numEnemies: # TODO: add a enemy spawn queue instead of just returning 
+		print("not enough space for enemies to spawn")
+		add_enemy_queue(enemyType, numEnemies-spawnLocations.size())
+		numEnemies = spawnLocations.size()
+		return
 	var newEnemyLocations:Array[Vector2i] = enemyGenerator.spawn_enemies(spawnLocations, numEnemies, enemyType)
 	for enemyLoc:Vector2i in newEnemyLocations:
 		playfieldOccupation[enemyLoc] = GlobalEnums.Occupation.ENEMY
@@ -158,6 +163,19 @@ func perform_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, 
 					_:
 						propagate_action_tile(location, type, tags)
 
+func add_enemy_queue(enemyType:GlobalEnums.EnemyType, count:int) -> void:
+	for _i in range(count):
+		enemySpawnQueue.append(enemyType)
+		gameUI.add_enemy_queue_panel(enemyType)
+
+func resolve_spawn_queue() -> void:
+	var spawnLocations:Array[Vector2i] = gridGenerator.pick_spawn_locations(playfieldOccupation)
+	for _i in range(spawnLocations.size()):
+		if enemySpawnQueue.size() == 0:
+			break
+		spawn_new_enemies(1, enemySpawnQueue.pop_front())
+		gameUI.pop_enemy_queue_panel()
+
 # signal functions
 func _on_end_turn() -> void:
 	await enemyGenerator.resolve_enemies()
@@ -173,6 +191,8 @@ func _on_end_turn() -> void:
 	check_end_zone()
 	if layoutOver and not is_queued_for_deletion():
 		check_remaining_enemies()
+	
+	resolve_spawn_queue()
 	
 	await update_enemy_visual_positions()
 

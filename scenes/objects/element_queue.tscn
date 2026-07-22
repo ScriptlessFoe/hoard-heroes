@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dabl8fqsypdct" path="res://scripts/main control/game control/playfield control/element_queue.gd" id="1_ici88"]
 [ext_resource type="Script" uid="uid://cgq3tog84qlbp" path="res://scripts/helper/ele_q_sprite_generator.gd" id="2_78l2h"]
+[ext_resource type="PackedScene" uid="uid://whbrw32sqjft" path="res://scenes/objects/element_pop_anim.tscn" id="3_xc3ga"]
 
 [node name="ElementQueue" type="Node2D" unique_id=394779179]
 z_index = 1
 script = ExtResource("1_ici88")
+elementPopAnimScene = ExtResource("3_xc3ga")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=738117710]
 unique_name_in_owner = true
