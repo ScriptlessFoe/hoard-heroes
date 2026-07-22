@@ -21,7 +21,7 @@ func init_main_menu() -> void:
 	mainMenu.creditsButtonSignal.connect(_on_credits_button_pressed)
 
 func choose_game_layout() -> GameLayout:
-	return GameLayout.new()
+	return GameLayout_Full.new()
 
 func _on_quit_to_main_menu() -> void:
 	gameManager = null

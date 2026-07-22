@@ -20,7 +20,7 @@ func on_creation(_arg:Variant = null) -> bool:
 # returns false if stays on stack, return true if pops
 func on_pop(_arg:Variant = null) -> bool:
 	var count:int = _arg
-	_element_action_signal(GlobalEnums.Target.PARENT, GlobalEnums.Type.DAMAGE, {"value": count*2})
+	_element_action_signal(GlobalEnums.Target.PARENT, GlobalEnums.Type.DAMAGE, {"value": (count+1)*2})
 	return popOnPop
 
 # returns false if stays on stack, return true if pops

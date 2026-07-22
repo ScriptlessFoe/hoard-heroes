@@ -24,7 +24,7 @@ func init_game(gameLay:GameLayout) -> void:
 	gameLayout = gameLay
 	
 	var playArea:Array[Vector2i] = playfieldManager.init_playfield(gameLayout.playfieldRows, gameLayout.playfieldCols)
-	playerManager.init_player_manager(gameLayout.startingCharacterNum, gameLayout.startingCharacterOptions)
+	await playerManager.init_player_manager(gameLayout.startingCharacterNum, gameLayout.startingCharacterOptions)
 	audienceManager._init_audience_manager(playArea)
 	
 	start_next_turn()
