@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c54l3gwrgxmq4"
-path="res://.godot/imported/balcony.png-f1ea38897cd7884adbf1a46a2e417a0a.ctex"
+uid="uid://dakd4sis1lid2"
+path="res://.godot/imported/air_stream_portrait.png-3c2e29f882fe026a323659b4df15d5aa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/balcony sprites/balcony.png"
-dest_files=["res://.godot/imported/balcony.png-f1ea38897cd7884adbf1a46a2e417a0a.ctex"]
+source_file="res://textures/balcony character sprites/air_stream_portrait.png"
+dest_files=["res://.godot/imported/air_stream_portrait.png-3c2e29f882fe026a323659b4df15d5aa.ctex"]
 
 [params]
 

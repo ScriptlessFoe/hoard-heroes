@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6dgnithmatqb"
-path="res://.godot/imported/earth_flicker_balcony_casting.png-2adccc9f3f8118782517827e93a084c2.ctex"
+uid="uid://bgudkwyk8r23e"
+path="res://.godot/imported/earth_flicker_portrait.png-d0a44a2c23a403cfc8d2446bf5bed845.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/balcony sprites/earth_flicker_balcony_casting.png"
-dest_files=["res://.godot/imported/earth_flicker_balcony_casting.png-2adccc9f3f8118782517827e93a084c2.ctex"]
+source_file="res://textures/balcony character sprites/earth_flicker_portrait.png"
+dest_files=["res://.godot/imported/earth_flicker_portrait.png-d0a44a2c23a403cfc8d2446bf5bed845.ctex"]
 
 [params]
 

@@ -1,2 +1,13 @@
-salt: test 1
+[style name="dialogic-style-left"]
+aero: test 1
+[style name="dialogic-style-right"]
 salt: test 2
+[style name="dialogic-style-left"]
+shrimp: test 3
+[style name="dialogic-style-right"]
+salt: test 4
+[style name="dialogic-style-left"]
+flicker: test 5
+penguin: test 7
+stream: test 8
+krios: test 9

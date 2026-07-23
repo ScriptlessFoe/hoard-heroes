@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yut8d8nisuau"
-path="res://.godot/imported/shrimp_placeholder.png-6a7b199c3bbc9ea91d49a258cdd3b8a0.ctex"
+uid="uid://bl7k8aypjo3l6"
+path="res://.godot/imported/cold_penguin_balcony_casting.png-829e43560430543c37025fcdfe3f7fa7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/balcony sprites/shrimp_placeholder.png"
-dest_files=["res://.godot/imported/shrimp_placeholder.png-6a7b199c3bbc9ea91d49a258cdd3b8a0.ctex"]
+source_file="res://textures/balcony character sprites/cold_penguin_balcony_casting.png"
+dest_files=["res://.godot/imported/cold_penguin_balcony_casting.png-829e43560430543c37025fcdfe3f7fa7.ctex"]
 
 [params]
 

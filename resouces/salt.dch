@@ -15,18 +15,18 @@
 &"display_name": "Salt",
 &"mirror": false,
 &"nicknames": [""],
-&"offset": Vector2(0, 0),
+&"offset": Vector2(10, -50),
 &"portraits": {
 "default": {
 "export_overrides": {
-"image": "\"res://textures/salt shaker costume 2.png\""
+"image": "\"res://textures/balcony character sprites/salt_portrait.png\""
 },
 "ignore_char_scale": false,
 "mirror": false,
 "offset": Vector2(0, 0),
-"scale": 1,
+"scale": 1.0,
 "scene": "res://addons/dialogic/Modules/Character/default_portrait.tscn"
 }
 },
-&"scale": 1.0
+&"scale": 0.7
 }

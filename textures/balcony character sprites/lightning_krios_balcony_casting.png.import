@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ceb7lv4jo78ik"
-path="res://.godot/imported/air_stream_balcony_casting.png-efb4f8810f881c83200da9736d8ad16f.ctex"
+uid="uid://2v3fkh00ya53"
+path="res://.godot/imported/lightning_krios_balcony_casting.png-a83d760854c6932fb5c6bfb3bff48798.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/balcony sprites/air_stream_balcony_casting.png"
-dest_files=["res://.godot/imported/air_stream_balcony_casting.png-efb4f8810f881c83200da9736d8ad16f.ctex"]
+source_file="res://textures/balcony character sprites/lightning_krios_balcony_casting.png"
+dest_files=["res://.godot/imported/lightning_krios_balcony_casting.png-a83d760854c6932fb5c6bfb3bff48798.ctex"]
 
 [params]
 

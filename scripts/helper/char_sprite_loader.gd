@@ -9,39 +9,39 @@ enum SpriteType {
 
 var characterSpritesDict:Dictionary[GlobalEnums.BalconyCharacters, Dictionary] = {
 	GlobalEnums.BalconyCharacters.FIRE_AERO : {
-		SpriteType.BALCONY_DEFAULT : preload("res://textures/balcony sprites/fire_aero_balcony_casting.png"),
-		SpriteType.BALCONY_CASTING : preload("res://textures/balcony sprites/fire_aero_balcony_casting.png"),
-		SpriteType.PORTRAIT_DEFAULT : preload("res://textures/borders/fire_border.png")
+		SpriteType.BALCONY_DEFAULT : preload("res://textures/balcony character sprites/fire_aero_balcony_casting.png"),
+		SpriteType.BALCONY_CASTING : preload("res://textures/balcony character sprites/fire_aero_balcony_casting.png"),
+		SpriteType.PORTRAIT_DEFAULT : preload("res://textures/balcony character sprites/fire_aero_portrait.png")
 	},
 	
 	GlobalEnums.BalconyCharacters.EARTH_FLICKER : {
-		SpriteType.BALCONY_DEFAULT : preload("res://textures/balcony sprites/earth_flicker_balcony_casting.png"),
-		SpriteType.BALCONY_CASTING : preload("res://textures/balcony sprites/earth_flicker_balcony_casting.png"),
-		SpriteType.PORTRAIT_DEFAULT : preload("res://textures/borders/earth_border.png")
+		SpriteType.BALCONY_DEFAULT : preload("res://textures/balcony character sprites/earth_flicker_balcony_casting.png"),
+		SpriteType.BALCONY_CASTING : preload("res://textures/balcony character sprites/earth_flicker_balcony_casting.png"),
+		SpriteType.PORTRAIT_DEFAULT : preload("res://textures/balcony character sprites/earth_flicker_portrait.png")
 	},
 	
 	GlobalEnums.BalconyCharacters.LIGHTNING_KRIOS : {
-		SpriteType.BALCONY_DEFAULT : preload("res://textures/balcony sprites/lightning_krios_balcony_casting.png"),
-		SpriteType.BALCONY_CASTING : preload("res://textures/balcony sprites/lightning_krios_balcony_casting.png"),
-		SpriteType.PORTRAIT_DEFAULT : preload("res://textures/borders/lightning_border.png")
+		SpriteType.BALCONY_DEFAULT : preload("res://textures/balcony character sprites/lightning_krios_balcony_casting.png"),
+		SpriteType.BALCONY_CASTING : preload("res://textures/balcony character sprites/lightning_krios_balcony_casting.png"),
+		SpriteType.PORTRAIT_DEFAULT : preload("res://textures/balcony character sprites/lightning_krios_portrait.png")
 	},
 	
 	GlobalEnums.BalconyCharacters.COLD_PENGUIN : {
-		SpriteType.BALCONY_DEFAULT : preload("res://textures/balcony sprites/cold_penguin_balcony_casting.png"),
-		SpriteType.BALCONY_CASTING : preload("res://textures/balcony sprites/cold_penguin_balcony_casting.png"),
-		SpriteType.PORTRAIT_DEFAULT : preload("res://textures/borders/cold_border.png")
+		SpriteType.BALCONY_DEFAULT : preload("res://textures/balcony character sprites/cold_penguin_balcony_casting.png"),
+		SpriteType.BALCONY_CASTING : preload("res://textures/balcony character sprites/cold_penguin_balcony_casting.png"),
+		SpriteType.PORTRAIT_DEFAULT : preload("res://textures/balcony character sprites/cold_penguin_portrait.png")
 	},
 	
 	GlobalEnums.BalconyCharacters.WATER_SHRIMP : {
-		SpriteType.BALCONY_DEFAULT : preload("res://textures/balcony sprites/water_shrimp_balcony_casting.png"),
-		SpriteType.BALCONY_CASTING : preload("res://textures/balcony sprites/water_shrimp_balcony_casting.png"),
-		SpriteType.PORTRAIT_DEFAULT : preload("res://textures/borders/water_border.png")
+		SpriteType.BALCONY_DEFAULT : preload("res://textures/balcony character sprites/water_shrimp_balcony_casting.png"),
+		SpriteType.BALCONY_CASTING : preload("res://textures/balcony character sprites/water_shrimp_balcony_casting.png"),
+		SpriteType.PORTRAIT_DEFAULT : preload("res://textures/balcony character sprites/water_shrimp_portrait.png")
 	},
 	
 	GlobalEnums.BalconyCharacters.AIR_STREAM : {
-		SpriteType.BALCONY_DEFAULT : preload("res://textures/balcony sprites/air_stream_balcony_casting.png"),
-		SpriteType.BALCONY_CASTING : preload("res://textures/balcony sprites/air_stream_balcony_casting.png"),
-		SpriteType.PORTRAIT_DEFAULT : preload("res://textures/borders/air_border.png")
+		SpriteType.BALCONY_DEFAULT : preload("res://textures/balcony character sprites/air_stream_balcony_casting.png"),
+		SpriteType.BALCONY_CASTING : preload("res://textures/balcony character sprites/air_stream_balcony_casting.png"),
+		SpriteType.PORTRAIT_DEFAULT : preload("res://textures/balcony character sprites/air_stream_portrait.png")
 	}
 
 }

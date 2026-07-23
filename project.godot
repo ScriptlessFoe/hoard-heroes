@@ -30,16 +30,23 @@ gdscript/warnings/integer_division=0
 [dialogic]
 
 directories/dch_directory={
-"salt": "res://resouces/salt.dch"
+"aero": "res://resouces/aero.dch",
+"flicker": "res://resouces/flicker.dch",
+"krios": "res://resouces/krios.dch",
+"penguin": "res://resouces/penguin.dch",
+"salt": "res://resouces/salt.dch",
+"shrimp": "res://resouces/shrimp.dch",
+"stream": "res://resouces/stream.dch"
 }
 directories/dtl_directory={
 "test-timeline": "res://resouces/test-timeline.dtl"
 }
 layout/style_directory={
-"": "res://resouces/dialogic-style.tres",
-"dialogic-style": "res://resouces/dialogic-style.tres"
+"dialogic-style-left": "res://resouces/dialogic-style-left.tres",
+"dialogic-style-right": "res://resouces/dialogic-style-right.tres",
+"test": "res://resouces/test.tres"
 }
-layout/style_list=["res://resouces/dialogic-style.tres"]
+layout/style_list=["res://resouces/dialogic-style-left.tres", "res://resouces/dialogic-style-right.tres", "res://resouces/test.tres"]
 layout/default_style="res://resouces/dialogic-style.tres"
 glossary/default_case_sensitive=true
 variables={}
@@ -50,11 +57,11 @@ text/text_reveal_skip_delay=0.1
 text/advance_delay=0.1
 text/autoadvance_per_character_delay=0.1
 text/autoadvance_ignored_characters_enabled=true
-animations/join_default_length=0.5
-animations/join_default_wait=true
-animations/leave_default_length=0.5
-animations/leave_default_wait=true
-animations/cross_fade_default_length=0.5
+animations/join_default_length=0.3
+animations/join_default_wait=false
+animations/leave_default_length=0.0
+animations/leave_default_wait=false
+animations/cross_fade_default_length=0.0
 choices/autofocus_first=true
 choices/delay=0.2
 choices/reveal_delay=0
@@ -76,6 +83,8 @@ audio/channel_defaults={
 "volume": 0.0
 }
 }
+animations/join_default="Fade In Up"
+animations/leave_default="Fade Out Down"
 
 [display]
 

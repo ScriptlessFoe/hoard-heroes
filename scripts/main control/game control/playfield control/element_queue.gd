@@ -52,7 +52,10 @@ func pop_element(_index:int = 0, _triggerEffect = true) -> void:
 	if _triggerEffect:
 		var popNow:bool
 		if element is Element_Charged:
-			var count:int = elementQueue.reduce(func(accum, ele:Element): if ele is Element_Lightning: return accum+1 else: return accum, 0)
+			var count:int = 0
+			for ele:Element in elementQueue:
+				if ele is Element_Charged:
+					count += 1
 			popNow = element.on_pop(count)
 		else:
 			popNow = element.on_pop()
