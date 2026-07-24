@@ -1,0 +1,41 @@
+extends Node
+# TimelineManager
+
+enum Timelines {
+	# meta timelines
+	NULL,
+	TEST_TIMELINE,
+	
+	# rehearsal 1
+	REHEARSAL_1_A,
+	REHEARSAL_1_B,
+	REHEARSAL_1_C,
+	REHEARSAL_1_D,
+	REHEARSAL_1_E,
+	
+	# rehearsal 2
+	REHEARSAL_2_A,
+	
+	# rehearsal 3
+	REHEARSAL_3_A,
+	
+	# showtime
+	SHOWTIME_A,
+}
+
+func start_timeline(timeline:Timelines) -> void:
+	if timeline == Timelines.NULL:
+		return
+	
+	var tlName:String = Timelines.keys()[timeline]
+	tlName = tlName.to_lower()
+	print("trying to load timeline: ", tlName)
+	Dialogic.start_timeline(tlName)
+	if Dialogic.current_timeline == null:
+		print("timeline_manager: Dialogic timeline failed to load ", tlName)
+		return
+	await Dialogic.timeline_ended
+	
+	# clear Dialogic timeline to prevent next timelines from breaking
+	await get_tree().process_frame
+	Dialogic.end_timeline()

@@ -21,6 +21,7 @@ config/icon="uid://o68h1j7nya3e"
 
 GlobalSignalBus="*uid://d23t33g43n1on"
 Dialogic="*uid://ds2q0uclmolvu"
+TimelineManager="*uid://cx7io31b7p35f"
 
 [debug]
 
@@ -30,16 +31,21 @@ gdscript/warnings/integer_division=0
 [dialogic]
 
 directories/dch_directory={
-"aero": "res://resouces/aero.dch",
-"flicker": "res://resouces/flicker.dch",
-"krios": "res://resouces/krios.dch",
-"penguin": "res://resouces/penguin.dch",
-"salt": "res://resouces/salt.dch",
-"shrimp": "res://resouces/shrimp.dch",
-"stream": "res://resouces/stream.dch"
+"aero": "res://resouces/characters/aero.dch",
+"flicker": "res://resouces/characters/flicker.dch",
+"krios": "res://resouces/characters/krios.dch",
+"penguin": "res://resouces/characters/penguin.dch",
+"salt": "res://resouces/characters/salt.dch",
+"shrimp": "res://resouces/characters/shrimp.dch",
+"stream": "res://resouces/characters/stream.dch"
 }
 directories/dtl_directory={
-"test-timeline": "res://resouces/test-timeline.dtl"
+"rehearsal_1_a": "res://resouces/timelines/rehearsal_1_a.dtl",
+"rehearsal_1_b": "res://resouces/timelines/rehearsal_1_b.dtl",
+"rehearsal_1_c": "res://resouces/timelines/rehearsal_1_c.dtl",
+"rehearsal_1_d": "res://resouces/timelines/rehearsal_1_d.dtl",
+"rehearsal_1_e": "res://resouces/timelines/rehearsal_1_e.dtl",
+"test_timeline": "res://resouces/timelines/test_timeline.dtl"
 }
 layout/style_directory={
 "dialogic-style-left": "res://resouces/dialogic-style-left.tres",
@@ -85,6 +91,7 @@ audio/channel_defaults={
 }
 animations/join_default="Fade In Up"
 animations/leave_default="Fade Out Down"
+layout/end_behaviour=0
 
 [display]
 

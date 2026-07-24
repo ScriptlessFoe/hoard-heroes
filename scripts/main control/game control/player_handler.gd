@@ -125,9 +125,8 @@ func update_spell_buttons(loc:GlobalEnums.BalconyLocation) -> void:
 		gameUI.set_spell_buttons(loc, Color.GRAY, [], 1)
 
 # signals
-func _on_end_turn() -> void:
+func _on_start_turn() -> void:
 	update_all_spell_buttons()
-	pass
 
 func _on_bonus_multiplier_activate(bonusMulti:int) -> void:
 	bonusActive = true

@@ -12,14 +12,14 @@
 },
 &"default_portrait": "default",
 &"description": "",
-&"display_name": "Stream",
+&"display_name": "Aerodyna",
 &"mirror": false,
-&"nicknames": [""],
+&"nicknames": ["Aero"],
 &"offset": Vector2(0, -50),
 &"portraits": {
 "default": {
 "export_overrides": {
-"image": "\"res://textures/balcony character sprites/air_stream_portrait.png\""
+"image": "\"res://textures/balcony character sprites/fire_aero_portrait.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

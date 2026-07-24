@@ -48,3 +48,9 @@ enum EnemyType { ## used to identify different enemy types
 	FAST,
 	RANDOM
 }
+
+enum Timelines { ## enum of all timelines used for cutscenes
+	REHEARSAL_1_A,
+	REHEARSAL_2_A,
+	REHEARSAL_3_A
+}

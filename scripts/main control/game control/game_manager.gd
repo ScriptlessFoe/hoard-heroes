@@ -24,6 +24,8 @@ func init_game(gameLay:GameLayout) -> void:
 	gameLayout = gameLay
 	
 	var playArea:Array[Vector2i] = playfieldManager.init_playfield(gameLayout.playfieldRows, gameLayout.playfieldCols)
+	if gameLayout.startingCutscene != TimelineManager.Timelines.NULL:
+		await TimelineManager.start_timeline(gameLayout.startingCutscene)
 	await playerManager.init_player_manager(gameLayout.startingCharacterNum, gameLayout.startingCharacterOptions)
 	audienceManager._init_audience_manager(playArea)
 	
@@ -39,19 +41,30 @@ func start_next_turn() -> void:
 	
 	print("wave: ", waveNumber, ", turn: ", turnNumber)
 	var turnInfo:Dictionary = gameLayout.get_turn_info(waveNumber, turnNumber)
+	
+	if turnInfo.has(GameLayout.GameEventMarkers.NEW_CHAR):
+		# new characters have priority over timeline start to allow cutscenes directly after adding characters
+		await playerManager.select_balcony_character(gameLayout.totalCharacterOptions)
+		await get_tree().process_frame
+	
+	if turnInfo.has(GameLayout.GameEventMarkers.START_TIMELINE):
+		var timeline:TimelineManager.Timelines = turnInfo[GameLayout.GameEventMarkers.START_TIMELINE]
+		await TimelineManager.start_timeline(timeline)
+	
 	if turnInfo.has(GameLayout.GameEventMarkers.GAME_END):
 		playfieldManager.layoutOver = true
+		playfieldManager.check_remaining_enemies()
+	
 	if turnInfo.has(GameLayout.GameEventMarkers.WAVE_END):
 		await _on_end_wave()
 		return
-	if turnInfo.has(GameLayout.GameEventMarkers.NEW_CHAR):
-		await playerManager.select_balcony_character(gameLayout.totalCharacterOptions)
-		await get_tree().process_frame
+	
 	if turnInfo.has(GameLayout.GameEventMarkers.CHAR_UPGRADE):
 		var num:int = turnInfo[GameLayout.GameEventMarkers.CHAR_UPGRADE]
 		for _i in range(num):
 			await playerManager.select_character_upgrade(waveNumber)
 			await get_tree().process_frame
+	
 	if turnInfo.has(GameLayout.GameEventMarkers.SPAWN_ENEMY):
 		var info:Dictionary = turnInfo[GameLayout.GameEventMarkers.SPAWN_ENEMY]
 		if info.has("value") and info.has("type"):
@@ -62,6 +75,7 @@ func start_next_turn() -> void:
 		turnNumber += 1
 		start_next_turn()
 	
+	playerManager._on_start_turn()
 	gameUI._on_start_turn()
 
 
@@ -70,7 +84,6 @@ func _on_end_turn() -> void:
 	await gameUI._on_end_turn(turnNumber)
 	
 	await playfieldManager._on_end_turn()
-	playerManager._on_end_turn()
 	
 	turnNumber += 1
 	start_next_turn()
@@ -84,6 +97,8 @@ func _on_end_wave() -> void:
 	start_next_turn()
 
 func _on_end_game(isWin:bool) -> void:
+	if isWin and gameLayout.endingCutscene != TimelineManager.Timelines.NULL:
+		await TimelineManager.start_timeline(gameLayout.endingCutscene)
 	await gameUI.game_over_prompt(isWin)
 	GlobalSignalBus.quitToMainMenu.emit()
 	queue_free()

@@ -6,7 +6,8 @@ enum GameEventMarkers {
 	GAME_END, # null: indicate game end
 	SPAWN_ENEMY, # Dictionary[String, Varient]: "value":int - number of enemies to spawn, "type":GlobalEnums.EnemyType - type of enemy to spawn, can also be random
 	NEW_CHAR, # null: allow the player to select a new character out of 3 options
-	CHAR_UPGRADE # int: allow player to upgrade their current character(s) out of 3 options, int as the number of upgrade selections
+	CHAR_UPGRADE, # int: allow player to upgrade their current character(s) out of 3 options, int as the number of upgrade selections
+	START_TIMELINE # TimelineManager.Timeline: starts a Dialogic cutscene defined in TimelineManager, takes priority over all else
 }
 
 @export var layoutData:Array[Array] = [[]]
@@ -18,6 +19,9 @@ var finalWave:int:
 @export var startingCharacterOptions:Array[GlobalEnums.BalconyCharacters]
 @export var totalCharacterOptions:Array[GlobalEnums.BalconyCharacters]
 
+@export var startingCutscene:TimelineManager.Timelines
+@export var endingCutscene:TimelineManager.Timelines
+
 @export var playfieldRows:int
 @export var playfieldCols:int
 
@@ -27,7 +31,7 @@ func _init() -> void:
 	# below is a sample layout with 3 waves, each with 5 turns containing enemy spawn information
 	layoutData = [
 		[ # wave 0 (a setup wave if you want to do anything fancy, this is usually skipped. turns are progressed automatically, without hitting end turn)
-			{GameEventMarkers.WAVE_END:null} # this flag instantly ends the wave and moves onto turn 0 of the next wave
+			{GameEventMarkers.WAVE_END:null, GameEventMarkers.START_TIMELINE:TimelineManager.Timelines.REHEARSAL_1_A} # this flag instantly ends the wave and moves onto turn 0 of the next wave
 		],
 		[ # wave 1 
 			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 0 (this occurs before player's first turn)
@@ -73,6 +77,11 @@ func _init() -> void:
 		GlobalEnums.BalconyCharacters.AIR_STREAM,
 		GlobalEnums.BalconyCharacters.COLD_PENGUIN
 	]
+	
+	# define a cutscene to be played before starting character selection
+	startingCutscene = TimelineManager.Timelines.TEST_TIMELINE
+	# define a cutscene to be played after game winning state
+	endingCutscene = TimelineManager.Timelines.TEST_TIMELINE
 	
 	# set the size of the playfield (max is 5 rows and 9 columns)
 	playfieldRows = 5

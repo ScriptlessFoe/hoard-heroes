@@ -1,0 +1,11 @@
+[style name="dialogic-style-left"]
+aero: Hey! Thats no fair, I don't enough damage to defeat the karma-ling!
+[style name="dialogic-style-right"]
+salt: Right, right. This was just an example of what happens when you can't defeat an enemy in time.
+salt: Enemies, for the most part, will move towards the yellow line of tiles on the left.
+salt: Once they reach that yellow line, their next move is to take a part of your hoard, decreasing its health.
+salt: If that reaches zero, game over!
+[style name="dialogic-style-left"]
+aero: So wait, how am I ever supposed to defeat any enemies before they reach the hoard?
+[style name="dialogic-style-right"]
+salt: Let's introduce the next member of our cast!

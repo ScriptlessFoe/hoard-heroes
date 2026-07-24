@@ -6,7 +6,8 @@ class_name GameLayout_Full
 	#GAME_END, # null: indicate game end
 	#SPAWN_ENEMY, # Dictionary[String, Varient]: "value":int - number of enemies to spawn, "type":GlobalEnums.EnemyType - type of enemy to spawn, can also be random
 	#NEW_CHAR, # null: allow the player to select a new character out of 3 options
-	#CHAR_UPGRADE # int: allow player to upgrade their current character(s) out of 3 options, int as the number of upgrade selections
+	#CHAR_UPGRADE, # int: allow player to upgrade their current character(s) out of 3 options, int as the number of upgrade selections
+	#START_TIMELINE # TimelineManager.Timeline: starts a Dialogic cutscene defined in TimelineManager, takes priority over all else
 #}
 
 func _init() -> void:
@@ -167,6 +168,11 @@ func _init() -> void:
 		GlobalEnums.BalconyCharacters.AIR_STREAM,
 		GlobalEnums.BalconyCharacters.COLD_PENGUIN
 	]
+	
+	# define a cutscene to be played before starting character selection
+	startingCutscene = TimelineManager.Timelines.NULL
+	# define a cutscene to be played after game winning state
+	endingCutscene = TimelineManager.Timelines.NULL
 	
 	# set the size of the playfield (max is 5 rows and 9 columns)
 	playfieldRows = 5

@@ -23,7 +23,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l6cm7")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2001541828]
+[node name="Home" type="PanelContainer" parent="." unique_id=2001541828]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -34,54 +34,115 @@ anchor_bottom = 0.5
 offset_left = -288.0
 offset_top = -323.935
 offset_right = 288.0
-offset_bottom = 239.065
+offset_bottom = 239.06494
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_4rjty")
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer" unique_id=1498492121]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Home" unique_id=1498492121]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="PanelContainer/VBoxContainer2" unique_id=2132239088]
+[node name="Title" type="Label" parent="Home/VBoxContainer2" unique_id=2132239088]
 layout_mode = 2
 theme_override_font_sizes/font_size = 80
 text = "Hoard Heroes"
 horizontal_alignment = 1
 
-[node name="StartBut" type="Button" parent="PanelContainer/VBoxContainer2" unique_id=1741859506]
+[node name="StartBut" type="Button" parent="Home/VBoxContainer2" unique_id=1741859506]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_mj8kk")
 theme_override_font_sizes/font_size = 30
 text = "Start Game"
 
-[node name="GalleryBut" type="Button" parent="PanelContainer/VBoxContainer2" unique_id=506558465]
+[node name="GalleryBut" type="Button" parent="Home/VBoxContainer2" unique_id=506558465]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Gallery"
 
-[node name="CreditsBut" type="Button" parent="PanelContainer/VBoxContainer2" unique_id=1510694428]
+[node name="CreditsBut" type="Button" parent="Home/VBoxContainer2" unique_id=1510694428]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Credits"
 
-[node name="HSeparator2" type="HSeparator" parent="PanelContainer/VBoxContainer2" unique_id=1157543694]
+[node name="HSeparator2" type="HSeparator" parent="Home/VBoxContainer2" unique_id=1157543694]
 layout_mode = 2
 theme_override_constants/separation = 3
 theme_override_styles/separator = SubResource("StyleBoxEmpty_tbgi4")
 
-[node name="CenterContainer" type="CenterContainer" parent="PanelContainer/VBoxContainer2" unique_id=1123761109]
+[node name="CenterContainer" type="CenterContainer" parent="Home/VBoxContainer2" unique_id=1123761109]
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer2/CenterContainer" unique_id=1063949995]
+[node name="PanelContainer" type="PanelContainer" parent="Home/VBoxContainer2/CenterContainer" unique_id=1063949995]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_ddsns")
 
-[node name="AFLinkBut" type="LinkButton" parent="PanelContainer/VBoxContainer2/CenterContainer/PanelContainer" unique_id=1652689827]
+[node name="AFLinkBut" type="LinkButton" parent="Home/VBoxContainer2/CenterContainer/PanelContainer" unique_id=1652689827]
 layout_mode = 2
 text = "My Artfight!"
 underline = 1
 uri = "https://artfight.net/~ScriptlessFoe"
+
+[node name="Game Selection" type="PanelContainer" parent="." unique_id=1495626535]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_4rjty")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Game Selection" unique_id=272549904]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="Game Selection/VBoxContainer" unique_id=729294223]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Select Scenario"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Game Selection/VBoxContainer" unique_id=523492289]
+layout_mode = 2
+alignment = 1
+
+[node name="Rehearsal 1" type="Button" parent="Game Selection/VBoxContainer/HBoxContainer" unique_id=1760746545]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Rehearsal 1"
+
+[node name="Rehearsal 2" type="Button" parent="Game Selection/VBoxContainer/HBoxContainer" unique_id=1352990211]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Rehearsal 2"
+
+[node name="Rehearsal 3" type="Button" parent="Game Selection/VBoxContainer/HBoxContainer" unique_id=993564490]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Rehearsal 3"
+
+[node name="Showtime" type="Button" parent="Game Selection/VBoxContainer" unique_id=685366997]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Showtime!"
+
+[node name="Back" type="Button" parent="Game Selection/VBoxContainer" unique_id=64894560]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
+text = "Back"

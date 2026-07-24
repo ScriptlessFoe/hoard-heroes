@@ -202,7 +202,6 @@ func _on_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, tags
 		playfieldActionQueue.append([target, type, tags])
 	else:
 		perform_playfield_action(target, type, tags)
-	
 
 func _on_enemy_death(id:int):
 	playfieldOccupation[enemyGenerator.enemies[id].location] = GlobalEnums.Occupation.EMPTY

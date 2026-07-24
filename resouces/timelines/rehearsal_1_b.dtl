@@ -1,0 +1,11 @@
+[style name="dialogic-style-left"]
+aero: Hey, how's it goin'
+[style name="dialogic-style-right"]
+salt: Aerodyna here can cast fire magic!
+[style name="dialogic-style-left"]
+aero: [ns=0.5] Wait, I don't actu-
+[style name="dialogic-style-right"]
+salt: [ns=0.8] (Just roll with it)
+salt: By casting spells, you can apply element stacks onto the enemies.
+salt: Once you end your turn, the left-most element in the queue will pop and deal damage!
+salt: Give it a try. Click and drag a spell from the left onto an enemy to apply the Fire element to them. Try to defeat the enemy!

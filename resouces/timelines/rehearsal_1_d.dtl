@@ -1,0 +1,14 @@
+[style name="dialogic-style-left"]
+shrimp: Hey yall! Is this where I'm supposed to be?
+[style name="dialogic-style-right"]
+salt: Please welcome Shrimp! He can cast water magic.
+[style name="dialogic-style-left"]
+shrimp: [ns=0.5] I can?-
+[style name="dialogic-style-right"]
+salt: Ahem, anyways. With fire and water magic, different elements can react to create a new element!
+salt: Casting multiple spells will queue multiple elements onto an enemy.
+salt: Once the you end your turn, the queue will create reactions, instantly popping the two adjacent elements and placing the new element at the end of the queue.
+salt: The queue will then pop the left element as usually, meaning 3 or more elements pop at once, dealing big damage!
+salt: Elements created through reactions also have special effects that can further help you defend the hoard.
+salt: For example, combining fire and water creates steam, which will push an enemy back away from the hoard.
+salt: Try using steam to defeat these enemies!
