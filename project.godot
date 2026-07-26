@@ -40,6 +40,7 @@ directories/dch_directory={
 "stream": "res://resouces/characters/stream.dch"
 }
 directories/dtl_directory={
+"mangoes": "res://resouces/timelines/mangoes.dtl",
 "rehearsal_1_a": "res://resouces/timelines/rehearsal_1_a.dtl",
 "rehearsal_1_b": "res://resouces/timelines/rehearsal_1_b.dtl",
 "rehearsal_1_c": "res://resouces/timelines/rehearsal_1_c.dtl",
@@ -52,6 +53,11 @@ directories/dtl_directory={
 "rehearsal_2_e": "res://resouces/timelines/rehearsal_2_e.dtl",
 "rehearsal_2_f": "res://resouces/timelines/rehearsal_2_f.dtl",
 "rehearsal_3_a": "res://resouces/timelines/rehearsal_3_a.dtl",
+"rehearsal_3_b": "res://resouces/timelines/rehearsal_3_b.dtl",
+"rehearsal_3_c": "res://resouces/timelines/rehearsal_3_c.dtl",
+"rehearsal_3_d": "res://resouces/timelines/rehearsal_3_d.dtl",
+"rehearsal_3_e": "res://resouces/timelines/rehearsal_3_e.dtl",
+"rehearsal_3_f": "res://resouces/timelines/rehearsal_3_f.dtl",
 "test_timeline": "res://resouces/timelines/test_timeline.dtl"
 }
 layout/style_directory={

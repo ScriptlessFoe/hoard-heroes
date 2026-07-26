@@ -58,20 +58,20 @@ func _init() -> void:
 	# set up character options for who and how many balcony characters the player can start with/obtain through the game
 	startingCharacterNum = 2  # how many can the player select at the start of the game
 	startingCharacterOptions = [  # which characters can the player select at the start of the game
-		GlobalEnums.BalconyCharacters.WATER_SHRIMP,
-		GlobalEnums.BalconyCharacters.COLD_PENGUIN
+		GlobalEnums.BalconyCharacters.FIRE_AERO,
+		GlobalEnums.BalconyCharacters.LIGHTNING_KRIOS
 		]
 	totalCharacterOptions = [  # which characters can join the balcony characters throughout the game
-		GlobalEnums.BalconyCharacters.WATER_SHRIMP,
-		GlobalEnums.BalconyCharacters.COLD_PENGUIN,
-		GlobalEnums.BalconyCharacters.EARTH_FLICKER
+		GlobalEnums.BalconyCharacters.FIRE_AERO,
+		GlobalEnums.BalconyCharacters.LIGHTNING_KRIOS,
+		GlobalEnums.BalconyCharacters.AIR_STREAM
 	]
 	
 	# define a cutscene to be played before starting character selection
-	startingCutscene = TimelineManager.Timelines.REHEARSAL_2_A
+	startingCutscene = TimelineManager.Timelines.REHEARSAL_3_A
 	# define a cutscene to be played after game winning state
 	endingCutscene = TimelineManager.Timelines.REHEARSAL_2_F
 	
 	# set the size of the playfield (max is 5 rows and 9 columns)
-	playfieldRows = 3
+	playfieldRows = 5
 	playfieldCols = 9

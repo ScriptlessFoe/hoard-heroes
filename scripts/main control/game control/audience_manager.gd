@@ -153,6 +153,8 @@ func roll_audience_effect() -> void:
 			text = double_spell_multiplier()
 	
 	await gameUI.audience_effect_popup(text)
+	if effect == Effects.HEALTH_RECOVERY:
+		await gameUI.hoard_open_close_popup()
 
 # effect functions
 func health_recovery() -> String:

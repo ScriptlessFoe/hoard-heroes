@@ -41,7 +41,7 @@ func select_balcony_character(characterSelection:Array[GlobalEnums.BalconyCharac
 		return
 	
 	var newCharacter = await gameUI.character_selection_prompt(pruned_selection)
-	add_balcony_character(newCharacter)
+	await add_balcony_character(newCharacter)
 
 func add_balcony_character(character:GlobalEnums.BalconyCharacters) -> void:
 	var loc:GlobalEnums.BalconyLocation
@@ -60,6 +60,13 @@ func add_balcony_character(character:GlobalEnums.BalconyCharacters) -> void:
 	balconyCharactersEnum[loc] = character
 	gameUI.set_balcony_character(loc, character)
 	update_spell_buttons(loc)
+	
+	# special interaction
+	if character == GlobalEnums.BalconyCharacters.AIR_STREAM:
+		await TimelineManager.start_timeline(TimelineManager.Timelines.MANGOES)
+		# TODO add splat sound effect
+		gameUI.activate_hoard_mangoes()
+		await gameUI.hoard_open_close_popup()
 
 func select_character_upgrade(waveNumber:int) -> void:
 	var spellSelection:Array[Array]

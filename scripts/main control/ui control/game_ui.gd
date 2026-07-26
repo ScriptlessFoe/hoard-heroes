@@ -16,8 +16,10 @@ signal applierSpawnButtonPressedBubbler(loc:GlobalEnums.BalconyLocation, spellIn
 @onready var audienceCounter:UI_AudienceCounter = %"Audience Counter"
 @onready var audienceEffectPopup:UI_AudienceEffectPopup = %"Audience Effect Panel"
 @onready var enemyVisualQueue:UI_EnemyQueue = %EnemyQueue
+@onready var hoardVisual:UI_HoardVisual = %"Hoard Visual"
 
 func _ready() -> void:
+	endTurnButton.disabled = true
 	applierSpawnButtons.applierSpawnButtonPressed.connect(_on_applier_spawn_button_pressed)
 
 func set_balcony_character(loc:GlobalEnums.BalconyLocation, character:GlobalEnums.BalconyCharacters) -> void:
@@ -35,6 +37,13 @@ func update_audience_count(audienceCount:int) -> void:
 func audience_effect_popup(text:String) -> void:
 	await audienceEffectPopup.open_panel(text)
 	await audienceEffectPopup.close_panel()
+
+func hoard_open_close_popup() -> void:
+	await hoardVisual.open_panel()
+	await hoardVisual.close_panel()
+
+func activate_hoard_mangoes() -> void:
+	hoardVisual.activate_mangoes()
 
 func add_enemy_queue_panel(enemyType:GlobalEnums.EnemyType) -> void:
 	enemyVisualQueue.add_panel(enemyType)
@@ -56,11 +65,13 @@ func game_over_prompt(isWin:bool) -> void:
 
 # signals
 func _on_end_turn(turnNumber:int) -> void:
+	endTurnButton.disabled = true
 	await endTurnPanel.open_panel()
 	
 	endTurnButton.text = "End Turn " + str(turnNumber+2)
 
 func _on_start_turn() -> void:
+	endTurnButton.disabled = false
 	await endTurnPanel.close_panel()
 	endTurnPanel.unblock_input()
 

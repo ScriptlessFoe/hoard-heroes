@@ -24,6 +24,7 @@ func init_game(gameLay:GameLayout) -> void:
 	gameLayout = gameLay
 	
 	var playArea:Array[Vector2i] = playfieldManager.init_playfield(gameLayout.playfieldRows, gameLayout.playfieldCols)
+	await gameUI.hoard_open_close_popup()
 	if gameLayout.startingCutscene != TimelineManager.Timelines.NULL:
 		await TimelineManager.start_timeline(gameLayout.startingCutscene)
 	await playerManager.init_player_manager(gameLayout.startingCharacterNum, gameLayout.startingCharacterOptions)
@@ -78,6 +79,7 @@ func start_next_turn() -> void:
 	if waveNumber == 0:
 		turnNumber += 1
 		start_next_turn()
+		return
 	
 	playerManager._on_start_turn()
 	gameUI._on_start_turn()

@@ -17,6 +17,7 @@ var position:
 var playfieldActionSignal:Signal = GlobalSignalBus.playfieldActionRequest
 var enemyDeathSignal:Signal = GlobalSignalBus.enemyDeathSignal
 var enemyReachedHoardSignal:Signal = GlobalSignalBus.enemyReachedHoard
+var recoverHoardSignal:Signal = GlobalSignalBus.recoverHoard
 
 var playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]
 var endZone:Array[Vector2i]
@@ -24,6 +25,7 @@ var endZone:Array[Vector2i]
 var playfieldActionQueue:Array[Array]
 var enemySpawnQueue:Array[GlobalEnums.EnemyType]
 
+var hoardChange:bool = false
 var layoutOver:bool = false
 
 # initialization functions
@@ -174,6 +176,11 @@ func resolve_spawn_queue() -> void:
 		spawn_new_enemies(1, enemySpawnQueue.pop_front())
 		gameUI.pop_enemy_queue_panel()
 
+func check_hoard_change() -> void:
+	if hoardChange:
+		await gameUI.hoard_open_close_popup()
+		hoardChange = false
+
 # signal functions
 func _on_end_turn() -> void:
 	await enemyGenerator.resolve_enemies()
@@ -185,6 +192,7 @@ func _on_end_turn() -> void:
 	await update_enemy_visual_positions()
 	
 	enemyGenerator.move_enemies(playfieldOccupation)
+	check_hoard_change()
 	
 	check_end_zone()
 	if layoutOver and not is_queued_for_deletion():
@@ -208,3 +216,4 @@ func _on_enemy_death(id:int):
 func _on_enemy_reached_hoard(id:int):
 	playfieldOccupation[enemyGenerator.enemies[id].location] = GlobalEnums.Occupation.EMPTY
 	enemyGenerator._on_enemy_reached_hoard(id)
+	hoardChange = true

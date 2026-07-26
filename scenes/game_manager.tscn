@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://mrbo8kbcaiu8" path="res://scenes/ui objects/applier_spawn_buttons.tscn" id="15_5xtl8"]
 [ext_resource type="PackedScene" uid="uid://34tx02ha602s" path="res://scenes/enemy_turn_panel.tscn" id="15_pc0jn"]
 [ext_resource type="PackedScene" uid="uid://byna703ubni56" path="res://scenes/ui objects/wave_end_popup.tscn" id="16_c7a3q"]
+[ext_resource type="PackedScene" uid="uid://bwqx6lhiu4jeq" path="res://scenes/ui objects/hoard_visual.tscn" id="16_dlmsr"]
 [ext_resource type="PackedScene" uid="uid://dqu5m71yr81ni" path="res://scenes/ui objects/audience_counter.tscn" id="17_2j6ol"]
 [ext_resource type="PackedScene" uid="uid://gt8b4tdy48yc" path="res://scenes/ui objects/audience_effect_panel.tscn" id="20_2j6ol"]
 [ext_resource type="PackedScene" uid="uid://pkko8ftwnss4" path="res://scenes/ui objects/enemy_queue.tscn" id="20_hqtnj"]
@@ -81,6 +82,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("11_yxe1x")
+
+[node name="Hoard Visual" parent="Game UI" unique_id=1163766828 instance=ExtResource("16_dlmsr")]
+unique_name_in_owner = true
+layout_mode = 1
 
 [node name="Balcony Visual Controller" parent="Game UI" unique_id=1158314019 instance=ExtResource("11_aonbx")]
 unique_name_in_owner = true

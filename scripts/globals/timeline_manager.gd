@@ -23,9 +23,17 @@ enum Timelines {
 	
 	# rehearsal 3
 	REHEARSAL_3_A,
+	REHEARSAL_3_B,
+	REHEARSAL_3_C,
+	REHEARSAL_3_D,
+	REHEARSAL_3_E,
+	REHEARSAL_3_F,
 	
 	# showtime
 	SHOWTIME_A,
+	
+	# special,
+	MANGOES,
 }
 
 func start_timeline(timeline:Timelines) -> void:
