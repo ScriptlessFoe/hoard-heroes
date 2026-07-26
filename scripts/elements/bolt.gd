@@ -34,22 +34,19 @@ func on_pop(_arg:Variant = null) -> bool:
 		]
 	}
 	_element_action_signal(GlobalEnums.Target.AREA, GlobalEnums.Type.DAMAGE, tags)
-	tags = {
-		"value" : 1,
-		"element" : "lightning",
-		"area" : [
-			Vector2i(0,0), 
-			Vector2i(0,1), 
-			Vector2i(0,-1), 
-			Vector2i(-1,0), 
-			Vector2i(1,0), 
-			Vector2i(0,2), 
-			Vector2i(0,-2), 
-			Vector2i(-2,0), 
-			Vector2i(2,0)
-		]
-	}
-	_element_action_signal(GlobalEnums.Target.AREA, GlobalEnums.Type.ELEMENT, tags)
+	if source == GlobalEnums.ElementSource.ENEMY:
+		tags = {
+			"value" : 1,
+			"element" : "bolt",
+			"area" : [
+				Vector2i(0,1), 
+				Vector2i(0,-1), 
+				Vector2i(-1,0), 
+				Vector2i(1,0), 
+			],
+			"delayed" : null
+		}
+		_element_action_signal(GlobalEnums.Target.AREA, GlobalEnums.Type.ELEMENT, tags)
 	return popOnPop
 
 # returns false if stays on stack, return true if pops
