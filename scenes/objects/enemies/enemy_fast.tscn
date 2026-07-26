@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b5c63nmnt50np" path="res://textures/enemy sprites/fast_spring.png" id="2_eufjn"]
 [ext_resource type="Texture2D" uid="uid://bhdp5bcr388hu" path="res://textures/enemy sprites/normal_red.png" id="2_qgygu"]
 [ext_resource type="PackedScene" uid="uid://d10od02kpqxgr" path="res://scenes/objects/element_queue.tscn" id="3_eufjn"]
+[ext_resource type="PackedScene" uid="uid://k607hffxcfba" path="res://scenes/ui objects/damage_number.tscn" id="3_i1wdp"]
 [ext_resource type="PackedScene" uid="uid://bkvi8wtm3nx1" path="res://scenes/ui objects/health_bar.tscn" id="4_i1wdp"]
 [ext_resource type="Texture2D" uid="uid://cpjud7ms01d7d" path="res://textures/move.png" id="5_eufjn"]
 
@@ -14,6 +15,7 @@ size = Vector2(82, 92)
 z_index = 12
 script = ExtResource("1_pdawt")
 spriteTexture = ExtResource("2_eufjn")
+damageNumberScene = ExtResource("3_i1wdp")
 movementPattern = Dictionary[Vector2i, int]({
 Vector2i(-2, 0): 0,
 Vector2i(-1, 0): 0

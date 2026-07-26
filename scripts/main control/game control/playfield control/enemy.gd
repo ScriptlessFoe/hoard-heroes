@@ -7,6 +7,7 @@ enum MovementActions { # what to do for different kinds of tile occupation
 }
 
 @export var spriteTexture:Texture
+@export var damageNumberScene:PackedScene
 
 @export var moveSteps:int = 1
 @export var movementPattern:Dictionary[Vector2i, MovementActions] = {
@@ -53,6 +54,7 @@ func init_enemy(id:int, loc:Vector2i) -> void:
 func take_damage(damage:int) -> void:
 	health -= damage
 	healthBar.update_health_bar(health, maxHealth)
+	spawn_damage_number(damage)
 	
 	if health <= 0 and exitingTree == false:
 		GlobalSignalBus.enemyDeathSignal.emit(identifer)
@@ -157,6 +159,11 @@ func update_moveIcon() -> void:
 	else:
 		moveIcon.hide()
 	await get_tree().process_frame
+
+func spawn_damage_number(value:int) -> void:
+	var damageNumber:UI_DamageNumber = damageNumberScene.instantiate()
+	add_child(damageNumber)
+	damageNumber.init_label(value)
 
 # signal
 func _on_end_turn() -> void:

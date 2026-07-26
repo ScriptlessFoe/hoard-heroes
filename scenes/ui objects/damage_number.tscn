@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://k607hffxcfba"]
+
+[ext_resource type="Script" uid="uid://b5cj433e0qhkr" path="res://scripts/main control/ui control/damage_number.gd" id="1_37a5s"]
+
+[node name="damage_number" type="Label" unique_id=1747196381]
+z_index = 5
+offset_right = 29.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(1, 0.28235295, 0.26666668, 1)
+theme_override_font_sizes/font_size = 25
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_37a5s")
