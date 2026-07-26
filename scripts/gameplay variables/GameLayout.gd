@@ -5,6 +5,7 @@ enum GameEventMarkers {
 	WAVE_END, # null: indicate wave end
 	GAME_END, # null: indicate game end
 	SPAWN_ENEMY, # Dictionary[String, Varient]: "value":int - number of enemies to spawn, "type":GlobalEnums.EnemyType - type of enemy to spawn, can also be random
+												# Can also include "value2", "type2", "value3", "type3" if multiple types are wanted
 	NEW_CHAR, # null: allow the player to select a new character out of 3 options
 	CHAR_UPGRADE, # int: allow player to upgrade their current character(s) out of 3 options, int as the number of upgrade selections
 	START_TIMELINE # TimelineManager.Timeline: starts a Dialogic cutscene defined in TimelineManager, takes priority over all else

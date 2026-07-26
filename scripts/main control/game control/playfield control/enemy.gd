@@ -21,6 +21,7 @@ enum MovementActions { # what to do for different kinds of tile occupation
 @export var audienceOnHoard:int = -5
 
 @onready var sprite:Sprite2D = %Sprite2D
+@onready var moveIcon:Sprite2D = %MoveIcon
 @onready var elementQueue:ElementQueue = %ElementQueue
 @onready var healthBar:HealthBar = %HealthBar
 
@@ -43,6 +44,7 @@ func _ready() -> void:
 	stepCount = moveSteps
 	
 	healthBar.init_health_bar(maxHealth)
+	update_moveIcon()
 
 func init_enemy(id:int, loc:Vector2i) -> void:
 	identifer = id
@@ -60,6 +62,7 @@ func take_damage(damage:int) -> void:
 func add_steps(steps:int) -> void:
 	if not slowed:
 		stepCount += steps
+	update_moveIcon()
 
 func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation]) -> void:
 	if exitingTree:
@@ -82,6 +85,8 @@ func perform_step(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupatio
 					continue
 				if action == MovementActions.STOP:
 					break
+	
+	update_moveIcon()
 
 func move(moveVector:Vector2i, playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Occupation], isJump = false) -> bool:
 	if exitingTree:
@@ -146,6 +151,14 @@ func animate_death() -> void:
 	await tween.finished
 	queue_free()
 
+func update_moveIcon() -> void:
+	if stepCount == 1:
+		moveIcon.show()
+	else:
+		moveIcon.hide()
+	await get_tree().process_frame
+
+# signal
 func _on_end_turn() -> void:
 	elementQueue._on_end_turn()
 

@@ -15,6 +15,11 @@ enum Timelines {
 	
 	# rehearsal 2
 	REHEARSAL_2_A,
+	REHEARSAL_2_B,
+	REHEARSAL_2_C,
+	REHEARSAL_2_D,
+	REHEARSAL_2_E,
+	REHEARSAL_2_F,
 	
 	# rehearsal 3
 	REHEARSAL_3_A,

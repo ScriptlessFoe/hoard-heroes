@@ -1,0 +1,10 @@
+[style name="dialogic-style-left"]
+penguin: Oh yeah!
+shrimp: Ahh, that's a nice breeze...
+[style name="dialogic-style-right"]
+salt: Wow! You're doing really well! (I can't actually tell how you're doing)
+salt: Looks like there's a new enemy coming up.
+salt: They seem tough... can you handle them?
+salt: Some reactions, like Ice, will leave an effect on the tile.
+salt: Ice's tile effect leaves a blockade that gets in the way to enemies.
+salt: Try to use Ice to block the enemy's path!

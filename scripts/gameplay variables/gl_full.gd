@@ -5,6 +5,7 @@ class_name GameLayout_Full
 	#WAVE_END, # null: indicate wave end
 	#GAME_END, # null: indicate game end
 	#SPAWN_ENEMY, # Dictionary[String, Varient]: "value":int - number of enemies to spawn, "type":GlobalEnums.EnemyType - type of enemy to spawn, can also be random
+												# Can also include "value2", "type2", "value3", "type3" if multiple types are wanted
 	#NEW_CHAR, # null: allow the player to select a new character out of 3 options
 	#CHAR_UPGRADE, # int: allow player to upgrade their current character(s) out of 3 options, int as the number of upgrade selections
 	#START_TIMELINE # TimelineManager.Timeline: starts a Dialogic cutscene defined in TimelineManager, takes priority over all else
@@ -21,9 +22,9 @@ func _init() -> void:
 		[ # wave 1 - 2 character, 2 upgrades, slow start
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:2}, # turn 0 (this occurs before player's first turn)
 			{}, # turn 1
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 2
 			{}, # turn 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.FAST}}, # turn 4
 			{}, # turn 5
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
 			{}, # turn 7
@@ -146,7 +147,7 @@ func _init() -> void:
 			{}, # turn 7
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
 			{}, # turn 9
-			{GameEventMarkers.WAVE_END:null}, # turn 10
+			{GameEventMarkers.GAME_END:null}, # turn 10
 		],
 	]
 	

@@ -14,7 +14,6 @@ func _init(src:GlobalEnums.ElementSource) -> void:
 
 # returns false if stays on stack, return true if pops
 func on_creation(_arg:Variant = null) -> bool:
-	
 	return popOnCreation
 
 # returns false if stays on stack, return true if pops

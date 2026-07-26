@@ -94,10 +94,10 @@ func trigger_tile_effect(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Oc
 		Effect.MUD:
 			tags = {
 					"location" : location,
-					"value" : 1,
-					"element" : "mud"
+					"value" : 3,
+					"frozen" : false
 				}
-			GlobalSignalBus.playfieldActionRequest.emit(GlobalEnums.Target.ENEMY, GlobalEnums.Type.ELEMENT, tags)
+			GlobalSignalBus.playfieldActionRequest.emit(GlobalEnums.Target.ENEMY, GlobalEnums.Type.SLOW, tags)
 		Effect.ICE:
 			if playfieldOccupation[location] == GlobalEnums.Occupation.ENEMY:
 				tags = {

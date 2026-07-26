@@ -48,12 +48,10 @@ func _on_rehearsal1Button_pressed() -> void:
 	gameSelectionSignal.emit(GameLayout_Rehearsal1.new())
 
 func _on_rehearsal2Button_pressed() -> void:
-	# gameSelectionSignal.emit(GameLayout_Rehearsal2.new())
-	print("rehearsal2")
+	gameSelectionSignal.emit(GameLayout_Rehearsal2.new())
 
 func _on_rehearsal3Button_pressed() -> void:
-	# gameSelectionSignal.emit(GameLayout_Rehearsal3.new())
-	print("rehearsal3")
+	gameSelectionSignal.emit(GameLayout_Rehearsal3.new())
 
 func _on_showtimeButton_pressed() -> void:
 	gameSelectionSignal.emit(GameLayout_Full.new())

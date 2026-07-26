@@ -14,13 +14,25 @@ func _init(src:GlobalEnums.ElementSource) -> void:
 
 # returns false if stays on stack, return true if pops
 func on_creation(_arg:Variant = null) -> bool:
-	
+	if source == GlobalEnums.ElementSource.ENEMY:
+		var tags:Dictionary[String, Variant] = {
+			"value" : 1,
+			"element" : "charged",
+			"area" : [ 
+				Vector2i(1,0), 
+				Vector2i(1,1), 
+				Vector2i(1,-1), 
+				Vector2i(2,0), 
+			],
+			"delayed" : null
+		}
+		_element_action_signal(GlobalEnums.Target.AREA, GlobalEnums.Type.ELEMENT, tags)
 	return popOnCreation
 
 # returns false if stays on stack, return true if pops
 func on_pop(_arg:Variant = null) -> bool:
 	var count:int = _arg
-	_element_action_signal(GlobalEnums.Target.PARENT, GlobalEnums.Type.DAMAGE, {"value": (count)*2})
+	_element_action_signal(GlobalEnums.Target.ENEMY, GlobalEnums.Type.DAMAGE, {"value": (count)*2})
 	return popOnPop
 
 # returns false if stays on stack, return true if pops

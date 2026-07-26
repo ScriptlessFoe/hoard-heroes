@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bhdp5bcr388hu" path="res://textures/enemy sprites/normal_red.png" id="2_movdi"]
 [ext_resource type="PackedScene" uid="uid://d10od02kpqxgr" path="res://scenes/objects/element_queue.tscn" id="3_5ejtg"]
 [ext_resource type="PackedScene" uid="uid://bkvi8wtm3nx1" path="res://scenes/ui objects/health_bar.tscn" id="4_hagn8"]
+[ext_resource type="Texture2D" uid="uid://cpjud7ms01d7d" path="res://textures/move.png" id="5_5ejtg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
 size = Vector2(82, 92)
@@ -17,7 +18,7 @@ moveSteps = 2
 movementPattern = Dictionary[Vector2i, int]({
 Vector2i(-1, 0): 1
 })
-maxHealth = 35
+maxHealth = 40
 
 [node name="ElementQueue" parent="." unique_id=394779179 instance=ExtResource("3_5ejtg")]
 unique_name_in_owner = true
@@ -27,6 +28,12 @@ reactionsPerAudience = 2
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1014168866]
 unique_name_in_owner = true
 texture = ExtResource("2_movdi")
+
+[node name="MoveIcon" type="Sprite2D" parent="." unique_id=666705810]
+unique_name_in_owner = true
+position = Vector2(0, 28)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_5ejtg")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=425126160]
 

@@ -25,7 +25,11 @@ func spawn_enemies(spawnLocations:Array[Vector2i], spawnAmount:int, enemyType:Gl
 	for _i in range(spawnAmount):
 		var randomIndex:int = randi() % spawnLocations.size()
 		var randomLocation:Vector2i = spawnLocations.pop_at(randomIndex)
-		var newEnemy:EnemyNode = enemyScenes[enemyType].instantiate()
+		var newEnemy:EnemyNode
+		if enemyType == GlobalEnums.EnemyType.RANDOM:
+			newEnemy = enemyScenes[randi()%3].instantiate()
+		else:
+			newEnemy = enemyScenes[enemyType].instantiate()
 		add_child(newEnemy)
 		newEnemyLocations.append(randomLocation)
 		

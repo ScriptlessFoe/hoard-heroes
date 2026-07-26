@@ -46,8 +46,6 @@ func init_playfield(gridRows:int, gridCols:int) -> Array[Vector2i]:
 # general functions
 func spawn_new_enemies(numEnemies:int, enemyType:GlobalEnums.EnemyType) -> void:
 	var spawnLocations:Array[Vector2i] = gridGenerator.pick_spawn_locations(playfieldOccupation)
-	if enemyType == GlobalEnums.EnemyType.RANDOM:
-		enemyType = randi()%3 as GlobalEnums.EnemyType
 	if spawnLocations.size() < numEnemies: 
 		print("not enough space for enemies to spawn")
 		add_enemy_queue(enemyType, numEnemies-spawnLocations.size())

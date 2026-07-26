@@ -45,6 +45,13 @@ directories/dtl_directory={
 "rehearsal_1_c": "res://resouces/timelines/rehearsal_1_c.dtl",
 "rehearsal_1_d": "res://resouces/timelines/rehearsal_1_d.dtl",
 "rehearsal_1_e": "res://resouces/timelines/rehearsal_1_e.dtl",
+"rehearsal_2_a": "res://resouces/timelines/rehearsal_2_a.dtl",
+"rehearsal_2_b": "res://resouces/timelines/rehearsal_2_b.dtl",
+"rehearsal_2_c": "res://resouces/timelines/rehearsal_2_c.dtl",
+"rehearsal_2_d": "res://resouces/timelines/rehearsal_2_d.dtl",
+"rehearsal_2_e": "res://resouces/timelines/rehearsal_2_e.dtl",
+"rehearsal_2_f": "res://resouces/timelines/rehearsal_2_f.dtl",
+"rehearsal_3_a": "res://resouces/timelines/rehearsal_3_a.dtl",
 "test_timeline": "res://resouces/timelines/test_timeline.dtl"
 }
 layout/style_directory={
