@@ -94,7 +94,7 @@ func trigger_tile_effect(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.Oc
 		Effect.MUD:
 			tags = {
 					"location" : location,
-					"value" : 3,
+					"value" : 2,
 					"frozen" : false
 				}
 			GlobalSignalBus.playfieldActionRequest.emit(GlobalEnums.Target.ENEMY, GlobalEnums.Type.SLOW, tags)
@@ -133,8 +133,7 @@ func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dic
 			else:
 				print("missing value or type tag: ", tags)
 
-func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	pass
+#func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	#if event is InputEventMouseButton:
 		#if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			#elementQueue.push_element("fire")

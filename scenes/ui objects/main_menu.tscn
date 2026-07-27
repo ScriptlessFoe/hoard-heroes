@@ -60,13 +60,13 @@ text = "Start Game"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "Gallery"
+text = "Gallery (WIP)"
 
 [node name="CreditsBut" type="Button" parent="Home/VBoxContainer2" unique_id=1510694428]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "Credits"
+text = "Credits (WIP)"
 
 [node name="HSeparator2" type="HSeparator" parent="Home/VBoxContainer2" unique_id=1157543694]
 layout_mode = 2

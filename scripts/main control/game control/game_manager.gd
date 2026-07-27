@@ -7,18 +7,21 @@ class_name GameManager
 @onready var gameUI:GameUI = %"Game UI"
 
 var endTurnSignal:Signal = GlobalSignalBus.endTurnSignal
-var endGameSingal:Signal = GlobalSignalBus.endGameSignal
+var endGameSignal:Signal = GlobalSignalBus.endGameSignal
+var closeGameSignal:Signal = GlobalSignalBus.closeGame
 var gameLayout:GameLayout
 
 var waveNumber:int
 var turnNumber:int
+var gameEndTriggered:bool = false
 
 func _ready() -> void:
 	waveNumber = 0
 	turnNumber = 0
 	
 	endTurnSignal.connect(_on_end_turn)
-	endGameSingal.connect(_on_end_game)
+	endGameSignal.connect(_on_end_game)
+	closeGameSignal.connect(_close_game)
 
 func init_game(gameLay:GameLayout) -> void:
 	gameLayout = gameLay
@@ -35,9 +38,11 @@ func init_game(gameLay:GameLayout) -> void:
 func start_next_turn() -> void:
 	# do audience effect
 	if turnNumber != 0 and waveNumber != 0:
+		print("game_manager: awaiting audience effect")
 		await audienceManager._on_start_turn()
 		await playfieldManager.enemyGenerator.check_enemy_deaths()
 		await playfieldManager.update_enemy_visual_positions()
+		playfieldManager.check_remaining_enemies()
 		gameUI.set_process_unhandled_input(false)
 	
 	print("wave: ", waveNumber, ", turn: ", turnNumber)
@@ -45,10 +50,12 @@ func start_next_turn() -> void:
 	
 	if turnInfo.has(GameLayout.GameEventMarkers.NEW_CHAR):
 		# new characters have priority over timeline start to allow cutscenes directly after adding characters
+		print("game_manager: awaiting new character")
 		await playerManager.select_balcony_character(gameLayout.totalCharacterOptions)
 		await get_tree().process_frame
 	
 	if turnInfo.has(GameLayout.GameEventMarkers.START_TIMELINE):
+		print("game_manager: awaiting timeline")
 		var timeline:TimelineManager.Timelines = turnInfo[GameLayout.GameEventMarkers.START_TIMELINE]
 		await TimelineManager.start_timeline(timeline)
 	
@@ -57,16 +64,19 @@ func start_next_turn() -> void:
 		playfieldManager.check_remaining_enemies()
 	
 	if turnInfo.has(GameLayout.GameEventMarkers.WAVE_END):
+		print("game_manager: awaiting end wave")
 		await _on_end_wave()
 		return
 	
 	if turnInfo.has(GameLayout.GameEventMarkers.CHAR_UPGRADE):
+		print("game_manager: awaiting character upgrade")
 		var num:int = turnInfo[GameLayout.GameEventMarkers.CHAR_UPGRADE]
 		for _i in range(num):
 			await playerManager.select_character_upgrade(waveNumber)
 			await get_tree().process_frame
 	
 	if turnInfo.has(GameLayout.GameEventMarkers.SPAWN_ENEMY):
+		print("game_manager: awaiting spawn enemy")
 		var info:Dictionary = turnInfo[GameLayout.GameEventMarkers.SPAWN_ENEMY]
 		if info.has("value") and info.has("type"):
 			await playfieldManager.spawn_new_enemies(info["value"], info["type"])
@@ -82,7 +92,7 @@ func start_next_turn() -> void:
 		return
 	
 	playerManager._on_start_turn()
-	gameUI._on_start_turn()
+	await gameUI._on_start_turn()
 
 
 # signal funcs
@@ -103,8 +113,14 @@ func _on_end_wave() -> void:
 	start_next_turn()
 
 func _on_end_game(isWin:bool) -> void:
+	if gameEndTriggered:
+		return
+	gameEndTriggered = true
 	if isWin and gameLayout.endingCutscene != TimelineManager.Timelines.NULL:
 		await TimelineManager.start_timeline(gameLayout.endingCutscene)
 	await gameUI.game_over_prompt(isWin)
+	_close_game()
+
+func _close_game() -> void:
 	GlobalSignalBus.quitToMainMenu.emit()
 	queue_free()

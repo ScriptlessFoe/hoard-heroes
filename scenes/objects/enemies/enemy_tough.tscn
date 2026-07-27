@@ -20,12 +20,13 @@ moveSteps = 2
 movementPattern = Dictionary[Vector2i, int]({
 Vector2i(-1, 0): 1
 })
-maxHealth = 40
+maxHealth = 60
+audienceOnDeath = 1
 
 [node name="ElementQueue" parent="." unique_id=394779179 instance=ExtResource("3_5ejtg")]
 unique_name_in_owner = true
 position = Vector2(0, -50)
-reactionsPerAudience = 2
+reactionsPerAudience = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1014168866]
 unique_name_in_owner = true

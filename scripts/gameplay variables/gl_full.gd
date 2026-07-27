@@ -22,9 +22,9 @@ func _init() -> void:
 		[ # wave 1 - 2 character, 2 upgrades, slow start
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:2}, # turn 0 (this occurs before player's first turn)
 			{}, # turn 1
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 2
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
 			{}, # turn 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.FAST}}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
 			{}, # turn 5
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
 			{}, # turn 7
@@ -33,120 +33,120 @@ func _init() -> void:
 			{GameEventMarkers.WAVE_END:null}, # turn 10
 		],
 		[ # wave 2 - 1 upgrade
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
 			{}, # turn 1
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
 			{}, # turn 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.FAST}}, # turn 4
 			{}, # turn 5
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.FAST}}, # turn 6
 			{}, # turn 7
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
 			{}, # turn 9
 			{GameEventMarkers.WAVE_END:null}, # turn 10
 		],
-		[ # wave 3 - 1 upgrade
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
+		[ # wave 3 - 2 upgrade, 3rd character
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.TOUGH}, GameEventMarkers.CHAR_UPGRADE:2, GameEventMarkers.NEW_CHAR:null}, # turn 0 (this occurs before player's first turn)
 			{}, # turn 1
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
-			{}, # turn 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
-			{}, # turn 5
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 3
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL, "value2":1, "type2":GlobalEnums.EnemyType.FAST}}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 5
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
-			{}, # turn 7
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL, "value2":1, "type2":GlobalEnums.EnemyType.FAST}}, # turn 7
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 9
+			{GameEventMarkers.WAVE_END:null}, # turn 10
+		],
+		[ # wave 4 - 1 upgrade, full spellbook
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 1
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 2
+			{}, # turn 3
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
+			{}, # turn 5
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
+			{}, # turn 7
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
 			{}, # turn 9
 			{GameEventMarkers.WAVE_END:null}, # turn 10
 		],
-		[ # wave 4 - 1 upgrade
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
-			{}, # turn 1
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
-			{}, # turn 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
-			{}, # turn 5
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
-			{}, # turn 7
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
-			{}, # turn 9
-			{GameEventMarkers.WAVE_END:null}, # turn 10
-		],
-		[ # wave 5 - 1 upgrade
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:1, GameEventMarkers.NEW_CHAR:null}, # turn 0 (this occurs before player's first turn)
-			{}, # turn 1
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
-			{}, # turn 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
-			{}, # turn 5
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
-			{}, # turn 7
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
-			{}, # turn 9
+		[ # wave 5 - 2 upgrades
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.RANDOM}, GameEventMarkers.CHAR_UPGRADE:2}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.RANDOM}}, # turn 1
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.RANDOM}}, # turn 2
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.RANDOM}}, # turn 3
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.RANDOM}}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.RANDOM}}, # turn 5
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.RANDOM}}, # turn 6
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.RANDOM}}, # turn 7
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.RANDOM}}, # turn 8
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.RANDOM}}, # turn 9
 			{GameEventMarkers.WAVE_END:null}, # turn 10
 		],
 		[ # wave 6 - 1 upgrade
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
-			{}, # turn 1
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
+			{GameEventMarkers.SPAWN_ENEMY:{"value":3, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 1
+			{GameEventMarkers.SPAWN_ENEMY:{"value":3, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
 			{}, # turn 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
-			{}, # turn 5
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
-			{}, # turn 7
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
+			{GameEventMarkers.SPAWN_ENEMY:{"value":3, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.FAST}}, # turn 5
+			{GameEventMarkers.SPAWN_ENEMY:{"value":3, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.FAST}}, # turn 7
+			{GameEventMarkers.SPAWN_ENEMY:{"value":3, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
 			{}, # turn 9
 			{GameEventMarkers.WAVE_END:null}, # turn 10
 		],
-		[ # wave 7 - 1 upgrade
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
-			{}, # turn 1
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
-			{}, # turn 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
-			{}, # turn 5
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
-			{}, # turn 7
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
-			{}, # turn 9
+		[ # wave 7 - 2 upgrade
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}, GameEventMarkers.CHAR_UPGRADE:2}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH, "value2":1, "type2":GlobalEnums.EnemyType.FAST}}, # turn 1
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 2
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH, "value2":1, "type2":GlobalEnums.EnemyType.FAST}}, # turn 3
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH, "value2":1, "type2":GlobalEnums.EnemyType.FAST}}, # turn 5
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 6
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH, "value2":1, "type2":GlobalEnums.EnemyType.FAST}}, # turn 7
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 8
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH, "value2":1, "type2":GlobalEnums.EnemyType.FAST}}, # turn 9
 			{GameEventMarkers.WAVE_END:null}, # turn 10
 		],
 		[ # wave 8 - 1 upgrade
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":5, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
 			{}, # turn 1
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
+			{GameEventMarkers.SPAWN_ENEMY:{"value":5, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
 			{}, # turn 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":5, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
 			{}, # turn 5
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
+			{GameEventMarkers.SPAWN_ENEMY:{"value":5, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
 			{}, # turn 7
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
+			{GameEventMarkers.SPAWN_ENEMY:{"value":5, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
 			{}, # turn 9
 			{GameEventMarkers.WAVE_END:null}, # turn 10
 		],
 		[ # wave 9 - 1 upgrade
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
-			{}, # turn 1
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
-			{}, # turn 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
-			{}, # turn 5
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
-			{}, # turn 7
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
-			{}, # turn 9
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.FAST}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 1
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.FAST}}, # turn 2
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 3
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.FAST}}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 5
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.FAST}}, # turn 6
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 7
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.FAST}}, # turn 8
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 9
 			{GameEventMarkers.WAVE_END:null}, # turn 10
 		],
 		[ # wave 10 - 1 upgrade
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
-			{}, # turn 1
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
-			{}, # turn 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
-			{}, # turn 5
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
-			{}, # turn 7
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 8
-			{}, # turn 9
+			{GameEventMarkers.SPAWN_ENEMY:{"value":3, "type":GlobalEnums.EnemyType.TOUGH}, GameEventMarkers.CHAR_UPGRADE:1}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.FAST}}, # turn 1
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.FAST, "value2":1, "type2":GlobalEnums.EnemyType.TOUGH}}, # turn 2
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.FAST}}, # turn 3
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.FAST, "value2":1, "type2":GlobalEnums.EnemyType.TOUGH}}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.TOUGH, "value2":3, "type2":GlobalEnums.EnemyType.NORMAL}}, # turn 5
+			{}, # turn 6
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.TOUGH, "value2":3, "type2":GlobalEnums.EnemyType.NORMAL}}, # turn 7
+			{}, # turn 8
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.TOUGH, "value2":3, "type2":GlobalEnums.EnemyType.NORMAL}}, # turn 9
 			{GameEventMarkers.GAME_END:null}, # turn 10
 		],
 	]
@@ -171,9 +171,9 @@ func _init() -> void:
 	]
 	
 	# define a cutscene to be played before starting character selection
-	startingCutscene = TimelineManager.Timelines.NULL
+	startingCutscene = TimelineManager.Timelines.SHOWTIME_A
 	# define a cutscene to be played after game winning state
-	endingCutscene = TimelineManager.Timelines.NULL
+	endingCutscene = TimelineManager.Timelines.SHOWTIME_B
 	
 	# set the size of the playfield (max is 5 rows and 9 columns)
 	playfieldRows = 5

@@ -181,7 +181,6 @@ func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dic
 			else:
 				print("missing value tag: ", tags)
 		GlobalEnums.Type.MOVE:
-			print("got move action: ", tags)
 			if tags.has("value") and tags.has("occupation"):
 				move(tags["value"], tags["occupation"])
 			else:
@@ -205,8 +204,7 @@ func _on_action_event(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dic
 			else:
 				print("missing value or type tag: ", tags)
 
-func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	pass
+#func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	#if event is InputEventMouseButton:
 		#if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			#elementQueue.push_element("fire")

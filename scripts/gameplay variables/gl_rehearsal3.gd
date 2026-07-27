@@ -20,38 +20,43 @@ func _init() -> void:
 			{GameEventMarkers.WAVE_END:null} # this flag instantly ends the wave and moves onto turn 0 of the next wave
 		],
 		[ # wave 1
-			{GameEventMarkers.SPAWN_ENEMY:{"value":3, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.START_TIMELINE:TimelineManager.Timelines.REHEARSAL_2_B}, # turn 0 (this occurs before player's first turn)
-			{}, # turn 1
-			{}, # turn 2
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.START_TIMELINE:TimelineManager.Timelines.REHEARSAL_3_B}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 1
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
 			{}, # turn 3
-			{}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.FAST}}, # turn 4
 			{}, # turn 5
 			{}, # turn 6
 			{}, # turn 7
 			{}, # turn 8
-			{GameEventMarkers.WAVE_END:null, GameEventMarkers.START_TIMELINE:TimelineManager.Timelines.REHEARSAL_2_C}, # turn 9
+			{}, # turn 9
+			{GameEventMarkers.WAVE_END:null, GameEventMarkers.START_TIMELINE:TimelineManager.Timelines.REHEARSAL_3_C}, # turn 10
 		],
 		[ # wave 2
-			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.TOUGH, "value2":1, "type2":GlobalEnums.EnemyType.NORMAL}}, # turn 0 (this occurs before player's first turn)
-			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 1
-			{}, # turn 2
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}, GameEventMarkers.CHAR_UPGRADE:2}, # turn 0 (this occurs before player's first turn)
+			{}, # turn 1
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 2
 			{}, # turn 3
-			{}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.FAST}}, # turn 4
 			{}, # turn 5
-			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.FAST}}, # turn 6
-			{GameEventMarkers.WAVE_END:null, GameEventMarkers.START_TIMELINE:TimelineManager.Timelines.REHEARSAL_2_D}, # turn 7
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 6
+			{}, # turn 7
+			{}, # turn 8
+			{}, # turn 9
+			{GameEventMarkers.WAVE_END:null, GameEventMarkers.START_TIMELINE:TimelineManager.Timelines.REHEARSAL_3_D}, # turn 10
 		],
 		[ # wave 3
-			{GameEventMarkers.NEW_CHAR:null, GameEventMarkers.START_TIMELINE:TimelineManager.Timelines.REHEARSAL_2_E}, # turn 0 (this occurs before player's first turn)
-			{}, # turn 1
-			{}, # turn 2
+			{GameEventMarkers.SPAWN_ENEMY:{"value":3, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.NEW_CHAR:null, GameEventMarkers.START_TIMELINE:TimelineManager.Timelines.REHEARSAL_3_E, GameEventMarkers.CHAR_UPGRADE:2}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 1
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 2
 			{}, # turn 3
-			{}, # turn 4
-			{}, # turn 5
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.NORMAL}}, # turn 4
+			{GameEventMarkers.SPAWN_ENEMY:{"value":2, "type":GlobalEnums.EnemyType.FAST}}, # turn 5
 			{}, # turn 6
 			{}, # turn 7
 			{}, # turn 8
-			{GameEventMarkers.GAME_END:null}, # turn 9
+			{}, # turn 9
+			{GameEventMarkers.GAME_END:null}, # turn 10
 		],
 	]
 	
@@ -70,7 +75,7 @@ func _init() -> void:
 	# define a cutscene to be played before starting character selection
 	startingCutscene = TimelineManager.Timelines.REHEARSAL_3_A
 	# define a cutscene to be played after game winning state
-	endingCutscene = TimelineManager.Timelines.REHEARSAL_2_F
+	endingCutscene = TimelineManager.Timelines.REHEARSAL_3_F
 	
 	# set the size of the playfield (max is 5 rows and 9 columns)
 	playfieldRows = 5

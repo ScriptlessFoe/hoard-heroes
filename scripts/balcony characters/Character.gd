@@ -59,9 +59,8 @@ func get_possible_spell_upgrades(waveNumber:int) -> Array[Array]:
 		if waveNumber < spell[SPELL_INDEX.WAVE_AVAILABLE]:
 			continue
 		
-		# lower wave spells have a lower chance of being selected - 3 waves of leeway
-		# 10% lower chance per wave after 3 waves
-		var chance:int = 12 - (waveNumber - spell[SPELL_INDEX.WAVE_AVAILABLE])
+		# lower wave spells have a lower chance of being selected
+		var chance:int = 10 - (waveNumber - spell[SPELL_INDEX.WAVE_AVAILABLE])
 		if (randi() % 10) > chance:
 			print("spell discarded")
 			continue

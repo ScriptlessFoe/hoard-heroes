@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://dqu5m71yr81ni" path="res://scenes/ui objects/audience_counter.tscn" id="17_2j6ol"]
 [ext_resource type="PackedScene" uid="uid://gt8b4tdy48yc" path="res://scenes/ui objects/audience_effect_panel.tscn" id="20_2j6ol"]
 [ext_resource type="PackedScene" uid="uid://pkko8ftwnss4" path="res://scenes/ui objects/enemy_queue.tscn" id="20_hqtnj"]
+[ext_resource type="PackedScene" uid="uid://chanmr76vlp7p" path="res://scenes/ui objects/pause_menu.tscn" id="29_uiwhc"]
 
 [node name="Game Manager" type="Node" unique_id=1441922064]
 script = ExtResource("1_0rse5")
@@ -128,6 +129,22 @@ text = "End Turn 1"
 script = ExtResource("14_ry0e6")
 slideInOnReady = true
 
+[node name="Pause button" type="Button" parent="Game UI" unique_id=303850939]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 104.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 20
+text = "Pause"
+script = ExtResource("14_ry0e6")
+slideInOnReady = true
+
 [node name="Enemy Turn Panel" parent="Game UI" unique_id=1864917665 instance=ExtResource("15_pc0jn")]
 unique_name_in_owner = true
 visible = false
@@ -161,4 +178,10 @@ visible = false
 z_index = 5
 layout_mode = 1
 
+[node name="Pause Menu" parent="Game UI" unique_id=2040328629 instance=ExtResource("29_uiwhc")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="Game UI/End turn button" to="Game UI" method="_on_end_turn_button_pressed"]
+[connection signal="pressed" from="Game UI/Pause button" to="Game UI" method="_on_pause_button_pressed"]

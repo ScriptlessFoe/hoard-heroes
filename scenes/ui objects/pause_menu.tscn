@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://chanmr76vlp7p"]
+
+[ext_resource type="Script" uid="uid://bwys3em8545pd" path="res://scripts/main control/ui control/pause_menu.gd" id="1_a2135"]
+[ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="2_sp0pr"]
+
+[node name="Pause Menu" type="Control" unique_id=2040328629]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a2135")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=256709747]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.05882353)
+
+[node name="Pause Panel" type="PanelContainer" parent="." unique_id=2045232678]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = -160.0
+offset_right = 189.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_sp0pr")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause Panel" unique_id=224789019]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Pause Panel/VBoxContainer" unique_id=1944719688]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Game Paused"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Pause Panel/VBoxContainer" unique_id=730731224]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Resume Game"
+
+[node name="Exit Game" type="Button" parent="Pause Panel/VBoxContainer" unique_id=466846262]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Exit Game"
+
+[node name="Confirm Panel" type="PanelContainer" parent="." unique_id=602558963]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -58.0
+offset_right = 290.0
+offset_bottom = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_sp0pr")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Confirm Panel" unique_id=747674725]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Confirm Panel/VBoxContainer" unique_id=1339674025]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Are you sure you want to exit?"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Confirm Panel/VBoxContainer" unique_id=1748737966]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Progress will NOT be saved"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Confirm Panel/VBoxContainer" unique_id=632253183]
+layout_mode = 2
+alignment = 1
+
+[node name="Yes" type="Button" parent="Confirm Panel/VBoxContainer/HBoxContainer" unique_id=1396048446]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Yes"
+
+[node name="No" type="Button" parent="Confirm Panel/VBoxContainer/HBoxContainer" unique_id=895557017]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "No"

@@ -46,12 +46,16 @@ func _on_gameSelectBackButton_pressed() -> void:
 
 func _on_rehearsal1Button_pressed() -> void:
 	gameSelectionSignal.emit(GameLayout_Rehearsal1.new())
+	queue_free()
 
 func _on_rehearsal2Button_pressed() -> void:
 	gameSelectionSignal.emit(GameLayout_Rehearsal2.new())
+	queue_free()
 
 func _on_rehearsal3Button_pressed() -> void:
 	gameSelectionSignal.emit(GameLayout_Rehearsal3.new())
+	queue_free()
 
 func _on_showtimeButton_pressed() -> void:
 	gameSelectionSignal.emit(GameLayout_Full.new())
+	queue_free()

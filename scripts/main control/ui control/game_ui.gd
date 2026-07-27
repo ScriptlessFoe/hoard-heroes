@@ -18,6 +18,8 @@ signal applierSpawnButtonPressedBubbler(loc:GlobalEnums.BalconyLocation, spellIn
 @onready var enemyVisualQueue:UI_EnemyQueue = %EnemyQueue
 @onready var hoardVisual:UI_HoardVisual = %"Hoard Visual"
 
+@onready var pauseMenu:PauseMenu = %"Pause Menu"
+
 func _ready() -> void:
 	endTurnButton.disabled = true
 	applierSpawnButtons.applierSpawnButtonPressed.connect(_on_applier_spawn_button_pressed)
@@ -46,10 +48,10 @@ func activate_hoard_mangoes() -> void:
 	hoardVisual.activate_mangoes()
 
 func add_enemy_queue_panel(enemyType:GlobalEnums.EnemyType) -> void:
-	enemyVisualQueue.add_panel(enemyType)
+	await enemyVisualQueue.add_panel(enemyType)
 
 func pop_enemy_queue_panel() -> void:
-	enemyVisualQueue.pop_panel()
+	await enemyVisualQueue.pop_panel()
 
 # ui prompts
 func character_selection_prompt(characterSelection:Array[GlobalEnums.BalconyCharacters]) -> GlobalEnums.BalconyCharacters:
@@ -71,6 +73,7 @@ func _on_end_turn(turnNumber:int) -> void:
 	endTurnButton.text = "End Turn " + str(turnNumber+2)
 
 func _on_start_turn() -> void:
+	print("gameUI: awaiting end turn panel close")
 	endTurnButton.disabled = false
 	await endTurnPanel.close_panel()
 	endTurnPanel.unblock_input()
@@ -87,3 +90,6 @@ func _on_end_turn_button_pressed() -> void:
 	endTurnButton.disabled = true
 	GlobalSignalBus.endTurnSignal.emit()
 	endTurnButton.disabled = false
+
+func _on_pause_button_pressed() -> void:
+	pauseMenu._on_pause_button_pressed()

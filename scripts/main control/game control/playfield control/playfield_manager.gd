@@ -50,9 +50,10 @@ func spawn_new_enemies(numEnemies:int, enemyType:GlobalEnums.EnemyType) -> void:
 	var spawnLocations:Array[Vector2i] = gridGenerator.pick_spawn_locations(playfieldOccupation)
 	if spawnLocations.size() < numEnemies: 
 		print("not enough space for enemies to spawn")
-		add_enemy_queue(enemyType, numEnemies-spawnLocations.size())
+		await add_enemy_queue(enemyType, numEnemies-spawnLocations.size())
 		numEnemies = spawnLocations.size()
-		return
+		if numEnemies == 0:
+			return
 	var newEnemyLocations:Array[Vector2i] = enemyGenerator.spawn_enemies(spawnLocations, numEnemies, enemyType)
 	for enemyLoc:Vector2i in newEnemyLocations:
 		playfieldOccupation[enemyLoc] = GlobalEnums.Occupation.ENEMY
@@ -108,6 +109,10 @@ func check_end_zone() -> void:
 			enemy.isInEndZone = true
 
 func check_remaining_enemies() -> void:
+	if not layoutOver:
+		return
+	if is_queued_for_deletion():
+		return
 	if enemyGenerator.enemyCount == 0:
 		GlobalSignalBus.endGameSignal.emit(true)
 
@@ -166,15 +171,19 @@ func perform_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, 
 func add_enemy_queue(enemyType:GlobalEnums.EnemyType, count:int) -> void:
 	for _i in range(count):
 		enemySpawnQueue.append(enemyType)
-		gameUI.add_enemy_queue_panel(enemyType)
+		await gameUI.add_enemy_queue_panel(enemyType)
 
 func resolve_spawn_queue() -> void:
 	var spawnLocations:Array[Vector2i] = gridGenerator.pick_spawn_locations(playfieldOccupation)
+	print("resolve_spawn_queue: size:", str(spawnLocations.size()))
 	for _i in range(spawnLocations.size()):
+		print("resolve_spawn_queue: i:", str(_i))
 		if enemySpawnQueue.size() == 0:
 			break
-		spawn_new_enemies(1, enemySpawnQueue.pop_front())
-		gameUI.pop_enemy_queue_panel()
+		print("resolve_spawn_queue: awaiting spawn")
+		await spawn_new_enemies(1, enemySpawnQueue.pop_front())
+		print("resolve_spawn_queue: awaiting pop enemy queue panel")
+		await gameUI.pop_enemy_queue_panel()
 
 func check_hoard_change() -> void:
 	if hoardChange:
@@ -183,27 +192,31 @@ func check_hoard_change() -> void:
 
 # signal functions
 func _on_end_turn() -> void:
+	print("playfield_manger: awaiting resolve enemies")
 	await enemyGenerator.resolve_enemies()
 	gridGenerator.resolve_playfield(playfieldOccupation)
 	
 	resolve_playfield_action_queue()
+	print("playfield_manger: awaiting check enemy deaths")
 	await enemyGenerator.check_enemy_deaths()
 	
+	print("playfield_manger: awaiting update enemy visual positions")
 	await update_enemy_visual_positions()
 	
 	enemyGenerator.move_enemies(playfieldOccupation)
 	check_hoard_change()
 	
 	check_end_zone()
-	if layoutOver and not is_queued_for_deletion():
-		check_remaining_enemies()
+	check_remaining_enemies()
 	
-	resolve_spawn_queue()
+	print("playfield_manger: awaiting resolve spawn queue")
+	await resolve_spawn_queue()
 	
+	print("playfield_manger: awaiting upate enemy visual positions 2")
 	await update_enemy_visual_positions()
 
 func _on_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
-	print("action event: target: ", target, " type: ", type, " tags: ", tags)
+	#print("action event: target: ", target, " type: ", type, " tags: ", tags)
 	if tags.has("delayed"): 
 		playfieldActionQueue.append([target, type, tags])
 	else:

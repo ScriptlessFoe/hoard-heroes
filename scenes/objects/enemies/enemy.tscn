@@ -15,8 +15,8 @@ z_index = 12
 script = ExtResource("1_a2ke2")
 spriteTexture = ExtResource("2_pgtg3")
 damageNumberScene = ExtResource("3_s6hlq")
-maxHealth = 20
-audienceOnDeath = 2
+maxHealth = 30
+audienceOnDeath = 1
 
 [node name="ElementQueue" parent="." unique_id=394779179 instance=ExtResource("3_dkrru")]
 unique_name_in_owner = true

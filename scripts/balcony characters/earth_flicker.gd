@@ -23,8 +23,49 @@ func _init() -> void:
 		"Track" : [ 
 			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
 			0,
-			[Vector2i(0,0), Vector2i(1, 0), Vector2i(2,0)],
+			[Vector2i(0,0), Vector2i(1,0), Vector2i(-1,0)],
 			1
+		],
+		"Mound" : [
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			3,
+			[Vector2i(0,0), Vector2i(1,0), Vector2i(-1,0), Vector2i(2,0), Vector2i(-2,0), 
+			Vector2i(1,-1), Vector2i(0,-1), Vector2i(-1,-1)],
+			1
+		],
+		"Dirt Fling" : [ 
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			3,
+			[Vector2i(0,0), Vector2i(1,0), Vector2i(-1,0), Vector2i(1,-1)],
+			2
+		],
+		"Mudslide" : [ 
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			5,
+			[Vector2i(0,0), Vector2i(1,0), Vector2i(-1,-1), Vector2i(-2,-1)],
+			3
+		],
+		"Quicksand" : [ 
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			5,
+			[Vector2i(0,0), Vector2i(1,0), Vector2i(-1,0), Vector2i(1,-1), Vector2i(0,-1), Vector2i(-1,-1)],
+			2
+		],
+		"Terraform" : [ 
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			7,
+			[Vector2i(-2,-1), Vector2i(2,-1),
+			Vector2i(-2,0), Vector2i(-1,0), Vector2i(0,0), Vector2i(1,0), Vector2i(2,0),
+			Vector2i(-2,1), Vector2i(2,1),],
+			2
+		],
+		"Earthquake" : [ 
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			9,
+			[Vector2i(-2,-1), Vector2i(-1,-1), Vector2i(0,-1), Vector2i(1,-1), Vector2i(2,-1),
+			Vector2i(-2,0), Vector2i(-1,0), Vector2i(0,0), Vector2i(1,0), Vector2i(2,0),
+			Vector2i(-2,1), Vector2i(-1,1), Vector2i(0,1), Vector2i(1,1), Vector2i(2,1),],
+			2
 		],
 	}
 	

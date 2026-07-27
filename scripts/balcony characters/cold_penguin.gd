@@ -26,6 +26,42 @@ func _init() -> void:
 			[Vector2i(0,0), Vector2i(1,0), Vector2i(0,1), Vector2i(1,1)],
 			1
 		],
+		"Snowfall" : [
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			3,
+			[Vector2i(1,0), Vector2i(0,1), Vector2i(1,1), Vector2i(-1,0), Vector2i(0,-1), Vector2i(-1,-1), Vector2i(1,-1), Vector2i(-1,1)],
+			1
+		],
+		"Icicle" :[
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			3,
+			[Vector2i(0,0), Vector2i(0,1)],
+			4
+		],
+		"Freezer" :[
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			5,
+			[Vector2i(0,0), Vector2i(1,0), Vector2i(0,1), Vector2i(1,1)],
+			3
+		],
+		"Cold Front" :[
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			5,
+			[Vector2i(0,0), Vector2i(1,0), Vector2i(0,1), Vector2i(1,1), Vector2i(-1,0), Vector2i(-1,1),],
+			2
+		],
+		"Ice Cube" :[
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			7,
+			[Vector2i(0,0), Vector2i(1,0), Vector2i(0,1), Vector2i(1,1), Vector2i(-1,0), Vector2i(0,-1), Vector2i(-1,-1), Vector2i(1,-1), Vector2i(-1,1)],
+			2
+		],
+		"Blizzard" : [
+			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
+			9,
+			[Vector2i(0,0), Vector2i(1,0), Vector2i(0,1), Vector2i(1,1), Vector2i(0,-1), Vector2i(1,-1),],
+			5
+		]
 	}
 	
 	init_currentSpellList()

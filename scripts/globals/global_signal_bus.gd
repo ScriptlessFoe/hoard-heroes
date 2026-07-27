@@ -20,4 +20,5 @@ signal recoverHoard
 signal activateBonusMulti(bonusMultiplier:int)
 
 # meta signals
+signal closeGame
 signal quitToMainMenu

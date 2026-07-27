@@ -22,7 +22,6 @@ func on_creation(_arg:Variant = null) -> bool:
 				Vector2i(1,0), 
 				Vector2i(1,1), 
 				Vector2i(1,-1), 
-				Vector2i(2,0), 
 			],
 			"delayed" : null
 		}

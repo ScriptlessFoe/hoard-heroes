@@ -21,6 +21,7 @@ func open_panel() -> void:
 func close_panel() -> void:
 	panel.slide_out()
 	panel.tween.tween_callback(func(): queue_free())
+	await panel.tween.finished
 
 func unblock_input() -> void:
 	set_process_unhandled_input(false)
