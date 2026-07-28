@@ -16,8 +16,9 @@ func _init(src:GlobalEnums.ElementSource) -> void:
 func on_creation(_arg:Variant = null) -> bool:
 	if source == GlobalEnums.ElementSource.ENEMY:
 		var tags:Dictionary[String, Variant] = {
-			"value" : 2,
-			"element" : "lava"
+			"value" : 1,
+			"element" : "lava",
+			"delayed" : null
 		}
 		_element_action_signal(GlobalEnums.Target.TILE, GlobalEnums.Type.ELEMENT, tags)
 	return popOnCreation

@@ -29,8 +29,11 @@ func set_buttons(characterSelection:Array[GlobalEnums.BalconyCharacters]) -> voi
 		var button:Button = charButtons[i]
 		if i < characterSelection.size():
 			var character:GlobalEnums.BalconyCharacters = characterSelection[i]
+			var characterObject:Character = characterNameDict.get_character_script(character).new()
+			var color:Color = characterObject.color
 			button.icon = characterSpriteLoader.get_character_sprite(character, characterSpriteLoader.SpriteType.PORTRAIT_DEFAULT)
 			button.text = characterNameDict.get_character_name(character)
+			button.add_theme_color_override("font_color", color)
 			button.show()
 			button.disabled = false
 		else:

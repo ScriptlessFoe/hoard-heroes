@@ -62,17 +62,22 @@ func update_tile_effect() -> void:
 				"fire":
 					if currentEffect != Effect.LAVA:
 						currentEffect = Effect.NONE
+						break
 				"earth":
 					if currentEffect != Effect.LAVA and currentEffect != Effect.MUD:
 						currentEffect = Effect.NONE
+						break
 				"water":
 					if currentEffect != Effect.MUD and currentEffect != Effect.ICE:
 						currentEffect = Effect.NONE
+						break
 				"cold":
 					if currentEffect != Effect.ICE:
 						currentEffect = Effect.NONE
+						break
 				_:
 					currentEffect = Effect.NONE
+					break
 	
 	effectSprite.texture = effectTextures[currentEffect]
 

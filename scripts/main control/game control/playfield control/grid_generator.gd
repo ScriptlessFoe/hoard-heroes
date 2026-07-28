@@ -25,7 +25,7 @@ func pick_spawn_locations(playfieldOccupation:Dictionary[Vector2i, GlobalEnums.O
 	for key:Vector2i in sortedKeys:
 		if key.y != currentRow:
 			currentRow = key.y
-			if playfieldOccupation[key] == GlobalEnums.Occupation.EMPTY:
+			if playfieldOccupation[key] != GlobalEnums.Occupation.ENEMY:
 				spawnLocations.append(key)
 	return spawnLocations
 

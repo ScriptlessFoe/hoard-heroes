@@ -2,7 +2,7 @@ extends Sprite2D
 class_name Anim_ElementPopAnim
 
 @export var tweenDuration:float = 0.4
-@export var animationDelay:float = 0.2
+@export var animationDelay:float = 0.3
 
 var elementSpriteLoader:ElementSpriteLoader = ElementSpriteLoader.new()
 

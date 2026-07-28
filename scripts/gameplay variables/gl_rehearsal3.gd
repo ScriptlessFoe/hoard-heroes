@@ -46,7 +46,7 @@ func _init() -> void:
 			{GameEventMarkers.WAVE_END:null, GameEventMarkers.START_TIMELINE:TimelineManager.Timelines.REHEARSAL_3_D}, # turn 10
 		],
 		[ # wave 3
-			{GameEventMarkers.SPAWN_ENEMY:{"value":3, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.NEW_CHAR:null, GameEventMarkers.START_TIMELINE:TimelineManager.Timelines.REHEARSAL_3_E, GameEventMarkers.CHAR_UPGRADE:2}, # turn 0 (this occurs before player's first turn)
+			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.NORMAL}, GameEventMarkers.NEW_CHAR:null, GameEventMarkers.START_TIMELINE:TimelineManager.Timelines.REHEARSAL_3_E, GameEventMarkers.CHAR_UPGRADE:2}, # turn 0 (this occurs before player's first turn)
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 1
 			{GameEventMarkers.SPAWN_ENEMY:{"value":1, "type":GlobalEnums.EnemyType.TOUGH}}, # turn 2
 			{}, # turn 3

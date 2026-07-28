@@ -216,7 +216,7 @@ func _on_end_turn() -> void:
 	await update_enemy_visual_positions()
 
 func _on_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
-	#print("action event: target: ", target, " type: ", type, " tags: ", tags)
+	print("action event: target: ", target, " type: ", type, " tags: ", tags)
 	if tags.has("delayed"): 
 		playfieldActionQueue.append([target, type, tags])
 	else:

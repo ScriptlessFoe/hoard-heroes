@@ -14,18 +14,20 @@ func _init(src:GlobalEnums.ElementSource) -> void:
 
 # returns false if stays on stack, return true if pops
 func on_creation(_arg:Variant = null) -> bool:
+	var tags:Dictionary[String, Variant]
 	if source == GlobalEnums.ElementSource.ENEMY:
-		var tags:Dictionary[String, Variant] = {
+		tags = {
 			"value" : 1,
-			"element" : "ice"
+			"element" : "ice",
+			"delayed" : null
 		}
 		_element_action_signal(GlobalEnums.Target.TILE, GlobalEnums.Type.ELEMENT, tags)
 	if source == GlobalEnums.ElementSource.TILE:
-		var tags:Dictionary[String, Variant] = {
+		tags = {
 			"value" : 1,
-			"element" : "cold"
+			"frozen" : true
 		}
-		_element_action_signal(GlobalEnums.Target.TILE, GlobalEnums.Type.ELEMENT, tags)
+		_element_action_signal(GlobalEnums.Target.ENEMY, GlobalEnums.Type.SLOW, tags)
 	return popOnCreation
 
 # returns false if stays on stack, return true if pops
