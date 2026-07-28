@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="hoard heroes"
-config/version="0.1.0"
+config/version="0.1.1"
 run/main_scene="uid://cqic7rkpvkwnt"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 boot_splash/image="uid://c7k07rqgpxycx"
