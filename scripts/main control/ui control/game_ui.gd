@@ -33,6 +33,12 @@ func set_spell_buttons(loc:GlobalEnums.BalconyLocation, color:Color, spellList:A
 func disable_spell_button(loc:GlobalEnums.BalconyLocation, spellIndex:int) -> void:
 	applierSpawnButtons.disable_button(loc, spellIndex)
 
+func enable_spell_button(loc:GlobalEnums.BalconyLocation, spellIndex:int) -> void:
+	applierSpawnButtons.enable_button(loc, spellIndex)
+
+func enable_all_spell_buttons() -> void:
+	applierSpawnButtons.enable_all_buttons()
+
 func update_audience_count(audienceCount:int) -> void:
 	audienceCounter.update_audience_label(audienceCount)
 

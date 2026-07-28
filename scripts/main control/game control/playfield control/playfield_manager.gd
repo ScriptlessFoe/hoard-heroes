@@ -192,6 +192,8 @@ func check_hoard_change() -> void:
 
 # signal functions
 func _on_end_turn() -> void:
+	applierGroupGenerator._on_end_turn()
+	
 	print("playfield_manger: awaiting resolve enemies")
 	await enemyGenerator.resolve_enemies()
 	gridGenerator.resolve_playfield(playfieldOccupation)

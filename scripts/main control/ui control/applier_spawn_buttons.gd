@@ -47,13 +47,11 @@ func set_buttons(loc:GlobalEnums.BalconyLocation, color:Color, spellList:Array[A
 			applierArea.assign(spellList[i][2])
 			buttonList[i].setup_button(applierArea, color, spellList[i][3], spellList[i][0], bonusMultiplier)
 			buttonList[i].show()
-			buttonList[i].disabled = false
 			buttonList[i].queue_redraw()
 			
 			hasButtons = true
 		else:
 			buttonList[i].hide()
-			buttonList[i].disabled = true
 	
 	if panelShowing[loc] == false and hasButtons:
 		panelShowing[loc] = true
@@ -80,6 +78,17 @@ func enable_button(loc:GlobalEnums.BalconyLocation, spellIndex:int) -> void:
 			midButtons[spellIndex].disabled = false
 		GlobalEnums.BalconyLocation.BOT:
 			botButtons[spellIndex].disabled = false
+
+func enable_all_buttons() -> void:
+	for button:Button in topButtons:
+		if button.visible == true:
+			button.disabled = false
+	for button:Button in midButtons:
+		if button.visible == true:
+			button.disabled = false
+	for button:Button in botButtons:
+		if button.visible == true:
+			button.disabled = false
 
 # signals
 func _on_top1_button_pressed():

@@ -22,6 +22,7 @@ func init_player_manager(startCharacterNum:int, startCharacters:Array[GlobalEnum
 	for i in range(startCharacterNum):
 		await select_balcony_character(startCharacters)
 		await get_tree().process_frame
+	gameUI.enable_all_spell_buttons()
 
 func select_balcony_character(characterSelection:Array[GlobalEnums.BalconyCharacters]) -> void:
 	if balconyCharacters.size() >= maxBalconyCharacters:
@@ -120,6 +121,7 @@ func select_character_upgrade(waveNumber:int) -> void:
 	update_spell_buttons(characterLoc[resultIndex])
 
 func update_all_spell_buttons() -> void:
+	print("update all spell buttons")
 	update_spell_buttons(GlobalEnums.BalconyLocation.TOP)
 	update_spell_buttons(GlobalEnums.BalconyLocation.MID)
 	update_spell_buttons(GlobalEnums.BalconyLocation.BOT)
@@ -127,13 +129,17 @@ func update_all_spell_buttons() -> void:
 func update_spell_buttons(loc:GlobalEnums.BalconyLocation) -> void:
 	if balconyCharacters.has(loc):
 		var character:Character = balconyCharacters[loc]
-		gameUI.set_spell_buttons(loc, character.color, character.get_current_spell_details(), bonusMultiplier)
+		if bonusActive:
+			gameUI.set_spell_buttons(loc, character.color, character.get_current_spell_details(), bonusMultiplier)
+		else:
+			gameUI.set_spell_buttons(loc, character.color, character.get_current_spell_details(), 1)
 	else:
 		gameUI.set_spell_buttons(loc, Color.GRAY, [], 1)
 
 # signals
 func _on_start_turn() -> void:
 	update_all_spell_buttons()
+	gameUI.enable_all_spell_buttons()
 
 func _on_bonus_multiplier_activate(bonusMulti:int) -> void:
 	bonusActive = true
@@ -152,16 +158,23 @@ func _on_applier_spawner_button_pressed(loc:GlobalEnums.BalconyLocation, spellIn
 	# account for potential bonus
 	if bonusActive:
 		multiplier = multiplier * bonusMultiplier
+		bonusActive = false
+		update_all_spell_buttons()
 	
 	# area:Array[Vector2i], ele:String, multi:int
-	GlobalSignalBus.spawnApplierGroup.emit(applierArea, character.element, multiplier)
+	GlobalSignalBus.spawnApplierGroup.emit(applierArea, character.element, multiplier, loc, spellIndex)
 	
-	var isPlaced:bool = await GlobalSignalBus.placedApplierGroup
+	gameUI.disable_spell_button(loc, spellIndex)
+	var isPlaced:bool
+	var signalLoc:GlobalEnums.BalconyLocation = loc
+	var signalSpellIndex:int = -1
+	while signalLoc != loc or signalSpellIndex != spellIndex:
+		var info:Array[Variant] = await GlobalSignalBus.placedApplierGroup
+		isPlaced = info[0]
+		signalLoc = info[1]
+		signalSpellIndex = info[2]
 	
-	if isPlaced:
-		if bonusActive:
-			bonusActive = false
-			bonusMultiplier = 1
-			# bonus should only activate for the first button of a round, so reupdating all buttons is ok
-			update_all_spell_buttons()
-		gameUI.disable_spell_button(loc, spellIndex)
+	if not isPlaced:
+		gameUI.enable_spell_button(loc, spellIndex)
+		bonusActive = true
+		update_all_spell_buttons()

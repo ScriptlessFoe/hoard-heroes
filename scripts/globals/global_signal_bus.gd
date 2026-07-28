@@ -7,8 +7,8 @@ signal enemyDeathSignal(id:int)
 signal enemyReachedHoard(id:int)
 
 # applier group signals
-signal spawnApplierGroup(area:Array[Vector2i], ele:String, multi:int)
-signal placedApplierGroup(isPlaced:bool)
+signal spawnApplierGroup(area:Array[Vector2i], ele:String, multi:int, loc:GlobalEnums.BalconyLocation, spellIndex:int)
+signal placedApplierGroup(info:Array[Variant]) # isPlaced:bool, loc:GlobalEnums.BalconyLocation, spellIndex:int
 
 # ending signals
 signal endTurnSignal

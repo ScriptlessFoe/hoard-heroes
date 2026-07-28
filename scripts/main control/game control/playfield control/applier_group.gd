@@ -22,7 +22,11 @@ var element:String
 var multiplier:int
 var overlappingAreasCount:int = 0
 
-func init_applier_group(tileSpace:int, gridPos:Vector2, orgPos:Vector2, offset:Vector2, area:Array[Vector2i], ele:String, multi:int) -> void: # will eventually set up parameters like shape and element type, as a dict?
+var location:GlobalEnums.BalconyLocation
+var spellIndex:int
+var gridLoc:Vector2i
+
+func init_applier_group(tileSpace:int, gridPos:Vector2, orgPos:Vector2, offset:Vector2, area:Array[Vector2i], ele:String, multi:int, loc:GlobalEnums.BalconyLocation, spellInd:int) -> void: # will eventually set up parameters like shape and element type, as a dict?
 	tileSpacing = tileSpace
 	gridPosition = gridPos
 	originalPosition = orgPos
@@ -30,6 +34,8 @@ func init_applier_group(tileSpace:int, gridPos:Vector2, orgPos:Vector2, offset:V
 	applierArea = area
 	element = ele
 	multiplier = multi
+	location = loc
+	spellIndex = spellInd
 	
 	global_position = originalPosition
 	setup_border_sprites()
@@ -82,34 +88,39 @@ func is_position_valid(test_global_position: Vector2) -> bool:
 	return overlapFound
 
 func setup_border_sprites():
-	for location:Vector2i in applierArea:
+	for loc:Vector2i in applierArea:
 		var newBorder:BorderSprite = borderSpriteScene.instantiate()
 		area2d.add_child(newBorder)
 		newBorder.init_border_sprite(element)
-		newBorder.position = Vector2(location.x*tileSpacing, location.y*tileSpacing)
+		newBorder.position = Vector2(loc.x*tileSpacing, loc.y*tileSpacing)
 
 func release_applier() -> void:
 	isDragging = false
 	if not isSnapping:
-		GlobalSignalBus.placedApplierGroup.emit(false)
+		GlobalSignalBus.placedApplierGroup.emit([false, location, spellIndex])
 		queue_free()
 		return
 	
 	# dropped onto the grid
 	var relativePos:Vector2 = global_position - gridPosition
-	var gridLoc:Vector2i = Vector2i(round(relativePos.x/tileSpacing), round(relativePos.y/tileSpacing))
-	
+	gridLoc = Vector2i(round(relativePos.x/tileSpacing), round(relativePos.y/tileSpacing))
+
+func send_action_request() -> void:
 	var tags:Dictionary[String, Variant] = {"location":gridLoc, "area":applierArea, "value":multiplier, "element":element}
 	# currently only accounts for appliers consisting entirely of a single element
 	GlobalSignalBus.playfieldActionRequest.emit(GlobalEnums.Target.AREA, GlobalEnums.Type.ELEMENT, tags)
-	GlobalSignalBus.placedApplierGroup.emit(true)
+	GlobalSignalBus.placedApplierGroup.emit([true, location, spellIndex])
 	
 	queue_free()
+
+func _on_end_turn() -> void:
+	send_action_request()
 
 # basic dragging
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
+			get_viewport().set_input_as_handled()
 			isDragging = true
 		else:
 			release_applier()
