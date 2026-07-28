@@ -59,6 +59,9 @@ func add_enemy_queue_panel(enemyType:GlobalEnums.EnemyType) -> void:
 func pop_enemy_queue_panel() -> void:
 	await enemyVisualQueue.pop_panel()
 
+func clear_enemy_queue_panels() -> void:
+	await enemyVisualQueue.clear_queue()
+
 # ui prompts
 func character_selection_prompt(characterSelection:Array[GlobalEnums.BalconyCharacters]) -> GlobalEnums.BalconyCharacters:
 	var selectedCharacter:GlobalEnums.BalconyCharacters = await characterSelectPrompt.prompt(characterSelection)

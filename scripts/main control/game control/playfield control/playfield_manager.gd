@@ -133,6 +133,7 @@ func perform_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, 
 		return
 	var originLoc:Vector2i = tags["location"]
 	
+	# movement actions require occupation for validating movement
 	if type == GlobalEnums.Type.MOVE:
 		tags["occupation"] = playfieldOccupation
 	
@@ -179,6 +180,7 @@ func resolve_spawn_queue() -> void:
 	for _i in range(spawnLocations.size()):
 		print("resolve_spawn_queue: i:", str(_i))
 		if enemySpawnQueue.size() == 0:
+			gameUI.clear_enemy_queue_panels()
 			break
 		print("resolve_spawn_queue: awaiting spawn")
 		await spawn_new_enemies(1, enemySpawnQueue.pop_front())

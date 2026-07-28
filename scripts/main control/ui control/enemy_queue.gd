@@ -17,3 +17,9 @@ func pop_panel() -> void:
 		return
 	var panel:UI_EnemyQueuePanel = hbox.get_child(hbox.get_child_count() - 1)
 	await panel.close_panel() # this frees the panel
+
+func clear_queue() -> void:
+	var children:Array[Node] = hbox.get_children()
+	for child:Node in children:
+		if child is UI_EnemyQueuePanel:
+			await child.close_panel()
