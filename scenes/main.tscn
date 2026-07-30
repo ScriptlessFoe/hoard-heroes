@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://djwuxh6fmpmg1" path="res://scripts/main control/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://c8lbdkvk2e6u5" path="res://scenes/ui objects/main_menu.tscn" id="3_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://do37cd1a5gfp0" path="res://scenes/game_manager.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://npq87dk8r2du" path="res://scenes/ui objects/gallery.tscn" id="4_tefeu"]
 [ext_resource type="Texture2D" uid="uid://c7k07rqgpxycx" path="res://textures/background.png" id="9_choun"]
 [ext_resource type="Texture2D" uid="uid://b316q7erifd7w" path="res://textures/curtains dark.png" id="10_ya4ey"]
 
@@ -20,6 +21,7 @@ fill_to = Vector2(1, 1)
 script = ExtResource("1_jyhfs")
 gameManagerScene = ExtResource("4_jyhfs")
 mainMenuScene = ExtResource("3_tbgi4")
+galleryScene = ExtResource("4_tefeu")
 
 [node name="Background Visuals" type="Node2D" parent="." unique_id=1279440772]
 

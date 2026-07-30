@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://npq87dk8r2du"]
+
+[ext_resource type="PackedScene" uid="uid://dchvyjgt0gqlw" path="res://scenes/ui objects/main_cast.tscn" id="1_7kcmd"]
+[ext_resource type="Script" uid="uid://cti257pbxerce" path="res://scripts/main control/ui control/gallery.gd" id="1_a84jx"]
+[ext_resource type="PackedScene" uid="uid://0fggr8kist36" path="res://scenes/ui objects/enemies.tscn" id="3_2y3qu"]
+[ext_resource type="PackedScene" uid="uid://56lnpivu72b3" path="res://scenes/ui objects/audience_members.tscn" id="3_h4oa1"]
+
+[node name="Gallery" type="Control" unique_id=796944286]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a84jx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=630595500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4627451)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1248024463]
+custom_minimum_size = Vector2(1182, 815)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1312932910]
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="PanelContainer/VBoxContainer" unique_id=961485478]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+current_tab = 0
+
+[node name="Main Cast" parent="PanelContainer/VBoxContainer/TabContainer" unique_id=59654039 instance=ExtResource("1_7kcmd")]
+layout_mode = 2
+
+[node name="Enemies" parent="PanelContainer/VBoxContainer/TabContainer" unique_id=39010466 instance=ExtResource("3_2y3qu")]
+visible = false
+layout_mode = 2
+
+[node name="Audience Members" parent="PanelContainer/VBoxContainer/TabContainer" unique_id=1341432304 instance=ExtResource("3_h4oa1")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Back" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1969066385]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
+text = "Return To Main Menu"

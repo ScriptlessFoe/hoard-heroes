@@ -2,9 +2,11 @@ extends Node
 
 @export var gameManagerScene:PackedScene
 @export var mainMenuScene:PackedScene
+@export var galleryScene:PackedScene
 
 var gameManager:GameManager
 var mainMenu:MainMenu
+var gallery:Gallery
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -17,11 +19,11 @@ func init_main_menu() -> void:
 	add_child(mainMenu)
 	
 	mainMenu.galleryButtonSignal.connect(_on_gallery_button_pressed)
-	mainMenu.creditsButtonSignal.connect(_on_credits_button_pressed)
 	mainMenu.gameSelectionSignal.connect(_on_game_selected)
 
 func _on_quit_to_main_menu() -> void:
 	gameManager = null
+	gallery = null
 	init_main_menu()
 
 func _on_game_selected(gameLayout:GameLayout) -> void: # move these button thingies to the main_menu node to allow for sub menus
@@ -33,7 +35,8 @@ func _on_game_selected(gameLayout:GameLayout) -> void: # move these button thing
 	gameManager.init_game(gameLayout)
 
 func _on_gallery_button_pressed() -> void:
-	pass
-
-func _on_credits_button_pressed() -> void:
-	pass
+	mainMenu.queue_free()
+	mainMenu = null
+	
+	gallery = galleryScene.instantiate()
+	add_child(gallery)

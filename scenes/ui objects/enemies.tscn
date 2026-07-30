@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://0fggr8kist36"]
+
+[ext_resource type="Texture2D" uid="uid://bhdp5bcr388hu" path="res://textures/enemy sprites/normal_red.png" id="1_e5yd2"]
+[ext_resource type="Texture2D" uid="uid://csh8dhdjnb2t2" path="res://textures/enemy sprites/tough_swivel.png" id="2_5c7rx"]
+[ext_resource type="Texture2D" uid="uid://b5c63nmnt50np" path="res://textures/enemy sprites/fast_spring.png" id="3_cki01"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_nuibs"]
+color = Color(0, 0, 0, 0.24705882)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 5
+vertical = true
+
+[node name="Enemies" type="MarginContainer" unique_id=39010466]
+custom_minimum_size = Vector2(1142, 620)
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+metadata/_tab_index = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=897090929]
+layout_mode = 2
+alignment = 1
+
+[node name="Redstorm" type="VBoxContainer" parent="HBoxContainer" unique_id=1638338770]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/Redstorm" unique_id=1053756056]
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 50
+text = "Redstorm"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Redstorm" unique_id=1429884550]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 6
+texture = ExtResource("1_e5yd2")
+expand_mode = 5
+
+[node name="Label2" type="Label" parent="HBoxContainer/Redstorm" unique_id=1667983096]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Standard Enemy
+HP: 30
+Moves 1 tile per turn
+Can sidestep enemies"
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer" unique_id=374010417]
+layout_mode = 2
+theme_override_constants/separation = 14
+theme_override_styles/separator = SubResource("StyleBoxLine_nuibs")
+
+[node name="Swivel" type="VBoxContainer" parent="HBoxContainer" unique_id=1998811142]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/Swivel" unique_id=1560187686]
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 50
+text = "Swivel"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Swivel" unique_id=1846988066]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 6
+texture = ExtResource("2_5c7rx")
+expand_mode = 5
+
+[node name="Label2" type="Label" parent="HBoxContainer/Swivel" unique_id=1321427267]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Tough Enemy
+HP: 60
+Moves 1 tile every other turn
+Only moves forward"
+
+[node name="VSeparator2" type="VSeparator" parent="HBoxContainer" unique_id=1057168698]
+layout_mode = 2
+theme_override_constants/separation = 14
+theme_override_styles/separator = SubResource("StyleBoxLine_nuibs")
+
+[node name="Spring" type="VBoxContainer" parent="HBoxContainer" unique_id=1564290274]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/Spring" unique_id=729748448]
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 50
+text = "Spring"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Spring" unique_id=170800731]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 6
+texture = ExtResource("3_cki01")
+expand_mode = 5
+
+[node name="Label2" type="Label" parent="HBoxContainer/Spring" unique_id=1867885985]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Fast Enemy
+HP: 20
+Moves up to 2 tiles per turn
+Can jump over obstacles"

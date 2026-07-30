@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://dchvyjgt0gqlw"]
+
+[ext_resource type="Script" uid="uid://dfahvn6dwr5ja" path="res://scripts/main control/ui control/main_cast.gd" id="1_nmqk8"]
+[ext_resource type="Texture2D" uid="uid://bq4fkqxrvdatm" path="res://textures/balcony character sprites/fire_aero_balcony_casting.png" id="1_y8q5r"]
+[ext_resource type="Texture2D" uid="uid://c54l3gwrgxmq4" path="res://textures/balcony character sprites/balcony.png" id="2_nmqk8"]
+[ext_resource type="Texture2D" uid="uid://b3g63wn0b6sns" path="res://textures/balcony character sprites/fire_aero_portrait.png" id="3_ahxeh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_84ca3"]
+bg_color = Color(0, 0, 0, 0.078431375)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 0.24705882)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_542c5"]
+color = Color(0, 0, 0, 0.24705882)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 5
+vertical = true
+
+[node name="Main Cast" type="MarginContainer" unique_id=59654039]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -571.0
+offset_top = -310.0
+offset_right = 571.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("1_nmqk8")
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=480380639]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=250119570]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_84ca3")
+
+[node name="Character Info" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=1378002662]
+layout_mode = 2
+
+[node name="Balcony Sprite" type="TextureRect" parent="VBoxContainer/PanelContainer/Character Info" unique_id=1082687266]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("1_y8q5r")
+
+[node name="Balcony" type="TextureRect" parent="VBoxContainer/PanelContainer/Character Info/Balcony Sprite" unique_id=893376186]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_nmqk8")
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/PanelContainer/Character Info" unique_id=1067282508]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_542c5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer/Character Info" unique_id=1194401890]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="VBoxContainer/PanelContainer/Character Info/VBoxContainer" unique_id=1173708503]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 60
+text = "Aerodyna"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/PanelContainer/Character Info/VBoxContainer" unique_id=1104712253]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer/Character Info/VBoxContainer/CenterContainer" unique_id=1139731853]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Catagory" type="Label" parent="VBoxContainer/PanelContainer/Character Info/VBoxContainer/CenterContainer/HBoxContainer" unique_id=1147869478]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 33
+text = "Element:"
+horizontal_alignment = 1
+
+[node name="Element" type="Label" parent="VBoxContainer/PanelContainer/Character Info/VBoxContainer/CenterContainer/HBoxContainer" unique_id=2090013076]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 33
+text = "Lightning"
+horizontal_alignment = 1
+
+[node name="Portrait Sprite" type="TextureRect" parent="VBoxContainer/PanelContainer/Character Info/VBoxContainer" unique_id=1485169730]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 10
+texture = ExtResource("3_ahxeh")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1459810245]
+layout_mode = 2
+
+[node name="Prev" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=578799766]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Previous"
+
+[node name="Next" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=226839923]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 20
+text = "Next"

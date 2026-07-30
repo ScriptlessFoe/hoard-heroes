@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bfgr62xfkkohd" path="res://scripts/main control/ui control/applier_spawn_button.gd" id="1_mg6cf"]
 
 [node name="ApplierSpawnButton" type="Button" unique_id=884627894]
+texture_filter = 1
 clip_contents = true
 custom_minimum_size = Vector2(100, 140)
 script = ExtResource("1_mg6cf")
