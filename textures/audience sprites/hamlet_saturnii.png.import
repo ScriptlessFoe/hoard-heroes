@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://385l1lvo8yry"
-path="res://.godot/imported/audience_placeholder.png-897d797b836b5df7cb58baf9dd0f2115.ctex"
+uid="uid://bm7q44ecrrlvb"
+path="res://.godot/imported/hamlet_saturnii.png-28781d2a9bb882ce1752a1ae17e27c47.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/audience sprites/audience_placeholder.png"
-dest_files=["res://.godot/imported/audience_placeholder.png-897d797b836b5df7cb58baf9dd0f2115.ctex"]
+source_file="res://textures/audience sprites/hamlet_saturnii.png"
+dest_files=["res://.godot/imported/hamlet_saturnii.png-28781d2a9bb882ce1752a1ae17e27c47.ctex"]
 
 [params]
 

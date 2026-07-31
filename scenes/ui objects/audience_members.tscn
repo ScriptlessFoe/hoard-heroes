@@ -1,6 +1,19 @@
 [gd_scene format=3 uid="uid://56lnpivu72b3"]
 
-[ext_resource type="Texture2D" uid="uid://385l1lvo8yry" path="res://textures/audience sprites/audience_placeholder.png" id="1_02odv"]
+[ext_resource type="Texture2D" uid="uid://qleo2jiblv6u" path="res://textures/audience sprites/albudo.png" id="1_ir2fr"]
+[ext_resource type="Texture2D" uid="uid://b1ikwu5j55rkq" path="res://textures/audience sprites/blue_wolfie.png" id="2_krlmv"]
+[ext_resource type="Texture2D" uid="uid://bk5jgw5wyruy8" path="res://textures/audience sprites/buga.png" id="3_lbu3v"]
+[ext_resource type="Texture2D" uid="uid://e0kc15vlvunh" path="res://textures/audience sprites/crest.png" id="4_m8xcr"]
+[ext_resource type="Texture2D" uid="uid://cwv7xhul2ade4" path="res://textures/audience sprites/fish.png" id="5_vio8b"]
+[ext_resource type="Texture2D" uid="uid://bm7q44ecrrlvb" path="res://textures/audience sprites/hamlet_saturnii.png" id="6_u3kfk"]
+[ext_resource type="Texture2D" uid="uid://5ymhs5e40swj" path="res://textures/audience sprites/ozzy.png" id="7_6rdub"]
+[ext_resource type="Texture2D" uid="uid://5bawgw6huc20" path="res://textures/audience sprites/pandora.png" id="8_lxjlx"]
+[ext_resource type="Texture2D" uid="uid://dr7mgnc8jsf44" path="res://textures/audience sprites/quartz.png" id="9_gvcea"]
+[ext_resource type="Texture2D" uid="uid://de5qfwb3p6upb" path="res://textures/audience sprites/rusty.png" id="10_5dir1"]
+[ext_resource type="Texture2D" uid="uid://de8kkhmofdukj" path="res://textures/audience sprites/sterling.png" id="11_i16fx"]
+[ext_resource type="Texture2D" uid="uid://ba37a3jx8apun" path="res://textures/audience sprites/theo.png" id="12_vkqpp"]
+[ext_resource type="Texture2D" uid="uid://iqio3n3716eq" path="res://textures/audience sprites/watermelon.png" id="13_qyhoe"]
+[ext_resource type="Texture2D" uid="uid://bmtt5awybg3b" path="res://textures/audience sprites/zinger.png" id="14_3203l"]
 
 [node name="Audience Members" type="MarginContainer" unique_id=1341432304]
 theme_override_constants/margin_left = 10
@@ -18,92 +31,72 @@ layout_mode = 2
 theme_override_constants/h_separation = 10
 columns = 7
 
-[node name="TextureRect" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=374826083]
+[node name="Albudo" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=374826083]
 layout_mode = 2
-tooltip_text = "test"
-texture = ExtResource("1_02odv")
+tooltip_text = "Albudo"
+texture = ExtResource("1_ir2fr")
 
-[node name="TextureRect2" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1594219847]
+[node name="Blue Wolfie" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1594219847]
 layout_mode = 2
-tooltip_text = "test"
-texture = ExtResource("1_02odv")
+tooltip_text = "Blue Wolfie"
+texture = ExtResource("2_krlmv")
 
-[node name="TextureRect3" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=884505030]
+[node name="Buga" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=884505030]
 layout_mode = 2
-texture = ExtResource("1_02odv")
+tooltip_text = "Buga"
+texture = ExtResource("3_lbu3v")
 
-[node name="TextureRect4" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1347358216]
+[node name="Crest" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1347358216]
 layout_mode = 2
-texture = ExtResource("1_02odv")
+tooltip_text = "Crest"
+texture = ExtResource("4_m8xcr")
 
-[node name="TextureRect5" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=307104822]
+[node name="Fish" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=307104822]
 layout_mode = 2
-texture = ExtResource("1_02odv")
+tooltip_text = "Fish"
+texture = ExtResource("5_vio8b")
 
-[node name="TextureRect6" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1748686157]
+[node name="Hamlet Saturnii" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1748686157]
 layout_mode = 2
-texture = ExtResource("1_02odv")
+tooltip_text = "Hamlet Saturnii"
+texture = ExtResource("6_u3kfk")
 
-[node name="TextureRect7" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1692642045]
+[node name="Ozzy" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1692642045]
 layout_mode = 2
-texture = ExtResource("1_02odv")
+tooltip_text = "Ozzy"
+texture = ExtResource("7_6rdub")
 
-[node name="TextureRect8" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1009265558]
+[node name="Pandora" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1009265558]
 layout_mode = 2
-texture = ExtResource("1_02odv")
+tooltip_text = "Pandora"
+texture = ExtResource("8_lxjlx")
 
-[node name="TextureRect9" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=345577302]
+[node name="Quartz" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=345577302]
 layout_mode = 2
-texture = ExtResource("1_02odv")
+tooltip_text = "Quartz"
+texture = ExtResource("9_gvcea")
 
-[node name="TextureRect10" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1471729003]
+[node name="Rusty" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1471729003]
 layout_mode = 2
-texture = ExtResource("1_02odv")
+tooltip_text = "Rusty"
+texture = ExtResource("10_5dir1")
 
-[node name="TextureRect11" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1266723172]
+[node name="Sterling" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1266723172]
 layout_mode = 2
-texture = ExtResource("1_02odv")
+tooltip_text = "Sterling"
+texture = ExtResource("11_i16fx")
 
-[node name="TextureRect12" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=79438629]
+[node name="Theo" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=79438629]
 layout_mode = 2
-texture = ExtResource("1_02odv")
+tooltip_text = "Theo"
+texture = ExtResource("12_vkqpp")
 
-[node name="TextureRect13" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=379858109]
+[node name="Watermelon" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=379858109]
 layout_mode = 2
-texture = ExtResource("1_02odv")
+tooltip_text = "Watermelon"
+texture = ExtResource("13_qyhoe")
 
-[node name="TextureRect14" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1816572526]
+[node name="Zinger" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1816572526]
 layout_mode = 2
-texture = ExtResource("1_02odv")
-
-[node name="TextureRect15" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=181055762]
-layout_mode = 2
-texture = ExtResource("1_02odv")
-
-[node name="TextureRect16" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=2042140372]
-layout_mode = 2
-texture = ExtResource("1_02odv")
-
-[node name="TextureRect17" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1884606825]
-layout_mode = 2
-texture = ExtResource("1_02odv")
-
-[node name="TextureRect18" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=912196632]
-layout_mode = 2
-texture = ExtResource("1_02odv")
-
-[node name="TextureRect19" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1720028225]
-layout_mode = 2
-texture = ExtResource("1_02odv")
-
-[node name="TextureRect20" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1821073187]
-layout_mode = 2
-texture = ExtResource("1_02odv")
-
-[node name="TextureRect21" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1375939193]
-layout_mode = 2
-texture = ExtResource("1_02odv")
-
-[node name="TextureRect22" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1624931528]
-layout_mode = 2
-texture = ExtResource("1_02odv")
+tooltip_text = "Zinger"
+texture = ExtResource("14_3203l")

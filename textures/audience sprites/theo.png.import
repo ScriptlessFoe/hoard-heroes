@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bh6s8dfu8hked"
-path="res://.godot/imported/salt shaker costume 2.png-12d266345fb2323e988915383b3777f1.ctex"
+uid="uid://ba37a3jx8apun"
+path="res://.godot/imported/theo.png-f7ec345aa8a0c4f6b560bc4333c8e994.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/salt shaker costume 2.png"
-dest_files=["res://.godot/imported/salt shaker costume 2.png-12d266345fb2323e988915383b3777f1.ctex"]
+source_file="res://textures/audience sprites/theo.png"
+dest_files=["res://.godot/imported/theo.png-f7ec345aa8a0c4f6b560bc4333c8e994.ctex"]
 
 [params]
 

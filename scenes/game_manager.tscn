@@ -17,17 +17,30 @@
 [ext_resource type="PackedScene" uid="uid://duxd10gx0jthh" path="res://scenes/balcony_visual_controller.tscn" id="11_aonbx"]
 [ext_resource type="Script" uid="uid://dm8urd8agx0sy" path="res://scripts/main control/game control/audience_sprite_spawner.gd" id="11_jrl6a"]
 [ext_resource type="Script" uid="uid://dnh667p3yg4q7" path="res://scripts/main control/ui control/game_ui.gd" id="11_yxe1x"]
-[ext_resource type="Texture2D" uid="uid://385l1lvo8yry" path="res://textures/audience sprites/audience_placeholder.png" id="12_wcunu"]
 [ext_resource type="PackedScene" uid="uid://c4o0ij0vq8i43" path="res://scenes/ui objects/game_over_popup.tscn" id="14_30v7y"]
 [ext_resource type="PackedScene" uid="uid://b4ecfuyo6gn0h" path="res://scenes/ui objects/character_upgrade.tscn" id="14_cjvif"]
+[ext_resource type="Texture2D" uid="uid://qleo2jiblv6u" path="res://textures/audience sprites/albudo.png" id="14_o8s1w"]
 [ext_resource type="Script" uid="uid://bii0gimn1nd68" path="res://scripts/animation/slide_from_edge.gd" id="14_ry0e6"]
 [ext_resource type="PackedScene" uid="uid://mrbo8kbcaiu8" path="res://scenes/ui objects/applier_spawn_buttons.tscn" id="15_5xtl8"]
+[ext_resource type="Texture2D" uid="uid://b1ikwu5j55rkq" path="res://textures/audience sprites/blue_wolfie.png" id="15_cqgt4"]
 [ext_resource type="PackedScene" uid="uid://34tx02ha602s" path="res://scenes/enemy_turn_panel.tscn" id="15_pc0jn"]
 [ext_resource type="PackedScene" uid="uid://byna703ubni56" path="res://scenes/ui objects/wave_end_popup.tscn" id="16_c7a3q"]
 [ext_resource type="PackedScene" uid="uid://bwqx6lhiu4jeq" path="res://scenes/ui objects/hoard_visual.tscn" id="16_dlmsr"]
+[ext_resource type="Texture2D" uid="uid://bk5jgw5wyruy8" path="res://textures/audience sprites/buga.png" id="16_m4bod"]
+[ext_resource type="Texture2D" uid="uid://e0kc15vlvunh" path="res://textures/audience sprites/crest.png" id="17_1q03k"]
 [ext_resource type="PackedScene" uid="uid://dqu5m71yr81ni" path="res://scenes/ui objects/audience_counter.tscn" id="17_2j6ol"]
+[ext_resource type="Texture2D" uid="uid://cwv7xhul2ade4" path="res://textures/audience sprites/fish.png" id="18_1yyf5"]
+[ext_resource type="Texture2D" uid="uid://bm7q44ecrrlvb" path="res://textures/audience sprites/hamlet_saturnii.png" id="19_rjroa"]
 [ext_resource type="PackedScene" uid="uid://gt8b4tdy48yc" path="res://scenes/ui objects/audience_effect_panel.tscn" id="20_2j6ol"]
 [ext_resource type="PackedScene" uid="uid://pkko8ftwnss4" path="res://scenes/ui objects/enemy_queue.tscn" id="20_hqtnj"]
+[ext_resource type="Texture2D" uid="uid://5ymhs5e40swj" path="res://textures/audience sprites/ozzy.png" id="20_pcfhc"]
+[ext_resource type="Texture2D" uid="uid://5bawgw6huc20" path="res://textures/audience sprites/pandora.png" id="21_lxt8m"]
+[ext_resource type="Texture2D" uid="uid://dr7mgnc8jsf44" path="res://textures/audience sprites/quartz.png" id="22_vnof7"]
+[ext_resource type="Texture2D" uid="uid://de5qfwb3p6upb" path="res://textures/audience sprites/rusty.png" id="23_or7sp"]
+[ext_resource type="Texture2D" uid="uid://de8kkhmofdukj" path="res://textures/audience sprites/sterling.png" id="24_wikv2"]
+[ext_resource type="Texture2D" uid="uid://ba37a3jx8apun" path="res://textures/audience sprites/theo.png" id="25_gchml"]
+[ext_resource type="Texture2D" uid="uid://iqio3n3716eq" path="res://textures/audience sprites/watermelon.png" id="26_try6f"]
+[ext_resource type="Texture2D" uid="uid://bmtt5awybg3b" path="res://textures/audience sprites/zinger.png" id="27_0potr"]
 [ext_resource type="PackedScene" uid="uid://chanmr76vlp7p" path="res://scenes/ui objects/pause_menu.tscn" id="29_uiwhc"]
 
 [node name="Game Manager" type="Node" unique_id=1441922064]
@@ -67,7 +80,7 @@ script = ExtResource("10_4vth2")
 [node name="Audience Sprite Spawner" type="Node" parent="Audience Manager" unique_id=246645432]
 unique_name_in_owner = true
 script = ExtResource("11_jrl6a")
-audienceSpriteTextures = Array[Texture2D]([ExtResource("12_wcunu")])
+audienceSpriteTextures = Array[Texture2D]([ExtResource("14_o8s1w"), ExtResource("15_cqgt4"), ExtResource("16_m4bod"), ExtResource("17_1q03k"), ExtResource("18_1yyf5"), ExtResource("19_rjroa"), ExtResource("20_pcfhc"), ExtResource("21_lxt8m"), ExtResource("22_vnof7"), ExtResource("23_or7sp"), ExtResource("24_wikv2"), ExtResource("25_gchml"), ExtResource("26_try6f"), ExtResource("27_0potr")])
 
 [node name="Game UI" type="Control" parent="." unique_id=1635857585]
 unique_name_in_owner = true
