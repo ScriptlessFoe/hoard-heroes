@@ -27,6 +27,7 @@ func spawn_applierGroup(area:Array[Vector2i], element:String, multi:int, loc:Glo
 	
 	# when summoned from the signal, the group can already be dragging upon spawn
 	newApplierGroup.isDragging = true
+	newApplierGroup.grabbed.emit() # play grabbing audio when first grabbed
 
 func _on_end_turn() -> void:
 	var children:Array[Node] = get_children()

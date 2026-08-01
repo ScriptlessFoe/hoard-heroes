@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://c8lbdkvk2e6u5" path="res://scenes/ui objects/main_menu.tscn" id="3_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://do37cd1a5gfp0" path="res://scenes/game_manager.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://npq87dk8r2du" path="res://scenes/ui objects/gallery.tscn" id="4_tefeu"]
+[ext_resource type="AudioStream" uid="uid://wi3u7i21hlea" path="res://audio/music/scarlatti - sonata in A minor.mp3" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://das6xl484w5ul" path="res://scenes/ui objects/options.tscn" id="8_tipki"]
 [ext_resource type="Texture2D" uid="uid://c7k07rqgpxycx" path="res://textures/background.png" id="9_choun"]
 [ext_resource type="Texture2D" uid="uid://b316q7erifd7w" path="res://textures/curtains dark.png" id="10_ya4ey"]
 
@@ -22,6 +24,7 @@ script = ExtResource("1_jyhfs")
 gameManagerScene = ExtResource("4_jyhfs")
 mainMenuScene = ExtResource("3_tbgi4")
 galleryScene = ExtResource("4_tefeu")
+optionsScene = ExtResource("8_tipki")
 
 [node name="Background Visuals" type="Node2D" parent="." unique_id=1279440772]
 
@@ -47,3 +50,9 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_tefeu")
 metadata/_edit_lock_ = true
+
+[node name="Background Music" type="AudioStreamPlayer" parent="." unique_id=802271129]
+process_mode = 3
+stream = ExtResource("7_o6xl0")
+autoplay = true
+bus = &"Music"

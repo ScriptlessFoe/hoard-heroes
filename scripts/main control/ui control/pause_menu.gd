@@ -3,6 +3,7 @@ class_name PauseMenu
 
 @onready var pausePanel:Anim_SlideFromEdge = %"Pause Panel"
 @onready var resumeButton:Button = %Resume
+@onready var optionsButton:Button = %Options
 @onready var exitGameButton:Button = %"Exit Game"
 
 @onready var confirmPanel:Anim_SlideFromEdge = %"Confirm Panel"
@@ -11,6 +12,7 @@ class_name PauseMenu
 
 func _ready() -> void:
 	resumeButton.pressed.connect(_on_resume_button_pressed)
+	optionsButton.pressed.connect(_on_options_button_pressed)
 	exitGameButton.pressed.connect(_on_exit_game_button_pressed)
 	yesButton.pressed.connect(_on_yes_button_pressed)
 	noButton.pressed.connect(_on_no_button_pressed)
@@ -25,6 +27,9 @@ func _on_resume_button_pressed() -> void:
 	await pausePanel.tween.finished
 	hide()
 	get_tree().paused = false
+
+func _on_options_button_pressed() -> void:
+	GlobalSignalBus.openOptions.emit()
 
 func _on_exit_game_button_pressed() -> void:
 	pausePanel.slide_out()

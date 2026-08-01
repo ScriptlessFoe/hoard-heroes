@@ -53,6 +53,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Resume Game"
 
+[node name="Options" type="Button" parent="Pause Panel/VBoxContainer" unique_id=2130339658]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Options"
+
 [node name="Exit Game" type="Button" parent="Pause Panel/VBoxContainer" unique_id=466846262]
 unique_name_in_owner = true
 layout_mode = 2

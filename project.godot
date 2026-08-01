@@ -17,11 +17,16 @@ config/features=PackedStringArray("4.6", "GL Compatibility")
 boot_splash/image="uid://c7k07rqgpxycx"
 config/icon="uid://o68h1j7nya3e"
 
+[audio]
+
+buses/default_bus_layout="uid://b7wovd6k20q7g"
+
 [autoload]
 
 GlobalSignalBus="*uid://d23t33g43n1on"
 Dialogic="*uid://ds2q0uclmolvu"
 TimelineManager="*uid://cx7io31b7p35f"
+GlobalAudioPlayer="*uid://bdevyhean8iaf"
 
 [debug]
 

@@ -65,7 +65,7 @@ func add_balcony_character(character:GlobalEnums.BalconyCharacters) -> void:
 	# special interaction
 	if character == GlobalEnums.BalconyCharacters.AIR_STREAM:
 		await TimelineManager.start_timeline(TimelineManager.Timelines.MANGOES)
-		# TODO add splat sound effect
+		GlobalAudioPlayer.splatSound.emit()
 		gameUI.activate_hoard_mangoes()
 		await gameUI.hoard_open_close_popup()
 

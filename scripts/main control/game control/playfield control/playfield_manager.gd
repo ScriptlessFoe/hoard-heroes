@@ -83,6 +83,10 @@ func update_enemy_visual_positions() -> void:
 		var enemyLoc:Vector2i = enemy.location
 		var newPosition = Vector2(enemyLoc.x*gridSpacing, enemyLoc.y*gridSpacing) + position
 		
+		# is enemy is not moving, skip
+		if newPosition == enemy.position:
+			continue
+		
 		# at least one enemy is moving, create tween
 		if isAnimating == false:
 			groupTween = create_tween().set_parallel(true)
@@ -216,8 +220,9 @@ func _on_end_turn() -> void:
 	print("playfield_manger: awaiting resolve spawn queue")
 	await resolve_spawn_queue()
 	
-	print("playfield_manger: awaiting upate enemy visual positions 2")
+	print("playfield_manger: awaiting update enemy visual positions 2")
 	await update_enemy_visual_positions()
+	
 
 func _on_playfield_action(target:GlobalEnums.Target, type:GlobalEnums.Type, tags:Dictionary[String, Variant]) -> void:
 	print("action event: target: ", target, " type: ", type, " tags: ", tags)

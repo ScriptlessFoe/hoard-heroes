@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://q5urx16308y6"
+path="res://.godot/imported/crowd sad wii.mp3-0756e670a7712168cef2645317ec55ad.mp3str"
+
+[deps]
+
+source_file="res://audio/sfx/crowd sad wii.mp3"
+dest_files=["res://.godot/imported/crowd sad wii.mp3-0756e670a7712168cef2645317ec55ad.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

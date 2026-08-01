@@ -25,8 +25,10 @@ func prompt(isWin:bool) -> void:
 func set_label(isWin:bool) -> void:
 	if isWin:
 		label.text = "You Win!"
+		GlobalAudioPlayer.crowdCheerSound.emit()
 	else:
 		label.text = "You Lost..."
+		GlobalAudioPlayer.crowdSadSound.emit()
 
 func _close_prompt() -> void:
 	selection.emit()

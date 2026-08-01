@@ -47,6 +47,8 @@ func animate_sprite_enter(sprite:Sprite2D):
 		.from(startPos.y)\
 		.set_trans(Tween.TRANS_CUBIC)\
 		.set_ease(Tween.EASE_OUT)
+	
+	GlobalAudioPlayer.clapSound.emit()
 
 func animate_sprite_exit(sprite:Sprite2D):
 	var yPos:float = sprite.position.y

@@ -26,77 +26,87 @@ metadata/_tab_index = 1
 custom_minimum_size = Vector2(1122, 600)
 layout_mode = 2
 
-[node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=1345778819]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=927699526]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=777195330]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "Hover a character to see their name"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer/VBoxContainer" unique_id=1345778819]
 layout_mode = 2
 theme_override_constants/h_separation = 10
 columns = 7
 
-[node name="Albudo" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=374826083]
+[node name="Albudo" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=374826083]
 layout_mode = 2
 tooltip_text = "Albudo"
 texture = ExtResource("1_ir2fr")
 
-[node name="Blue Wolfie" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1594219847]
+[node name="Blue Wolfie" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=1594219847]
 layout_mode = 2
 tooltip_text = "Blue Wolfie"
 texture = ExtResource("2_krlmv")
 
-[node name="Buga" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=884505030]
+[node name="Buga" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=884505030]
 layout_mode = 2
 tooltip_text = "Buga"
 texture = ExtResource("3_lbu3v")
 
-[node name="Crest" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1347358216]
+[node name="Crest" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=1347358216]
 layout_mode = 2
 tooltip_text = "Crest"
 texture = ExtResource("4_m8xcr")
 
-[node name="Fish" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=307104822]
+[node name="Fish" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=307104822]
 layout_mode = 2
 tooltip_text = "Fish"
 texture = ExtResource("5_vio8b")
 
-[node name="Hamlet Saturnii" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1748686157]
+[node name="Hamlet Saturnii" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=1748686157]
 layout_mode = 2
 tooltip_text = "Hamlet Saturnii"
 texture = ExtResource("6_u3kfk")
 
-[node name="Ozzy" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1692642045]
+[node name="Ozzy" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=1692642045]
 layout_mode = 2
 tooltip_text = "Ozzy"
 texture = ExtResource("7_6rdub")
 
-[node name="Pandora" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1009265558]
+[node name="Pandora" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=1009265558]
 layout_mode = 2
 tooltip_text = "Pandora"
 texture = ExtResource("8_lxjlx")
 
-[node name="Quartz" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=345577302]
+[node name="Quartz" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=345577302]
 layout_mode = 2
 tooltip_text = "Quartz"
 texture = ExtResource("9_gvcea")
 
-[node name="Rusty" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1471729003]
+[node name="Rusty" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=1471729003]
 layout_mode = 2
 tooltip_text = "Rusty"
 texture = ExtResource("10_5dir1")
 
-[node name="Sterling" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1266723172]
+[node name="Sterling" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=1266723172]
 layout_mode = 2
 tooltip_text = "Sterling"
 texture = ExtResource("11_i16fx")
 
-[node name="Theo" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=79438629]
+[node name="Theo" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=79438629]
 layout_mode = 2
 tooltip_text = "Theo"
 texture = ExtResource("12_vkqpp")
 
-[node name="Watermelon" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=379858109]
+[node name="Watermelon" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=379858109]
 layout_mode = 2
 tooltip_text = "Watermelon"
 texture = ExtResource("13_qyhoe")
 
-[node name="Zinger" type="TextureRect" parent="ScrollContainer/GridContainer" unique_id=1816572526]
+[node name="Zinger" type="TextureRect" parent="ScrollContainer/VBoxContainer/GridContainer" unique_id=1816572526]
 layout_mode = 2
 tooltip_text = "Zinger"
 texture = ExtResource("14_3203l")

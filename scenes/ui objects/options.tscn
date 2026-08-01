@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://das6xl484w5ul"]
+
+[ext_resource type="Script" uid="uid://te5j7j51fe1m" path="res://scripts/main control/ui control/options.gd" id="1_n6rmq"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wsrlo"]
+
+[node name="Options" type="Control" unique_id=636124850]
+process_mode = 3
+z_index = 200
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n6rmq")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1640881537]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=59919266]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="PanelContainer/VBoxContainer" unique_id=163860434]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Options"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=1424711773]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_wsrlo")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=929587394]
+layout_mode = 2
+
+[node name="Sound" type="Label" parent="PanelContainer/VBoxContainer/VBoxContainer" unique_id=1108784183]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Sound Settings"
+
+[node name="Master" type="HBoxContainer" parent="PanelContainer/VBoxContainer/VBoxContainer" unique_id=1898549532]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/VBoxContainer/Master" unique_id=550450024]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Master"
+
+[node name="MasterVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/VBoxContainer/Master" unique_id=1872514362]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+
+[node name="Background Music" type="HBoxContainer" parent="PanelContainer/VBoxContainer/VBoxContainer" unique_id=1001330195]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/VBoxContainer/Background Music" unique_id=614102285]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Music"
+
+[node name="MusicVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/VBoxContainer/Background Music" unique_id=808309283]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+
+[node name="Sound Effects" type="HBoxContainer" parent="PanelContainer/VBoxContainer/VBoxContainer" unique_id=1886790816]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/VBoxContainer/Sound Effects" unique_id=2133498842]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Effects"
+
+[node name="SFXVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/VBoxContainer/Sound Effects" unique_id=1148464552]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.0
+
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=690650197]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_wsrlo")
+
+[node name="Close" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1481418068]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
+text = "Close"

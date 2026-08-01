@@ -36,6 +36,8 @@ var location:Vector2i
 
 var exitingTree:bool = false
 
+signal falling
+
 func _ready() -> void:
 	elementQueue.elementSignalBubble.connect(_on_action_event)
 	elementQueue.source = GlobalEnums.ElementSource.ENEMY
@@ -149,6 +151,8 @@ func animate_death() -> void:
 		.from(rotation)\
 		.set_trans(Tween.TRANS_QUAD)\
 		.set_ease(Tween.EASE_IN)
+	
+	falling.emit()
 	
 	await tween.finished
 	queue_free()

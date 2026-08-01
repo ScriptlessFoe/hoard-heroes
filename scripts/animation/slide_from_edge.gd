@@ -17,6 +17,8 @@ var outPos:float
 var originalPos:float
 var property:String
 
+signal sliding
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	setup_positions()
@@ -61,6 +63,8 @@ func slide_in() -> void:
 		.from(outPos)\
 		.set_trans(Tween.TRANS_CUBIC)\
 		.set_ease(Tween.EASE_OUT)
+	
+	sliding.emit()
 
 func slide_out() -> void:
 	if tween and tween.is_running():
@@ -70,3 +74,5 @@ func slide_out() -> void:
 	tween.tween_property(self, property, outPos, slideDuration)\
 		.set_trans(Tween.TRANS_CUBIC)\
 		.set_ease(Tween.EASE_IN)
+	
+	sliding.emit()

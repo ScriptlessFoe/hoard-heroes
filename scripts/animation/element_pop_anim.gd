@@ -8,6 +8,8 @@ var elementSpriteLoader:ElementSpriteLoader = ElementSpriteLoader.new()
 
 var elementName:String
 
+signal popping
+
 func init_anim(elementN:String) -> void:
 	elementName = elementN
 	texture = elementSpriteLoader.get_element_sprite(elementName)
@@ -26,6 +28,9 @@ func animate() -> void:
 		.from(1.0)\
 		.set_trans(Tween.TRANS_QUAD)\
 		.set_ease(Tween.EASE_IN)
+	
+	# audio
+	popping.emit()
 	
 	# free once finished
 	tween.tween_callback(queue_free)

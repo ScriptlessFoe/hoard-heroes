@@ -22,3 +22,4 @@ signal activateBonusMulti(bonusMultiplier:int)
 # meta signals
 signal closeGame
 signal quitToMainMenu
+signal openOptions

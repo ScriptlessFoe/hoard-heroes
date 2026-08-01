@@ -27,6 +27,7 @@ audienceOnDeath = 1
 [node name="ElementQueue" parent="." unique_id=394779179 instance=ExtResource("3_eufjn")]
 unique_name_in_owner = true
 position = Vector2(0, -50)
+reactionsPerAudience = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1014168866]
 unique_name_in_owner = true

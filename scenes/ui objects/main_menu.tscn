@@ -75,6 +75,13 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 30
 text = "Gallery"
 
+[node name="OptionsBut" type="Button" parent="Home/VBoxContainer2/HBoxContainer" unique_id=2090018334]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Options"
+
 [node name="CreditsBut" type="Button" parent="Home/VBoxContainer2/HBoxContainer" unique_id=1510694428]
 unique_name_in_owner = true
 layout_mode = 2
@@ -201,7 +208,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
-text = "Visit Artfight attack page for Full Credits"
+text = "Visit Artfight attack page for full credits"
 horizontal_alignment = 1
 
 [node name="HSeparator2" type="HSeparator" parent="Credits/VBoxContainer" unique_id=1811994920]
@@ -213,22 +220,6 @@ theme_override_styles/separator = SubResource("StyleBoxLine_4rjty")
 layout_mode = 2
 theme_override_constants/separation = 45
 alignment = 1
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Credits/VBoxContainer/HBoxContainer" unique_id=780454529]
-layout_mode = 2
-
-[node name="Category2" type="Label" parent="Credits/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=848318161]
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "Character Dialogue System"
-horizontal_alignment = 1
-
-[node name="Name2" type="Label" parent="Credits/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=262799343]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 20
-text = "Dialogic"
-horizontal_alignment = 1
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="Credits/VBoxContainer/HBoxContainer" unique_id=862607912]
 layout_mode = 2
@@ -244,6 +235,22 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Amarante - Karolina Lach"
+horizontal_alignment = 1
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Credits/VBoxContainer/HBoxContainer" unique_id=1385328756]
+layout_mode = 2
+
+[node name="Category3" type="Label" parent="Credits/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=312284991]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Music"
+horizontal_alignment = 1
+
+[node name="Name3" type="Label" parent="Credits/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=663552188]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Scarlatti - Sonata in A minor K.7 by GregorQuendel "
 horizontal_alignment = 1
 
 [node name="HSeparator4" type="HSeparator" parent="Credits/VBoxContainer" unique_id=139653132]

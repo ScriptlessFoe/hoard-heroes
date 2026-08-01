@@ -7,6 +7,7 @@ class_name MainMenu
 @onready var startButton:Button = %StartBut
 @onready var galleryButton:Button = %GalleryBut
 @onready var creditsButton:Button = %CreditsBut
+@onready var optionsButton:Button = %OptionsBut
 
 # start button panel
 @onready var gameSelectPanel:Anim_SlideFromEdge = %"Game Selection"
@@ -29,6 +30,7 @@ func _ready() -> void:
 	
 	startButton.pressed.connect(_on_startButton_pressed)
 	creditsButton.pressed.connect(_on_creditsButton_pressed)
+	optionsButton.pressed.connect(_on_optionsButton_pressed)
 	gameSelectBackButton.pressed.connect(_on_gameSelectBackButton_pressed)
 	rehearsal1Button.pressed.connect(_on_rehearsal1Button_pressed)
 	rehearsal2Button.pressed.connect(_on_rehearsal2Button_pressed)
@@ -50,6 +52,9 @@ func _on_creditsButton_pressed() -> void:
 	homePanel.slide_out()
 	await homePanel.tween.finished
 	creditsPanel.slide_in()
+
+func _on_optionsButton_pressed() -> void:
+	GlobalSignalBus.openOptions.emit()
 
 func _on_gameSelectBackButton_pressed() -> void:
 	gameSelectPanel.slide_out()
