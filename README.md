@@ -11,6 +11,9 @@ I have made the game open source for your perusal! Look at and study the code to
 
 # Licensing
 Full open source licensing has not been set up yet but I intend the game code to be under the GNU General Public License v3, while the assets remain under all rights reserved for both the assets and designs themselves.
+
 This game was created using Godot 4.6 and uses Dialogic 2, with their respective licenses
+
 A Google font under the SIL Open Font License was used, and the background music under the Attribution NonCommercial 4.0 license, with the attribution listed here:
+
 Scarlatti - Sonata in A minor - K 7 - Arranged for Cimbalom by GregorQuendel -- https://freesound.org/s/718671/ -- License: Attribution NonCommercial 4.0
