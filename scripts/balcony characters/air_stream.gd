@@ -29,7 +29,7 @@ func _init() -> void:
 		"Whirlwind" : [ 
 			# waveAvailable:int, applierArea:Array[Vector2i], multiplier:int
 			3,
-			[Vector2i(0,0), Vector2i(1,0), Vector2i(-1,0), Vector2i(0,1), Vector2i(0,-1), Vector2i(2,1), Vector2i(-2,-1), Vector2i(-1,2), Vector2i(1,-2)],
+			[Vector2i(0,0), Vector2i(1,1), Vector2i(-1,1), Vector2i(1,-1), Vector2i(-1,-1), Vector2i(2,1), Vector2i(-2,-1), Vector2i(-1,2), Vector2i(1,-2)],
 			1
 		],
 		"Aerosol" : [ 

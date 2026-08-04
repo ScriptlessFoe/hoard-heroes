@@ -70,6 +70,10 @@ func get_possible_spell_upgrades(waveNumber:int) -> Array[Array]:
 		spellDetails.push_front(spellName)
 		possibleSpells.append(spellDetails)
 	
+	if possibleSpells.size() == 0:
+		# try again if empty
+		possibleSpells = get_possible_spell_upgrades(waveNumber)
+	
 	return possibleSpells
 
 func change_current_spell(spellSlot:int, spellName:String) -> void:
