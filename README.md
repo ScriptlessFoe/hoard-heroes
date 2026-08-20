@@ -10,7 +10,10 @@ I'm pretty happy with how this project turned out despite being too ambitious fo
 I have made the game open source for your perusal! Look at and study the code to see how things work if you want (tho I'm a bit amateur myself lol).
 
 # Licensing
-Full open source licensing has not been set up yet but I intend the game code to be under the GNU General Public License v3, while the assets remain under all rights reserved for both the assets and designs themselves.
+This project's source code is licensed under the **GNU General Public License v3 (GPLv3)**. See the `LICENSE` file for details. 
+
+### Exceptions & Proprietary Assets
+All media, graphic design, audio, and visual assets located within the `/addons`, `/audio`, `/resources`, `/scenes`, and `/textures` directories are **All Rights Reserved** by the copyright holder. You may not copy, modify, redistribute, or use these assets in derivative works without explicit written permission.
 
 This game was created using Godot 4.6 and uses Dialogic 2, with their respective licenses
 
